@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>অর্ডার ট্র্যাকিং — DeshiRoots</title>
+  <meta name="description" content="আপনার DeshiRoots অর্ডার আইডি বা মোবাইল নম্বর দিয়ে ডেলিভারির বর্তমান অবস্থা জানুন।">
+  <link rel="icon" type="image/svg+xml" href="assets/images/deshiroots-favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/unique-theme.css?v=35">
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">মূল কন্টেন্টে যান</a>
+
+  <div class="announcement-bar">
+    <div class="marquee-track">
+      <span class="marquee-item"><span class="marquee-dot">✦</span> ৳১৫০০+ অর্ডারে সারা দেশে সম্পূর্ণ ফ্রি ডেলিভারি</span>
+      <span class="marquee-item"><span class="marquee-dot">✦</span> ১০০% খাঁটি গাওয়া ঘি ও সুন্দরবনের প্রাকৃতিক মধু</span>
+      <span class="marquee-item"><span class="marquee-dot">✦</span> পণ্য হাতে পেয়ে যাচাই করে ক্যাশ অন ডেলিভারি সুবিধা</span>
+      <span class="marquee-item"><span class="marquee-dot">✦</span> অর্ডার ও তথ্যের জন্য কল করুন: 01911125266</span>
+      <span class="marquee-item"><span class="marquee-dot">✦</span> ৳১৫০০+ অর্ডারে সারা দেশে সম্পূর্ণ ফ্রি ডেলিভারি</span>
+      <span class="marquee-item"><span class="marquee-dot">✦</span> ১০০% খাঁটি গাওয়া ঘি ও সুন্দরবনের প্রাকৃতিক মধু</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-main">
+        <button type="button" class="mobile-menu-toggle js-open-mobile-nav" aria-expanded="false" aria-label="মেনু খুলুন">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+
+        <a href="index.html" class="brand-logo" aria-label="DeshiRoots">
+          <svg width="38" height="38" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="40" height="40" rx="12" fill="#1B3B2B"/>
+            <path d="M20 9C14.5 14 12 20 14 26.5C15.5 23.5 17.5 21 20 19C22.5 21 24.5 23.5 26 26.5C28 20 25.5 14 20 9Z" fill="#D9A036"/>
+            <path d="M20 19V31M20 25C17 26 15 28 14 30M20 25C23 26 25 28 26 30" stroke="#FAF7F2" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="brand-name" style="letter-spacing:-0.01em;">DeshiRoots</span>
+        </a>
+
+        <div class="header-search">
+          <form id="headerSearchForm" class="header-search-form">
+            <input type="text" id="headerSearchInput" class="header-search-input" aria-label="পণ্য খুঁজুন" placeholder="ঘি, মধু, খেজুর বা বাদাম খুঁজুন..." autocomplete="off">
+            <button type="submit" class="header-search-btn" aria-label="খুঁজুন">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </button>
+          </form>
+          <div id="headerSearchDropdown" class="search-dropdown"></div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" class="header-pill-btn header-cart-btn js-open-cart" aria-expanded="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span class="js-cart-subtotal">৳0</span>
+            <span class="cart-badge js-cart-count">0</span>
+          </button>
+          <div class="header-more-wrap">
+            <button type="button" class="header-pill-btn header-more-btn js-toggle-more" aria-expanded="false" aria-haspopup="true" aria-label="আরও অপশন">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+              <span class="more-label">আরও</span>
+              <svg class="more-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="header-more-menu" role="menu">
+              <a href="about.html" class="header-more-item" role="menuitem">
+                <span class="header-more-item-icon">🌿</span>
+                <span><span class="header-more-item-title">আমাদের সম্পর্কে</span><span class="header-more-item-sub">DeshiRoots-এর গল্প ও মান যাচাই</span></span>
+              </a>
+              <a href="track-order.html" class="header-more-item" role="menuitem">
+                <span class="header-more-item-icon">📦</span>
+                <span><span class="header-more-item-title">অর্ডার ট্র্যাকিং</span><span class="header-more-item-sub">লাইভ ডেলিভারি অবস্থা জানুন</span></span>
+              </a>
+              <a href="contact.html" class="header-more-item" role="menuitem">
+                <span class="header-more-item-icon">📞</span>
+                <span><span class="header-more-item-title">যোগাযোগ করুন</span><span class="header-more-item-sub">হটলাইন, ঠিকানা ও মেসেজ পাঠান</span></span>
+              </a>
+              <a href="about.html#faq" class="header-more-item" role="menuitem">
+                <span class="header-more-item-icon">❓</span>
+                <span><span class="header-more-item-title">সচরাচর জিজ্ঞাসা</span><span class="header-more-item-sub">ডেলিভারি ও পেমেন্ট নিয়মাবলি</span></span>
+              </a>
+              <div class="header-more-divider"></div>
+              <a href="admin.html" class="header-more-item" role="menuitem">
+                <span class="header-more-item-icon">⚙️</span>
+                <span><span class="header-more-item-title">অ্যাডমিন ড্যাশবোর্ড</span><span class="header-more-item-sub">স্টোর ও অর্ডার ম্যানেজমেন্ট</span></span>
+              </a>
+            </div>
+          </div>
+          <a href="my-account.html" class="header-pill-btn" title="আমার অ্যাকাউন্ট">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            অ্যাকাউন্ট
+          </a>
+        </div>
+      </div>
+
+      <nav class="header-nav-strip" aria-label="মূল নেভিগেশন">
+        <ul class="nav-links-list">
+          <li><a href="index.html" class="nav-link-pill">হোম</a></li>
+          <li><a href="shop.html" class="nav-link-pill">সকল পণ্য</a></li>
+          <li><a href="shop.html?category=ghee" class="nav-link-pill">ঘি</a></li>
+          <li><a href="shop.html?category=oil" class="nav-link-pill">তেল</a></li>
+          <li><a href="shop.html?category=honey" class="nav-link-pill">মধু</a></li>
+          <li><a href="shop.html?category=dates" class="nav-link-pill">খেজুর</a></li>
+          <li><a href="shop.html?category=nuts" class="nav-link-pill">বাদাম</a></li>
+          <li><a href="shop.html?category=herbs" class="nav-link-pill">ভেষজ</a></li>
+          <li><a href="shop.html?category=spices" class="nav-link-pill">মসলা</a></li>
+          <li><a href="shop.html?category=wellness" class="nav-link-pill">সুস্থতা</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <section class="page-hero-banner">
+      <div class="container">
+        <span class="page-hero-eyebrow">লাইভ অর্ডার স্ট্যাটাস</span>
+        <h1 class="page-hero-title">অর্ডার ট্র্যাকিং</h1>
+        <p class="page-hero-desc">আপনার অর্ডার আইডি (যেমন: #DR-1001) অথবা অর্ডারের সময় ব্যবহৃত মোবাইল নম্বর দিয়ে ডেলিভারির বর্তমান অবস্থান যাচাই করুন।</p>
+      </div>
+    </section>
+
+    <section class="info-section">
+      <div class="container">
+        <div class="track-box">
+          <form id="trackOrderForm" style="display:flex; gap:10px; flex-wrap:wrap;">
+            <input id="trackQueryInput" type="text" required placeholder="অর্ডার আইডি (যেমন #DR-1001) অথবা মোবাইল নম্বর লিখুন..." style="flex:1; min-width:220px; padding:12px 16px; border:1.5px solid var(--border-subtle); border-radius:var(--radius-sm); font-size:15px;">
+            <button type="submit" class="btn-primary" style="padding:12px 24px;">অর্ডার খুঁজুন</button>
+            <button type="button" id="trackDemoBtn" class="btn-secondary" style="padding:12px 18px;">ডেমো দেখুন</button>
+          </form>
+
+          <div id="trackResultArea" style="margin-top:24px;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:inline-flex; align-items:center; gap:10px;">
+            <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="40" height="40" rx="12" fill="#D9A036"/>
+              <path d="M20 9C14.5 14 12 20 14 26.5C15.5 23.5 17.5 21 20 19C22.5 21 24.5 23.5 26 26.5C28 20 25.5 14 20 9Z" fill="#1B3B2B"/>
+              <path d="M20 19V31M20 25C17 26 15 28 14 30M20 25C23 26 25 28 26 30" stroke="#1B3B2B" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span style="font-family:var(--font-display); font-size:22px; font-weight:700; color:#fff;">DeshiRoots</span>
+          </div>
+          <p class="footer-brand-desc">আমাদের লক্ষ্য প্রতিটি পরিবারের কাছে প্রকৃতির বিশুদ্ধ, রাসায়নিকমুক্ত ও পুষ্টিকর খাদ্যপণ্য পৌঁছে দেওয়া।</p>
+          <div class="footer-socials">
+            <a href="https://facebook.com" target="_blank" class="footer-social-link" aria-label="Facebook">f</a>
+            <a href="https://x.com" target="_blank" class="footer-social-link" aria-label="X">𝕏</a>
+            <a href="https://youtube.com" target="_blank" class="footer-social-link" aria-label="YouTube">▶</a>
+            <a href="https://wa.me/8801911125266" target="_blank" class="footer-social-link" aria-label="WhatsApp">✆</a>
+          </div>
+        </div>
+        <div>
+          <h3 class="footer-col-title">আমাদের পণ্যসমূহ</h3>
+          <ul class="footer-links">
+            <li><a href="shop.html?category=ghee">বিশুদ্ধ ঘি</a></li>
+            <li><a href="shop.html?category=oil">প্রাকৃতিক তেল</a></li>
+            <li><a href="shop.html?category=honey">খাঁটি মধু</a></li>
+            <li><a href="shop.html?category=dates">কালমি খেজুর</a></li>
+            <li><a href="shop.html?category=nuts">প্রিমিয়াম বাদাম</a></li>
+            <li><a href="shop.html?category=herbs">ভেষজ ও চা</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-title">গ্রাহক সেবা</h3>
+          <ul class="footer-links">
+            <li><a href="about.html">আমাদের সম্পর্কে</a></li>
+            <li><a href="track-order.html">অর্ডার ট্র্যাকিং</a></li>
+            <li><a href="contact.html">যোগাযোগ করুন</a></li>
+            <li><a href="my-account.html">আমার অ্যাকাউন্ট</a></li>
+            <li><a href="cart.html">শপিং কার্ট</a></li>
+            <li><a href="admin.html">অ্যাডমিন ড্যাশবোর্ড</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-title">সরাসরি যোগাযোগ</h3>
+          <ul class="footer-links">
+            <li>হটলাইন: <a href="tel:01911125266">01911125266</a></li>
+            <li>ঢাকার ভিতরে ডেলিভারি: ৳৮০</li>
+            <li>ঢাকার বাইরে ডেলিভারি: ৳১৫০</li>
+            <li>ফ্রি ডেলিভারি: ৳১৫০০+ অর্ডারে</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; ২০২৬ DeshiRoots — সর্বস্বত্ব সংরক্ষিত।</div>
+        <img src="assets/images/SSLCommerz-footer-scaled-1-1-2048x96-1.png" alt="পেমেন্ট মেথড" class="footer-payment-strip">
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mobile-bottom-bar" aria-label="মোবাইল টুলবার">
+    <a href="index.html" class="mobile-bar-item"><span>🏠</span>হোম</a>
+    <a href="shop.html" class="mobile-bar-item"><span>🛍️</span>শপ</a>
+    <button type="button" class="mobile-bar-item js-open-cart"><span>🛒</span>কার্ট (<span class="js-cart-count">0</span>)</button>
+    <a href="my-account.html" class="mobile-bar-item"><span>👤</span>অ্যাকাউন্ট</a>
+  </nav>
+
+  <script src="assets/js/products-data.js?v=29"></script>
+  <script src="assets/js/app.js?v=35"></script>
+  <script>
+    (function() {
+      const form = document.getElementById('trackOrderForm');
+      const input = document.getElementById('trackQueryInput');
+      const out = document.getElementById('trackResultArea');
+
+      function renderOrderCard(ord) {
+        const st = (ord.status || 'প্রসেসিং').toLowerCase();
+        const step = st.includes('সম্পন্ন') || st.includes('delivered') ? 4 : st.includes('কুরিয়ার') || st.includes('ship') ? 3 : st.includes('প্যাক') ? 2 : 1;
+        out.innerHTML = `
+          <div style="border-top:1px solid var(--border-subtle); padding-top:20px;">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+              <div>
+                <strong style="font-size:18px; color:var(--brand-forest);">অর্ডার আইডি: ${ord.id}</strong>
+                <div style="font-size:13.5px; color:var(--ink-muted);">গ্রাহক: ${ord.customerName || 'সম্মানিত গ্রাহক'} • ${ord.phone || ''}</div>
+              </div>
+              <div style="text-align:right;">
+                <span style="display:inline-block; background:#E8F3EC; color:var(--brand-forest); font-weight:700; font-size:13px; padding:5px 12px; border-radius:99px;">${ord.status || 'প্রসেসিং (ক্যাশ অন ডেলিভারি)'}</span>
+                <div style="font-weight:700; margin-top:4px; color:var(--ink-primary);">মোট: ৳${ord.total || 0}</div>
+              </div>
+            </div>
+            <div class="track-stepper">
+              <div class="track-step ${step >= 1 ? 'done' : ''}"><strong>১. অর্ডার গৃহীত</strong><div style="font-size:12px; margin-top:4px;">কনফার্ম করা হয়েছে</div></div>
+              <div class="track-step ${step >= 2 ? 'done' : ''}"><strong>২. প্যাকিং</strong><div style="font-size:12px; margin-top:4px;">ফুড-গ্রেড প্যাকিং</div></div>
+              <div class="track-step ${step >= 3 ? 'done' : ''}"><strong>৩. কুরিয়ারে প্রেরণ</strong><div style="font-size:12px; margin-top:4px;">ডেলিভারি পথে</div></div>
+              <div class="track-step ${step >= 4 ? 'done' : ''}"><strong>৪. ডেলিভারি সম্পন্ন</strong><div style="font-size:12px; margin-top:4px;">হাতে পৌঁছেছে</div></div>
+            </div>
+            <div style="font-size:13.5px; color:var(--ink-secondary); background:var(--bg-oat); padding:12px 14px; border-radius:var(--radius-sm);">
+              ঠিকানা: ${ord.address || 'ঢাকা, বাংলাদেশ'} — আরও জানতে <a href="my-account.html" style="color:var(--brand-forest); font-weight:700; text-decoration:underline;">আমার অ্যাকাউন্ট</a> দেখুন।
+            </div>
+          </div>`;
+      }
+
+      form?.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const q = (input.value || '').trim().toLowerCase().replace(/^#/, '');
+        const orders = JSON.parse(localStorage.getItem('organic_orders_v1') || '[]');
+        const found = orders.find(o =>
+          String(o.id || '').toLowerCase().replace(/^#/, '') === q ||
+          String(o.phone || '').toLowerCase().includes(q)
+        );
+        if (found) {
+          renderOrderCard(found);
+        } else {
+          out.innerHTML = `<div style="background:#FFF4EE; border:1px solid #E5B7A3; color:#8A2E14; padding:14px 16px; border-radius:var(--radius-sm); font-size:14.5px;">দুঃখিত, এই অর্ডার আইডি বা মোবাইল নম্বরে কোনো সক্রিয় অর্ডার পাওয়া যায়নি। সঠিকভাবে আবার চেষ্টা করুন অথবা <a href="contact.html" style="font-weight:700; text-decoration:underline;">যোগাযোগ করুন</a>।</div>`;
+        }
+      });
+
+      document.getElementById('trackDemoBtn')?.addEventListener('click', function() {
+        input.value = '#DR-1001';
+        renderOrderCard({
+          id: '#DR-1001',
+          customerName: 'নমুনা গ্রাহক',
+          phone: '01911125266',
+          status: 'কুরিয়ারে প্রেরণ করা হয়েছে',
+          total: 1450,
+          address: 'ধানমন্ডি, ঢাকা-১২০৯'
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

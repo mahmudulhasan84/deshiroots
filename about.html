@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>আমাদের সম্পর্কে — DeshiRoots</title>
+  <meta name="description" content="DeshiRoots-এর গল্প, খাঁটি ও প্রাকৃতিক খাদ্য সংগ্রহের প্রক্রিয়া এবং মান নিয়ন্ত্রণ সম্পর্কে জানুন।">
+  <link rel="icon" type="image/svg+xml" href="assets/images/deshiroots-favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/unique-theme.css?v=35">
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">মূল কন্টেন্টে যান</a>
+
+  <div class="announcement-bar">
+    <div class="marquee-track">
+      <span class="marquee-item"><span class="marquee-dot">✦</span> ৳১৫০০+ অর্ডারে সারা দেশে সম্পূর্ণ ফ্রি ডেলিভারি</span>
+      <span class="marquee-item"><span class="marquee-dot">✦</span> ১০০% খাঁটি গাওয়া ঘি ও সুন্দরবনের প্রাকৃতিক মধু</span>
+      <span class="marquee-item"><span class="marquee-dot">✦</span> পণ্য হাতে পেয়ে যাচাই করে ক্যাশ অন ডেলিভারি সুবিধা</span>
+      <span class="marquee-item"><span class="marquee-dot">✦</span> অর্ডার ও তথ্যের জন্য কল করুন: 01911125266</span>
+      <span class="marquee-item"><span class="marquee-dot">✦</span> ৳১৫০০+ অর্ডারে সারা দেশে সম্পূর্ণ ফ্রি ডেলিভারি</span>
+      <span class="marquee-item"><span class="marquee-dot">✦</span> ১০০% খাঁটি গাওয়া ঘি ও সুন্দরবনের প্রাকৃতিক মধু</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-main">
+        <button type="button" class="mobile-menu-toggle js-open-mobile-nav" aria-expanded="false" aria-label="মেনু খুলুন">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+
+        <a href="index.html" class="brand-logo" aria-label="DeshiRoots">
+          <svg width="38" height="38" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="40" height="40" rx="12" fill="#1B3B2B"/>
+            <path d="M20 9C14.5 14 12 20 14 26.5C15.5 23.5 17.5 21 20 19C22.5 21 24.5 23.5 26 26.5C28 20 25.5 14 20 9Z" fill="#D9A036"/>
+            <path d="M20 19V31M20 25C17 26 15 28 14 30M20 25C23 26 25 28 26 30" stroke="#FAF7F2" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="brand-name" style="letter-spacing:-0.01em;">DeshiRoots</span>
+        </a>
+
+        <div class="header-search">
+          <form id="headerSearchForm" class="header-search-form">
+            <input type="text" id="headerSearchInput" class="header-search-input" aria-label="পণ্য খুঁজুন" placeholder="ঘি, মধু, খেজুর বা বাদাম খুঁজুন..." autocomplete="off">
+            <button type="submit" class="header-search-btn" aria-label="খুঁজুন">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </button>
+          </form>
+          <div id="headerSearchDropdown" class="search-dropdown"></div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" class="header-pill-btn header-cart-btn js-open-cart" aria-expanded="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span class="js-cart-subtotal">৳0</span>
+            <span class="cart-badge js-cart-count">0</span>
+          </button>
+          <div class="header-more-wrap">
+            <button type="button" class="header-pill-btn header-more-btn js-toggle-more" aria-expanded="false" aria-haspopup="true" aria-label="আরও অপশন">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+              <span class="more-label">আরও</span>
+              <svg class="more-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="header-more-menu" role="menu">
+              <a href="about.html" class="header-more-item" role="menuitem">
+                <span class="header-more-item-icon">🌿</span>
+                <span><span class="header-more-item-title">আমাদের সম্পর্কে</span><span class="header-more-item-sub">DeshiRoots-এর গল্প ও মান যাচাই</span></span>
+              </a>
+              <a href="track-order.html" class="header-more-item" role="menuitem">
+                <span class="header-more-item-icon">📦</span>
+                <span><span class="header-more-item-title">অর্ডার ট্র্যাকিং</span><span class="header-more-item-sub">লাইভ ডেলিভারি অবস্থা জানুন</span></span>
+              </a>
+              <a href="contact.html" class="header-more-item" role="menuitem">
+                <span class="header-more-item-icon">📞</span>
+                <span><span class="header-more-item-title">যোগাযোগ করুন</span><span class="header-more-item-sub">হটলাইন, ঠিকানা ও মেসেজ পাঠান</span></span>
+              </a>
+              <a href="about.html#faq" class="header-more-item" role="menuitem">
+                <span class="header-more-item-icon">❓</span>
+                <span><span class="header-more-item-title">সচরাচর জিজ্ঞাসা</span><span class="header-more-item-sub">ডেলিভারি ও পেমেন্ট নিয়মাবলি</span></span>
+              </a>
+              <div class="header-more-divider"></div>
+              <a href="admin.html" class="header-more-item" role="menuitem">
+                <span class="header-more-item-icon">⚙️</span>
+                <span><span class="header-more-item-title">অ্যাডমিন ড্যাশবোর্ড</span><span class="header-more-item-sub">স্টোর ও অর্ডার ম্যানেজমেন্ট</span></span>
+              </a>
+            </div>
+          </div>
+          <a href="my-account.html" class="header-pill-btn" title="আমার অ্যাকাউন্ট">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            অ্যাকাউন্ট
+          </a>
+        </div>
+      </div>
+
+      <nav class="header-nav-strip" aria-label="মূল নেভিগেশন">
+        <ul class="nav-links-list">
+          <li><a href="index.html" class="nav-link-pill">হোম</a></li>
+          <li><a href="shop.html" class="nav-link-pill">সকল পণ্য</a></li>
+          <li><a href="shop.html?category=ghee" class="nav-link-pill">ঘি</a></li>
+          <li><a href="shop.html?category=oil" class="nav-link-pill">তেল</a></li>
+          <li><a href="shop.html?category=honey" class="nav-link-pill">মধু</a></li>
+          <li><a href="shop.html?category=dates" class="nav-link-pill">খেজুর</a></li>
+          <li><a href="shop.html?category=nuts" class="nav-link-pill">বাদাম</a></li>
+          <li><a href="shop.html?category=herbs" class="nav-link-pill">ভেষজ</a></li>
+          <li><a href="shop.html?category=spices" class="nav-link-pill">মসলা</a></li>
+          <li><a href="shop.html?category=wellness" class="nav-link-pill">সুস্থতা</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <section class="page-hero-banner">
+      <div class="container">
+        <span class="page-hero-eyebrow">আমাদের পরিচয় ও অঙ্গীকার</span>
+        <h1 class="page-hero-title">খাঁটি খাদ্যের শিকড়ে ফেরার গল্প</h1>
+        <p class="page-hero-desc">DeshiRoots বিশ্বাস করে সুস্থ জীবনের শুরু হয় ভেজালমুক্ত, প্রাকৃতিক ও বিশ্বাসযোগ্য খাবার থেকে। আমরা বাংলাদেশের প্রত্যন্ত অঞ্চল ও সেরা উৎস থেকে সরাসরি সংগ্রহ করা প্যান্ট্রি পণ্য আপনার ঘরে পৌঁছে দিই।</p>
+      </div>
+    </section>
+
+    <section class="info-section">
+      <div class="container">
+        <div class="about-story-grid">
+          <div>
+            <span class="section-eyebrow">কেন DeshiRoots</span>
+            <h2 class="section-title" style="margin-bottom:16px;">প্রকৃতি থেকে সরাসরি আপনার রান্নাঘরে</h2>
+            <p style="color:var(--ink-secondary); line-height:1.8; margin-bottom:14px;">বাজারের প্রচলিত কৃত্রিম রঙ, প্রিজারভেটিভ এবং ভেজাল পণ্যের ভিড়ে খাঁটি খাবার খুঁজে পাওয়া কঠিন হয়ে পড়েছে। সেই ভাবনা থেকেই DeshiRoots-এর যাত্রা—যেখানে প্রতিটি ব্যাচ খাঁটি গাওয়া ঘি, সুন্দরবনের মধু, কাঠের ঘানির সরিষার তেল, বগুড়ার হলুদ ও প্রিমিয়াম খেজুর সরাসরি উৎস থেকে সংগ্রহ করে নিজস্ব মান নিয়ন্ত্রণের মাধ্যমে প্যাক করা হয়।</p>
+            <p style="color:var(--ink-secondary); line-height:1.8; margin-bottom:24px;">আমরা প্রতিটি পণ্যের উৎস, উৎপাদন প্রক্রিয়া এবং ফুড-গ্রেড প্যাকিংয়ের ক্ষেত্রে শতভাগ স্বচ্ছতা বজায় রাখি, যেন আপনার পরিবারের প্রতিটি সদস্য নিশ্চিন্তে স্বাস্থ্যকর খাবার উপভোগ করতে পারেন।</p>
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+              <a href="shop.html" class="btn-primary">সব পণ্য দেখুন →</a>
+              <a href="contact.html" class="btn-secondary">যোগাযোগ করুন</a>
+            </div>
+          </div>
+          <div>
+            <img src="assets/images/hero-podium-bag.jpg" alt="DeshiRoots অর্গানিক পণ্য সংগ্রহ" style="width:100%; border-radius:var(--radius-lg); box-shadow:var(--shadow-card); object-fit:cover;">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-section" style="background:var(--bg-oat); border-top:1px solid var(--border-subtle); border-bottom:1px solid var(--border-subtle);">
+      <div class="container">
+        <div style="text-align:center; margin-bottom:36px;">
+          <span class="section-eyebrow">আমাদের মানদণ্ড</span>
+          <h2 class="section-title">প্রতিটি পণ্যে ৪ স্তরের মান নিশ্চয়তা</h2>
+        </div>
+        <div class="about-pillars-grid">
+          <div class="pillar-card">
+            <div class="pillar-icon">🌱</div>
+            <h3 style="font-size:18px; color:var(--brand-forest); margin-bottom:8px;">সরাসরি উৎস থেকে সংগ্রহ</h3>
+            <p style="font-size:14px; color:var(--ink-secondary); line-height:1.6;">কোনো মধ্যস্বত্বভোগী ছাড়াই পাবনা-সিরাজগঞ্জের খামারি, সুন্দরবনের মৌয়াল ও বগুড়ার কৃষকদের কাছ থেকে সরাসরি সংগ্রহ।</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon">🔬</div>
+            <h3 style="font-size:18px; color:var(--brand-forest); margin-bottom:8px;">ভেজালমুক্ত মান পরীক্ষা</h3>
+            <p style="font-size:14px; color:var(--ink-secondary); line-height:1.6;">প্রতিটি ব্যাচ প্যাক করার আগে আর্দ্রতা, ঘ্রাণ, বিশুদ্ধতা এবং খাদ্য নিরাপত্তা যাচাই করা হয়।</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon">🫙</div>
+            <h3 style="font-size:18px; color:var(--brand-forest); margin-bottom:8px;">ফুড-গ্রেড প্যাকিং</h3>
+            <p style="font-size:14px; color:var(--ink-secondary); line-height:1.6;">স্বাস্থ্যসম্মত কাঁচের জার, এয়ারটাইট বক্স ও সিলড পাউচে প্যাকিং, যা পণ্যের তাজা স্বাদ ও পুষ্টিগুণ অটুট রাখে।</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon">🚚</div>
+            <h3 style="font-size:18px; color:var(--brand-forest); margin-bottom:8px;">যাচাই করে পেমেন্ট</h3>
+            <p style="font-size:14px; color:var(--ink-secondary); line-height:1.6;">অগ্রিম টাকা ছাড়াই সারা বাংলাদেশে ক্যাশ অন ডেলিভারি—পণ্য হাতে পেয়ে দেখে পরিশোধের সুবিধা।</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="info-section">
+      <div class="container">
+        <div style="text-align:center; margin-bottom:32px;">
+          <span class="section-eyebrow">সাধারণ প্রশ্নোত্তর</span>
+          <h2 class="section-title">সচরাচর জিজ্ঞাসা (FAQ)</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>ডেলিভারি হতে কতদিন সময় লাগে এবং চার্জ কত? <span>▾</span></summary>
+            <p>ঢাকার ভেতরে সাধারণত ২৪–৪৮ ঘণ্টার মধ্যে (চার্জ ৳৮০) এবং ঢাকার বাইরে সারা দেশে ২–৪ কর্মদিবসের মধ্যে (চার্জ ৳১৫০) ডেলিভারি পৌঁছে দেওয়া হয়। ৳১৫০০ বা তার বেশি অর্ডারে ডেলিভারি সম্পূর্ণ ফ্রি।</p>
+          </details>
+          <details class="faq-item">
+            <summary>পণ্য হাতে পেয়ে যাচাই করে পেমেন্ট করা যাবে কি? <span>▾</span></summary>
+            <p>হ্যাঁ, আমাদের প্রতিটি অর্ডারেই ক্যাশ অন ডেলিভারি সুবিধা রয়েছে। ডেলিভারিম্যানের সামনে প্যাকেজিং ও পণ্য দেখে তারপর পেমেন্ট করতে পারবেন।</p>
+          </details>
+          <details class="faq-item">
+            <summary>কোনো পণ্যে সমস্যা থাকলে রিটার্ন বা রিফান্ড নীতি কী? <span>▾</span></summary>
+            <p>পণ্য নষ্ট বা ভুল ডেলিভারি হলে ডেলিভারির ২৪ ঘণ্টার মধ্যে হটলাইন বা কন্টাক্ট পেইজে জানালে বিনামূল্যে রিপ্লেসমেন্ট বা সম্পূর্ণ রিফান্ড প্রদান করা হয়।</p>
+          </details>
+          <details class="faq-item">
+            <summary>আমার অর্ডার কোথায় আছে তা কীভাবে জানবো? <span>▾</span></summary>
+            <p>উপরে "আরও" মেনু থেকে <a href="track-order.html" style="color:var(--brand-forest); font-weight:700; text-decoration:underline;">অর্ডার ট্র্যাকিং</a> পেইজে গিয়ে আপনার অর্ডার আইডি বা মোবাইল নম্বর দিয়ে তাৎক্ষণিক অবস্থা দেখতে পারবেন।</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:inline-flex; align-items:center; gap:10px;">
+            <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="40" height="40" rx="12" fill="#D9A036"/>
+              <path d="M20 9C14.5 14 12 20 14 26.5C15.5 23.5 17.5 21 20 19C22.5 21 24.5 23.5 26 26.5C28 20 25.5 14 20 9Z" fill="#1B3B2B"/>
+              <path d="M20 19V31M20 25C17 26 15 28 14 30M20 25C23 26 25 28 26 30" stroke="#1B3B2B" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span style="font-family:var(--font-display); font-size:22px; font-weight:700; color:#fff;">DeshiRoots</span>
+          </div>
+          <p class="footer-brand-desc">আমাদের লক্ষ্য প্রতিটি পরিবারের কাছে প্রকৃতির বিশুদ্ধ, রাসায়নিকমুক্ত ও পুষ্টিকর খাদ্যপণ্য পৌঁছে দেওয়া।</p>
+          <div class="footer-socials">
+            <a href="https://facebook.com" target="_blank" class="footer-social-link" aria-label="Facebook">f</a>
+            <a href="https://x.com" target="_blank" class="footer-social-link" aria-label="X">𝕏</a>
+            <a href="https://youtube.com" target="_blank" class="footer-social-link" aria-label="YouTube">▶</a>
+            <a href="https://wa.me/8801911125266" target="_blank" class="footer-social-link" aria-label="WhatsApp">✆</a>
+          </div>
+        </div>
+        <div>
+          <h3 class="footer-col-title">আমাদের পণ্যসমূহ</h3>
+          <ul class="footer-links">
+            <li><a href="shop.html?category=ghee">বিশুদ্ধ ঘি</a></li>
+            <li><a href="shop.html?category=oil">প্রাকৃতিক তেল</a></li>
+            <li><a href="shop.html?category=honey">খাঁটি মধু</a></li>
+            <li><a href="shop.html?category=dates">কালমি খেজুর</a></li>
+            <li><a href="shop.html?category=nuts">প্রিমিয়াম বাদাম</a></li>
+            <li><a href="shop.html?category=herbs">ভেষজ ও চা</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-title">গ্রাহক সেবা</h3>
+          <ul class="footer-links">
+            <li><a href="about.html">আমাদের সম্পর্কে</a></li>
+            <li><a href="track-order.html">অর্ডার ট্র্যাকিং</a></li>
+            <li><a href="contact.html">যোগাযোগ করুন</a></li>
+            <li><a href="my-account.html">আমার অ্যাকাউন্ট</a></li>
+            <li><a href="cart.html">শপিং কার্ট</a></li>
+            <li><a href="admin.html">অ্যাডমিন ড্যাশবোর্ড</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-title">সরাসরি যোগাযোগ</h3>
+          <ul class="footer-links">
+            <li>হটলাইন: <a href="tel:01911125266">01911125266</a></li>
+            <li>ঢাকার ভিতরে ডেলিভারি: ৳৮০</li>
+            <li>ঢাকার বাইরে ডেলিভারি: ৳১৫০</li>
+            <li>ফ্রি ডেলিভারি: ৳১৫০০+ অর্ডারে</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; ২০২৬ DeshiRoots — সর্বস্বত্ব সংরক্ষিত।</div>
+        <img src="assets/images/SSLCommerz-footer-scaled-1-1-2048x96-1.png" alt="পেমেন্ট মেথড" class="footer-payment-strip">
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mobile-bottom-bar" aria-label="মোবাইল টুলবার">
+    <a href="index.html" class="mobile-bar-item"><span>🏠</span>হোম</a>
+    <a href="shop.html" class="mobile-bar-item"><span>🛍️</span>শপ</a>
+    <button type="button" class="mobile-bar-item js-open-cart"><span>🛒</span>কার্ট (<span class="js-cart-count">0</span>)</button>
+    <a href="my-account.html" class="mobile-bar-item"><span>👤</span>অ্যাকাউন্ট</a>
+  </nav>
+
+  <script src="assets/js/products-data.js?v=29"></script>
+  <script src="assets/js/app.js?v=35"></script>
+</body>
+</html>

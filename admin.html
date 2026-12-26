@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/unique-theme.css?v=34">
+  <link rel="stylesheet" href="assets/css/unique-theme.css?v=35">
 </head>
 <body>
   <a href="#main-content" class="skip-link">মূল বিষয়বস্তুতে যান</a>
@@ -29,45 +29,46 @@
         <div class="admin-header-badge">অ্যাডমিন কন্ট্রোল প্যানেল</div>
 
         <div class="header-actions">
-          <a href="my-account.html" class="header-pill-btn">অ্যাকাউন্ট</a>
-          <a href="shop.html" class="header-pill-btn">শপ দেখুন</a>
-          <a href="index.html" class="header-pill-btn header-cart-btn">হোমপেজ →</a>
-        </div>
-      </div>
-
-      <nav class="header-nav-strip" aria-label="অ্যাডমিন নেভিগেশন">
-        <ul class="nav-links-list" role="tablist">
-          <li><button type="button" class="nav-link-pill active js-admin-tab" data-tab="overview" role="tab" aria-selected="true">ড্যাশবোর্ড</button></li>
-          <li><button type="button" class="nav-link-pill js-admin-tab" data-tab="orders" role="tab" aria-selected="false">অর্ডার ম্যানেজমেন্ট</button></li>
-          <li><button type="button" class="nav-link-pill js-admin-tab" data-tab="products" role="tab" aria-selected="false">পণ্য ও স্টক</button></li>
-          <li><button type="button" class="nav-link-pill js-admin-tab" data-tab="settings" role="tab" aria-selected="false">ডেলিভারি ও সেটিংস</button></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main-content" class="container" style="padding:32px 24px 72px; flex:1;">
-    <!-- KPI Row (Always Visible Summary) -->
-    <section aria-label="স্টোর পরিসংখ্যান" style="margin-bottom:28px;">
-      <div class="admin-kpi-grid" id="adminKpiGrid"></div>
-    </section>
-
-    <!-- Tab 1: Overview -->
-    <section id="adminTabOverview" class="admin-tab-panel active">
-      <div class="admin-two-col">
-        <div class="admin-card">
-          <div class="admin-card-head">
-            <h2 class="admin-card-title">ক্যাটাগরি ভিত্তিক পণ্য বিশ্লেষণ</h2>
-            <a href="shop.html" class="section-link">শপ দেখুন →</a>
+          <button type="button" class="header-pill-btn header-cart-btn js-open-cart" aria-expanded="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span class="js-cart-subtotal">৳0</span>
+            <span class="cart-badge js-cart-count">0</span>
+          </button>
+          <div class="header-more-wrap">
+            <button type="button" class="header-pill-btn header-more-btn js-toggle-more" aria-expanded="false" aria-haspopup="true" aria-label="আরও অপশন">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+              <span class="more-label">আরও</span>
+              <svg class="more-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="header-more-menu" role="menu">
+              <a href="about.html" class="header-more-item" role="menuitem">
+                <span class="header-more-item-icon">🌿</span>
+                <span><span class="header-more-item-title">আমাদের সম্পর্কে</span><span class="header-more-item-sub">DeshiRoots-এর গল্প ও মান যাচাই</span></span>
+              </a>
+              <a href="track-order.html" class="header-more-item" role="menuitem">
+                <span class="header-more-item-icon">📦</span>
+                <span><span class="header-more-item-title">অর্ডার ট্র্যাকিং</span><span class="header-more-item-sub">লাইভ ডেলিভারি অবস্থা জানুন</span></span>
+              </a>
+              <a href="contact.html" class="header-more-item" role="menuitem">
+                <span class="header-more-item-icon">📞</span>
+                <span><span class="header-more-item-title">যোগাযোগ করুন</span><span class="header-more-item-sub">হটলাইন, ঠিকানা ও মেসেজ পাঠান</span></span>
+              </a>
+              <a href="about.html#faq" class="header-more-item" role="menuitem">
+                <span class="header-more-item-icon">❓</span>
+                <span><span class="header-more-item-title">সচরাচর জিজ্ঞাসা</span><span class="header-more-item-sub">ডেলিভারি ও পেমেন্ট নিয়মাবলি</span></span>
+              </a>
+              <div class="header-more-divider"></div>
+              <a href="admin.html" class="header-more-item" role="menuitem">
+                <span class="header-more-item-icon">⚙️</span>
+                <span><span class="header-more-item-title">অ্যাডমিন ড্যাশবোর্ড</span><span class="header-more-item-sub">স্টোর ও অর্ডার ম্যানেজমেন্ট</span></span>
+              </a>
+            </div>
           </div>
-          <div id="adminCategoryBars"></div>
+          <a href="my-account.html" class="header-pill-btn" title="আমার অ্যাকাউন্ট">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            অ্যাকাউন্ট
+          </a>
         </div>
-
-        <div class="admin-card">
-          <div class="admin-card-head">
-            <h2 class="admin-card-title">সাম্প্রতিক অর্ডারসমূহ</h2>
-            <button type="button" class="section-link js-switch-admin-tab" data-tab="orders">সব অর্ডার →</button>
-          </div>
           <div id="adminRecentOrders"></div>
         </div>
       </div>
@@ -213,7 +214,7 @@
   </footer>
 
   <script src="assets/js/products-data.js?v=29"></script>
-  <script src="assets/js/app.js?v=33"></script>
+  <script src="assets/js/app.js?v=35"></script>
   <script src="assets/js/admin.js?v=29"></script>
 </body>
 </html>

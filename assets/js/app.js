@@ -456,6 +456,9 @@
           <li><a href="shop.html?category=herbs" style="display:block; padding:8px 10px; border-radius:8px;">ভেষজ ও চা</a></li>
           <li><a href="shop.html?category=spices" style="display:block; padding:8px 10px; border-radius:8px;">মসলা</a></li>
           <li><a href="shop.html?category=wellness" style="display:block; padding:8px 10px; border-radius:8px;">সুস্থতা</a></li>
+          <li style="border-top:1px solid var(--border-subtle); margin-top:6px; padding-top:8px;"><a href="about.html" style="display:block; padding:8px 10px; border-radius:8px;">আমাদের সম্পর্কে</a></li>
+          <li><a href="track-order.html" style="display:block; padding:8px 10px; border-radius:8px;">অর্ডার ট্র্যাকিং</a></li>
+          <li><a href="contact.html" style="display:block; padding:8px 10px; border-radius:8px;">যোগাযোগ</a></li>
           <li><a href="my-account.html" style="display:block; padding:8px 10px; border-radius:8px; color:var(--brand-forest);">আমার অ্যাকাউন্ট ও অর্ডার</a></li>
         </ul>
       </aside>
@@ -1009,6 +1012,11 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        const moreWrap = document.querySelector('.header-more-wrap.open');
+        if (moreWrap) {
+          moreWrap.classList.remove('open');
+          moreWrap.querySelector('.js-toggle-more')?.setAttribute('aria-expanded', 'false');
+        }
         const qv = document.getElementById('quickViewModal');
         const om = document.getElementById('orderModal');
         if (qv?.classList.contains('open')) qv.classList.remove('open');
@@ -1504,6 +1512,11 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        const moreWrap = document.querySelector('.header-more-wrap.open');
+        if (moreWrap) {
+          moreWrap.classList.remove('open');
+          moreWrap.querySelector('.js-toggle-more')?.setAttribute('aria-expanded', 'false');
+        }
         const qv = document.getElementById('quickViewModal');
         const om = document.getElementById('orderModal');
         if (qv?.classList.contains('open')) qv.classList.remove('open');
@@ -1515,6 +1528,20 @@
     });
 
     document.addEventListener('click', (e) => {
+      const moreBtn = e.target.closest('.js-toggle-more');
+      if (moreBtn) {
+        e.preventDefault();
+        const wrap = moreBtn.closest('.header-more-wrap');
+        const isOpen = wrap.classList.toggle('open');
+        moreBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        return;
+      }
+      if (!e.target.closest('.header-more-wrap')) {
+        document.querySelectorAll('.header-more-wrap.open').forEach(w => {
+          w.classList.remove('open');
+          w.querySelector('.js-toggle-more')?.setAttribute('aria-expanded', 'false');
+        });
+      }
       if (!e.target.closest('.header-search') && searchDropdown) {
         searchDropdown.style.display = 'none';
       }
