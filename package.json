@@ -1,0 +1,14 @@
+{
+  "name": "deshiroots",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "DeshiRoots — Pure & Natural Organic Pantry D2C e-commerce storefront",
+  "scripts": {
+    "deploy": "cf deploy .",
+    "deploy:dry-run": "cf deploy . --dry-run"
+  },
+  "devDependencies": {
+    "cf": "^1.4.0"
+  }
+}
