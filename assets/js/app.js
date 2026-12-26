@@ -158,8 +158,31 @@
     return String(num).replace(/\d/g, d => map[d] || d);
   }
 
-  function syncTopNavCategory(catSlug) {
+  function syncTopNavCategory(catSlug, viewMode) {
     const slug = (catSlug || 'all').toLowerCase();
+    const isBestseller = (viewMode || '').toLowerCase() === 'bestseller';
+    document.querySelectorAll('.header-cat-item').forEach(link => {
+      const href = link.getAttribute('href') || '';
+      const qIdx = href.indexOf('?category=');
+      const linkCat = qIdx !== -1 ? href.slice(qIdx + 10).toLowerCase() : 'all';
+      const isActive = !isBestseller && linkCat === slug;
+      link.classList.toggle('active', isActive);
+      if (isActive) {
+        link.setAttribute('aria-current', 'page');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+    const shopNavLink = document.querySelector('.header-center-link[data-nav="shop"]');
+    const catNavBtn = document.querySelector('.header-center-link[data-nav="categories"]');
+    if (shopNavLink) {
+      shopNavLink.classList.toggle('active', isBestseller);
+      if (isBestseller) shopNavLink.setAttribute('aria-current', 'page');
+      else shopNavLink.removeAttribute('aria-current');
+    }
+    if (catNavBtn) {
+      catNavBtn.classList.toggle('active', !isBestseller);
+    }
     document.querySelectorAll('.header-nav-strip .nav-link-pill').forEach(link => {
       const href = link.getAttribute('href') || '';
       if (!href.startsWith('shop.html')) {
@@ -927,6 +950,7 @@
     const params = new URLSearchParams(window.location.search);
     const state = {
       category: (params.get('category') || 'all').toLowerCase(),
+      view: (params.get('view') || '').toLowerCase(),
       search: params.get('search') || params.get('s') || '',
       maxPrice: parseInt(params.get('max_price'), 10) || 2000,
       rating: parseInt(params.get('rating'), 10) || 0,
@@ -980,25 +1004,33 @@
     }
 
     function syncShopURLAndHeader() {
-      const catLabel = CATEGORY_NAMES[state.category] || 'সকল পণ্য';
-      const heroHeading = CATEGORY_HERO_TITLES[state.category] || 'DeshiRoots Store';
-      document.title = state.category === 'all'
-        ? 'শপ — DeshiRoots'
-        : `${catLabel} — DeshiRoots`;
+      const isBestseller = state.view === 'bestseller' && state.category === 'all';
+      const catLabel = isBestseller ? 'বেস্টসেলার পণ্য' : (CATEGORY_NAMES[state.category] || 'সকল পণ্য');
+      const heroHeading = isBestseller ? 'হাইলাইট ও বেস্টসেলার পণ্য' : (CATEGORY_HERO_TITLES[state.category] || 'DeshiRoots Store');
+      document.title = isBestseller
+        ? 'শপ (বেস্টসেলার) — DeshiRoots'
+        : (state.category === 'all' ? 'শপ — DeshiRoots' : `${catLabel} — DeshiRoots`);
 
       const pageTitleEl = document.getElementById('shopPageTitle');
       if (pageTitleEl) pageTitleEl.textContent = heroHeading;
 
       const breadcrumbEl = document.getElementById('shopBreadcrumb');
       if (breadcrumbEl) {
-        breadcrumbEl.innerHTML = state.category === 'all'
-          ? `<a href="index.html">হোম</a> / <strong>শপ</strong>`
-          : `<a href="index.html">হোম</a> / <a href="shop.html">শপ</a> / <strong>${escapeHTML(catLabel)}</strong>`;
+        breadcrumbEl.innerHTML = isBestseller
+          ? `<a href="index.html">হোম</a> / <strong>শপ (বেস্টসেলার)</strong>`
+          : (state.category === 'all'
+            ? `<a href="index.html">হোম</a> / <strong>সকল পণ্য</strong>`
+            : `<a href="index.html">হোম</a> / <a href="shop.html">ক্যাটাগরি</a> / <strong>${escapeHTML(catLabel)}</strong>`);
       }
 
-      syncTopNavCategory(state.category);
+      syncTopNavCategory(state.category, state.view);
 
       const url = new URL(window.location.href);
+      if (state.view) {
+        url.searchParams.set('view', state.view);
+      } else {
+        url.searchParams.delete('view');
+      }
       if (state.category === 'all') {
         url.searchParams.delete('category');
       } else {
@@ -1015,19 +1047,26 @@
     document.querySelectorAll('.js-shop-cat').forEach(btn => {
       btn.addEventListener('click', () => {
         state.category = btn.dataset.category || 'all';
+        state.view = '';
         state.page = 1;
         applyFilters();
       });
     });
 
-    // Smoothly handle top-nav category clicks while already on shop.html
-    document.querySelectorAll('.header-nav-strip .nav-link-pill[href^="shop.html"]').forEach(link => {
+    // Smoothly handle top-nav category & shop clicks while already on shop.html
+    document.querySelectorAll('.header-cat-item[href^="shop.html"], .header-center-link[href^="shop.html"], .header-nav-strip .nav-link-pill[href^="shop.html"]').forEach(link => {
       link.addEventListener('click', (e) => {
         e.preventDefault();
         const href = link.getAttribute('href') || '';
-        const qIdx = href.indexOf('?category=');
-        state.category = qIdx !== -1 ? href.slice(qIdx + 10).toLowerCase() : 'all';
+        const u = new URL(href, window.location.origin);
+        state.category = (u.searchParams.get('category') || 'all').toLowerCase();
+        state.view = (u.searchParams.get('view') || '').toLowerCase();
         state.page = 1;
+        const wrap = link.closest('.header-cat-wrap');
+        if (wrap) {
+          wrap.classList.remove('open');
+          wrap.querySelector('.js-toggle-cat-menu')?.setAttribute('aria-expanded', 'false');
+        }
         applyFilters();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
@@ -1036,13 +1075,19 @@
     function applyFilters() {
       // Update active category button & top navbar pill + title
       document.querySelectorAll('.js-shop-cat').forEach(b => {
-        b.classList.toggle('active', b.dataset.category === state.category);
+        b.classList.toggle('active', state.view !== 'bestseller' && b.dataset.category === state.category);
       });
       syncShopURLAndHeader();
 
       let baseList = state.category === 'all'
         ? uniqueProducts
         : uniqueProducts.filter(p => (p.category_slugs || []).includes(state.category));
+
+      if (state.view === 'bestseller' && state.category === 'all') {
+        baseList = [...uniqueProducts]
+          .filter(p => ((p.rating || 0) >= 4.9 && (p.review_count || 0) >= 20) || (p.on_sale && (p.discount_percent || 0) >= 12))
+          .sort((a, b) => ((b.review_count || 0) * (b.rating || 4.5)) - ((a.review_count || 0) * (a.rating || 4.5)));
+      }
 
       if (state.search) {
         baseList = searchProducts(state.search, baseList);
@@ -1123,6 +1168,11 @@
         if (moreWrap) {
           moreWrap.classList.remove('open');
           moreWrap.querySelector('.js-toggle-more')?.setAttribute('aria-expanded', 'false');
+        }
+        const catWrap = document.querySelector('.header-cat-wrap.open');
+        if (catWrap) {
+          catWrap.classList.remove('open');
+          catWrap.querySelector('.js-toggle-cat-menu')?.setAttribute('aria-expanded', 'false');
         }
         const qv = document.getElementById('quickViewModal');
         const om = document.getElementById('orderModal');
@@ -1636,6 +1686,11 @@
           moreWrap.classList.remove('open');
           moreWrap.querySelector('.js-toggle-more')?.setAttribute('aria-expanded', 'false');
         }
+        const catWrap = document.querySelector('.header-cat-wrap.open');
+        if (catWrap) {
+          catWrap.classList.remove('open');
+          catWrap.querySelector('.js-toggle-cat-menu')?.setAttribute('aria-expanded', 'false');
+        }
         const qv = document.getElementById('quickViewModal');
         const om = document.getElementById('orderModal');
         if (qv?.classList.contains('open')) qv.classList.remove('open');
@@ -1647,6 +1702,20 @@
     });
 
     document.addEventListener('click', (e) => {
+      const catBtn = e.target.closest('.js-toggle-cat-menu');
+      if (catBtn) {
+        e.preventDefault();
+        const wrap = catBtn.closest('.header-cat-wrap');
+        const isOpen = wrap.classList.toggle('open');
+        catBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        return;
+      }
+      if (!e.target.closest('.header-cat-wrap')) {
+        document.querySelectorAll('.header-cat-wrap.open').forEach(w => {
+          w.classList.remove('open');
+          w.querySelector('.js-toggle-cat-menu')?.setAttribute('aria-expanded', 'false');
+        });
+      }
       const moreBtn = e.target.closest('.js-toggle-more');
       if (moreBtn) {
         e.preventDefault();

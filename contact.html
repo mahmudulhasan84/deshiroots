@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/unique-theme.css?v=42">
+  <link rel="stylesheet" href="assets/css/unique-theme.css?v=44">
 </head>
 <body>
   <a href="#mainContent" class="skip-link">মূল কন্টেন্টে যান</a>
@@ -25,54 +25,54 @@
           <img src="assets/images/deshiroots-logo.png" alt="DeshiRoots" class="brand-logo-img">
         </a>
 
-        <div class="header-search">
-          <form id="headerSearchForm" class="header-search-form">
-            <input type="text" id="headerSearchInput" class="header-search-input" aria-label="পণ্য খুঁজুন" placeholder="ঘি, মধু, খেজুর বা বাদাম খুঁজুন..." autocomplete="off">
-            <button type="submit" class="header-search-btn" aria-label="খুঁজুন">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            </button>
-          </form>
-          <div id="headerSearchDropdown" class="search-dropdown"></div>
-        </div>
+        <nav class="header-center-nav" aria-label="মূল নেভিগেশন">
+          <ul class="header-center-list">
+            <li><a href="index.html" class="header-center-link" data-nav="home">হোম</a></li>
+            <li><a href="shop.html?view=bestseller" class="header-center-link" data-nav="shop">শপ</a></li>
+            <li class="header-cat-wrap">
+              <button type="button" class="header-center-link js-toggle-cat-menu" data-nav="categories" aria-expanded="false" aria-haspopup="true">
+                <span>ক্যাটাগরি</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="header-cat-menu" role="menu">
+                <a href="shop.html" class="header-cat-item" role="menuitem">সকল পণ্য</a>
+                <a href="shop.html?category=ghee" class="header-cat-item" role="menuitem">ঘি</a>
+                <a href="shop.html?category=oil" class="header-cat-item" role="menuitem">তেল</a>
+                <a href="shop.html?category=honey" class="header-cat-item" role="menuitem">মধু</a>
+                <a href="shop.html?category=dates" class="header-cat-item" role="menuitem">খেজুর</a>
+                <a href="shop.html?category=nuts" class="header-cat-item" role="menuitem">বাদাম</a>
+                <a href="shop.html?category=herbs" class="header-cat-item" role="menuitem">ভেষজ</a>
+                <a href="shop.html?category=spices" class="header-cat-item" role="menuitem">মসলা</a>
+                <a href="shop.html?category=wellness" class="header-cat-item" role="menuitem">সুস্থতা</a>
+              </div>
+            </li>
+            <li><a href="contact.html" class="header-center-link active" data-nav="contact">যোগাযোগ</a></li>
+          </ul>
+        </nav>
 
-        <div class="header-actions">
-          <button type="button" class="header-pill-btn header-cart-btn js-open-cart" aria-expanded="false">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-            <span class="header-cart-meta"><span class="js-cart-subtotal">৳0</span> <span class="cart-badge js-cart-count">0</span></span>
-          </button>
-          <a href="my-account.html" class="header-pill-btn" title="আমার অ্যাকাউন্ট">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            <span>অ্যাকাউন্ট</span>
-          </a>
-          <div class="header-more-wrap">
-            <button type="button" class="header-pill-btn header-more-btn js-toggle-more" aria-expanded="false" aria-haspopup="true" aria-label="আরও">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/><circle cx="5" cy="12" r="1.2"/></svg>
-              <span>আরও</span>
+        <div class="header-right-group">
+          <div class="header-search">
+            <form id="headerSearchForm" class="header-search-form">
+              <input type="text" id="headerSearchInput" class="header-search-input" aria-label="পণ্য খুঁজুন" placeholder="পণ্য খুঁজুন..." autocomplete="off">
+              <button type="submit" class="header-search-btn" aria-label="খুঁজুন">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </button>
+            </form>
+            <div id="headerSearchDropdown" class="search-dropdown"></div>
+          </div>
+
+          <div class="header-actions">
+            <button type="button" class="header-icon-action header-cart-action js-open-cart" aria-expanded="false" aria-label="শপিং কার্ট">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              <span class="cart-badge js-cart-count">0</span>
             </button>
-            <div class="header-more-menu" role="menu">
-              <a href="about.html" class="header-more-item" role="menuitem">আমাদের সম্পর্কে</a>
-              <a href="track-order.html" class="header-more-item" role="menuitem">অর্ডার ট্র্যাকিং</a>
-              <a href="contact.html" class="header-more-item" role="menuitem">যোগাযোগ করুন</a>
-              <a href="about.html#faq" class="header-more-item" role="menuitem">সচরাচর জিজ্ঞাসা</a>
-            </div>
+            <a href="my-account.html" class="header-icon-action header-signup-action" title="সাইন আপ / অ্যাকাউন্ট">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>সাইন আপ</span>
+            </a>
           </div>
         </div>
       </div>
-
-      <nav class="header-nav-strip" aria-label="মূল নেভিগেশন">
-        <ul class="nav-links-list">
-          <li><a href="index.html" class="nav-link-pill">হোম</a></li>
-          <li><a href="shop.html" class="nav-link-pill">সকল পণ্য</a></li>
-          <li><a href="shop.html?category=ghee" class="nav-link-pill">ঘি</a></li>
-          <li><a href="shop.html?category=oil" class="nav-link-pill">তেল</a></li>
-          <li><a href="shop.html?category=honey" class="nav-link-pill">মধু</a></li>
-          <li><a href="shop.html?category=dates" class="nav-link-pill">খেজুর</a></li>
-          <li><a href="shop.html?category=nuts" class="nav-link-pill">বাদাম</a></li>
-          <li><a href="shop.html?category=herbs" class="nav-link-pill">ভেষজ</a></li>
-          <li><a href="shop.html?category=spices" class="nav-link-pill">মসলা</a></li>
-          <li><a href="shop.html?category=wellness" class="nav-link-pill">সুস্থতা</a></li>
-        </ul>
-      </nav>
     </div>
   </header>
 
@@ -155,6 +155,85 @@
         </div>
       </div>
     </section>
+
+    <!-- About Section Content Merged into Contact Page -->
+    <section id="about-us" class="info-section" style="border-top:1px solid var(--border-subtle);">
+      <div class="container">
+        <div class="about-story-grid">
+          <div>
+            <span class="section-eyebrow">আমাদের পরিচয় ও অঙ্গীকার</span>
+            <h2 class="section-title" style="margin-bottom:16px;">খাঁটি খাদ্যের শিকড়ে ফেরার গল্প</h2>
+            <p style="color:var(--ink-secondary); line-height:1.8; margin-bottom:14px;">DeshiRoots বিশ্বাস করে সুস্থ জীবনের শুরু হয় ভেজালমুক্ত, প্রাকৃতিক ও বিশ্বাসযোগ্য খাবার থেকে। বাজারের প্রচলিত কৃত্রিম রঙ, প্রিজারভেটিভ এবং ভেজাল পণ্যের ভিড়ে খাঁটি খাবার খুঁজে পাওয়া কঠিন হয়ে পড়েছে। সেই ভাবনা থেকেই DeshiRoots-এর যাত্রা—যেখানে প্রতিটি ব্যাচ খাঁটি গাওয়া ঘি, সুন্দরবনের মধু, কাঠের ঘানির সরিষার তেল, বগুড়ার হলুদ ও প্রিমিয়াম খেজুর সরাসরি উৎস থেকে সংগ্রহ করে নিজস্ব মান নিয়ন্ত্রণের মাধ্যমে প্যাক করা হয়।</p>
+            <p style="color:var(--ink-secondary); line-height:1.8; margin-bottom:24px;">আমরা প্রতিটি পণ্যের উৎস, উৎপাদন প্রক্রিয়া এবং ফুড-গ্রেড প্যাকিংয়ের ক্ষেত্রে শতভাগ স্বচ্ছতা বজায় রাখি, যেন আপনার পরিবারের প্রতিটি সদস্য নিশ্চিন্তে স্বাস্থ্যকর খাবার উপভোগ করতে পারেন।</p>
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+              <a href="shop.html?view=bestseller" class="btn-primary">বেস্টসেলার পণ্য দেখুন →</a>
+              <a href="track-order.html" class="btn-secondary">অর্ডার ট্র্যাকিং</a>
+            </div>
+          </div>
+          <div>
+            <img src="assets/images/hero-podium-bag.jpg" alt="DeshiRoots অর্গানিক পণ্য সংগ্রহ" style="width:100%; border-radius:var(--radius-lg); box-shadow:var(--shadow-card); object-fit:cover;">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-section" style="background:var(--bg-oat); border-top:1px solid var(--border-subtle); border-bottom:1px solid var(--border-subtle);">
+      <div class="container">
+        <div style="text-align:center; margin-bottom:36px;">
+          <span class="section-eyebrow">আমাদের মানদণ্ড</span>
+          <h2 class="section-title">প্রতিটি পণ্যে ৪ স্তরের মান নিশ্চয়তা</h2>
+        </div>
+        <div class="about-pillars-grid">
+          <div class="pillar-card">
+            <div class="pillar-icon">🌱</div>
+            <h3 style="font-size:18px; color:var(--brand-forest); margin-bottom:8px;">সরাসরি উৎস থেকে সংগ্রহ</h3>
+            <p style="font-size:14px; color:var(--ink-secondary); line-height:1.6;">কোনো মধ্যস্বত্বভোগী ছাড়াই পাবনা-সিরাজগঞ্জের খামারি, সুন্দরবনের মৌয়াল ও বগুড়ার কৃষকদের কাছ থেকে সরাসরি সংগ্রহ।</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon">🔬</div>
+            <h3 style="font-size:18px; color:var(--brand-forest); margin-bottom:8px;">ভেজালমুক্ত মান পরীক্ষা</h3>
+            <p style="font-size:14px; color:var(--ink-secondary); line-height:1.6;">প্রতিটি ব্যাচ প্যাক করার আগে আর্দ্রতা, ঘ্রাণ, বিশুদ্ধতা এবং খাদ্য নিরাপত্তা যাচাই করা হয়।</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon">🫙</div>
+            <h3 style="font-size:18px; color:var(--brand-forest); margin-bottom:8px;">ফুড-গ্রেড প্যাকিং</h3>
+            <p style="font-size:14px; color:var(--ink-secondary); line-height:1.6;">স্বাস্থ্যসম্মত কাঁচের জার, এয়ারটাইট বক্স ও সিলড পাউচে প্যাকিং, যা পণ্যের তাজা স্বাদ ও পুষ্টিগুণ অটুট রাখে।</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon">🚚</div>
+            <h3 style="font-size:18px; color:var(--brand-forest); margin-bottom:8px;">যাচাই করে পেমেন্ট</h3>
+            <p style="font-size:14px; color:var(--ink-secondary); line-height:1.6;">অগ্রিম টাকা ছাড়াই সারা বাংলাদেশে ক্যাশ অন ডেলিভারি—পণ্য হাতে পেয়ে দেখে পরিশোধের সুবিধা।</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="info-section">
+      <div class="container">
+        <div style="text-align:center; margin-bottom:32px;">
+          <span class="section-eyebrow">সাধারণ প্রশ্নোত্তর</span>
+          <h2 class="section-title">সচরাচর জিজ্ঞাসা (FAQ)</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>ডেলিভারি হতে কতদিন সময় লাগে এবং চার্জ কত? <span>▾</span></summary>
+            <p>ঢাকার ভেতরে সাধারণত ২৪–৪৮ ঘণ্টার মধ্যে (চার্জ ৳৮০) এবং ঢাকার বাইরে সারা দেশে ২–৪ কর্মদিবসের মধ্যে (চার্জ ৳১৫০) ডেলিভারি পৌঁছে দেওয়া হয়। ৳১৫০০ বা তার বেশি অর্ডারে ডেলিভারি সম্পূর্ণ ফ্রি।</p>
+          </details>
+          <details class="faq-item">
+            <summary>পণ্য হাতে পেয়ে যাচাই করে পেমেন্ট করা যাবে কি? <span>▾</span></summary>
+            <p>হ্যাঁ, আমাদের প্রতিটি অর্ডারেই ক্যাশ অন ডেলিভারি সুবিধা রয়েছে। ডেলিভারিম্যানের সামনে প্যাকেজিং ও পণ্য দেখে তারপর পেমেন্ট করতে পারবেন।</p>
+          </details>
+          <details class="faq-item">
+            <summary>কোনো পণ্যে সমস্যা থাকলে রিটার্ন বা রিফান্ড নীতি কী? <span>▾</span></summary>
+            <p>পণ্য নষ্ট বা ভুল ডেলিভারি হলে ডেলিভারির ২৪ ঘণ্টার মধ্যে হটলাইন বা কন্টাক্ট পেইজে জানালে বিনামূল্যে রিপ্লেসমেন্ট বা সম্পূর্ণ রিফান্ড প্রদান করা হয়।</p>
+          </details>
+          <details class="faq-item">
+            <summary>আমার অর্ডার কোথায় আছে তা কীভাবে জানবো? <span>▾</span></summary>
+            <p><a href="track-order.html" style="color:var(--brand-forest); font-weight:700; text-decoration:underline;">অর্ডার ট্র্যাকিং</a> পেইজে গিয়ে আপনার অর্ডার আইডি বা মোবাইল নম্বর দিয়ে তাৎক্ষণিক অবস্থা দেখতে পারবেন।</p>
+          </details>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -219,7 +298,7 @@
   </nav>
 
   <script src="assets/js/products-data.js?v=29"></script>
-  <script src="assets/js/app.js?v=43"></script>
+  <script src="assets/js/app.js?v=44"></script>
   <script>
     document.getElementById('contactSupportForm')?.addEventListener('submit', function(e) {
       e.preventDefault();
