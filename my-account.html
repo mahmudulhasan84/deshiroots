@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>আমার অ্যাকাউন্ট — DeshiRoots</title>
+  <title>সাইন ইন ও অ্যাকাউন্ট — DeshiRoots</title>
+  <meta name="description" content="আপনার DeshiRoots অ্যাকাউন্টে Google, Facebook বা মোবাইল নম্বর দিয়ে সাইন ইন করুন অথবা নতুন অ্যাকাউন্ট তৈরি করুন।">
   <link rel="icon" type="image/svg+xml" href="assets/images/deshiroots-favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/unique-theme.css?v=36">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/unique-theme.css?v=37">
 </head>
 <body>
-  <a href="#main-content" class="skip-link">মূল বিষয়বস্তুতে যান</a>
+  <a href="#main-content" class="skip-link">মূল কন্টেন্টে যান</a>
 
-  <!-- Announcement Marquee -->
   <div class="announcement-bar">
     <div class="marquee-track">
       <span class="marquee-item"><span class="marquee-dot">✦</span> ৳১৫০০+ অর্ডারে সারা দেশে সম্পূর্ণ ফ্রি ডেলিভারি</span>
@@ -22,12 +22,9 @@
       <span class="marquee-item"><span class="marquee-dot">✦</span> অর্ডার ও তথ্যের জন্য কল করুন: 01911125266</span>
       <span class="marquee-item"><span class="marquee-dot">✦</span> ৳১৫০০+ অর্ডারে সারা দেশে সম্পূর্ণ ফ্রি ডেলিভারি</span>
       <span class="marquee-item"><span class="marquee-dot">✦</span> ১০০% খাঁটি গাওয়া ঘি ও সুন্দরবনের প্রাকৃতিক মধু</span>
-      <span class="marquee-item"><span class="marquee-dot">✦</span> পণ্য হাতে পেয়ে যাচাই করে ক্যাশ অন ডেলিভারি সুবিধা</span>
-      <span class="marquee-item"><span class="marquee-dot">✦</span> অর্ডার ও তথ্যের জন্য কল করুন: 01911125266</span>
     </div>
   </div>
 
-  <!-- Floating Glass Header -->
   <header class="site-header">
     <div class="container">
       <div class="header-main">
@@ -95,52 +92,120 @@
     </div>
   </header>
 
-  <section class="page-hero-bar">
-    <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
-      <div>
-        <div class="breadcrumb"><a href="index.html">হোম</a> / <strong>আমার অ্যাকাউন্ট</strong></div>
-        <h1 class="section-title">অ্যাকাউন্ট ও ড্যাশবোর্ড</h1>
-      </div>
-      <a href="admin.html" class="btn-primary">অ্যাডমিন ড্যাশবোর্ড →</a>
-    </div>
-  </section>
-
-  <main id="main-content" class="container" style="padding:36px 24px 70px;">
-    <div id="accountStatsGrid" class="admin-kpi-grid" style="grid-template-columns:repeat(3, 1fr); margin-bottom:26px;"></div>
-
-    <div class="admin-two-col">
-      <div class="admin-card">
-        <div class="admin-card-head" style="flex-wrap:wrap; gap:10px;">
-          <h2 class="admin-card-title">আপনার সাম্প্রতিক অর্ডারসমূহ</h2>
-          <input type="text" id="accountOrderSearch" class="admin-input" aria-label="অর্ডার আইডি বা মোবাইল দিয়ে খুঁজুন" placeholder="অর্ডার আইডি বা ফোন...">
-        </div>
-        <div id="accountOrdersRoot"></div>
+  <main id="main-content" class="container" style="padding:42px 24px 72px;">
+    <!-- Guest View: Sign In / Sign Up -->
+    <section id="authGuestSection">
+      <div style="text-align:center; margin-bottom:26px;">
+        <h1 class="section-title" style="margin-bottom:6px;">আপনার অ্যাকাউন্টে প্রবেশ করুন</h1>
+        <p style="color:var(--ink-secondary); font-size:15px;">দ্রুত অর্ডার ও অর্ডার হিস্ট্রি দেখতে সাইন ইন করুন অথবা নতুন অ্যাকাউন্ট তৈরি করুন</p>
       </div>
 
-      <div class="admin-card">
-        <div class="admin-card-head">
-          <h2 class="admin-card-title">সংরক্ষিত ডেলিভারি প্রোফাইল</h2>
+      <div class="auth-shell">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" id="tabSignInBtn" class="auth-tab-btn active" role="tab" aria-selected="true">সাইন ইন</button>
+          <button type="button" id="tabSignUpBtn" class="auth-tab-btn" role="tab" aria-selected="false">নতুন অ্যাকাউন্ট</button>
         </div>
-        <form id="accountProfileForm">
-          <div style="margin-bottom:12px;">
-            <label for="accProfName" style="display:block; font-size:13px; font-weight:700; margin-bottom:4px;">আপনার নাম</label>
-            <input type="text" id="accProfName" class="admin-input" style="width:100%;" placeholder="যেমন: হামীম মাহমুদ">
+
+        <div class="auth-social-stack">
+          <button type="button" id="btnGoogleSignIn" class="auth-social-btn">
+            <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+              <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+            </svg>
+            Google দিয়ে সাইন ইন করুন
+          </button>
+          <button type="button" id="btnFacebookSignIn" class="auth-social-btn fb-btn">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+            Facebook দিয়ে সাইন ইন করুন
+          </button>
+        </div>
+
+        <div class="auth-divider">অথবা মোবাইল নম্বর দিয়ে</div>
+
+        <!-- Sign In Form -->
+        <form id="signInForm">
+          <div class="auth-field">
+            <label for="siPhone">মোবাইল নম্বর *</label>
+            <input id="siPhone" type="tel" required placeholder="01XXXXXXXXX">
           </div>
-          <div style="margin-bottom:12px;">
-            <label for="accProfPhone" style="display:block; font-size:13px; font-weight:700; margin-bottom:4px;">মোবাইল নম্বর</label>
-            <input type="tel" id="accProfPhone" class="admin-input" style="width:100%;" placeholder="01XXXXXXXXX">
+          <div class="auth-field">
+            <label for="siPassword">পাসওয়ার্ড *</label>
+            <input id="siPassword" type="password" required placeholder="আপনার পাসওয়ার্ড লিখুন">
           </div>
-          <div style="margin-bottom:16px;">
-            <label for="accProfAddress" style="display:block; font-size:13px; font-weight:700; margin-bottom:4px;">ডেলিভারি ঠিকানা</label>
-            <textarea id="accProfAddress" rows="3" class="admin-input" style="width:100%;" placeholder="বাসা/রোড, এলাকা, থানা, জেলা"></textarea>
+          <button type="submit" class="btn-primary" style="width:100%; justify-content:center; padding:12px;">সাইন ইন করুন</button>
+        </form>
+
+        <!-- Sign Up Form -->
+        <form id="signUpForm" style="display:none;">
+          <div class="auth-field">
+            <label for="suName">আপনার পূর্ণ নাম *</label>
+            <input id="suName" type="text" required placeholder="যেমন: সাদমান সাকিব">
           </div>
-          <button type="submit" class="btn-primary" style="width:100%;">প্রোফাইল সংরক্ষণ করুন</button>
+          <div class="auth-field">
+            <label for="suPhone">মোবাইল নম্বর *</label>
+            <input id="suPhone" type="tel" required placeholder="01XXXXXXXXX">
+          </div>
+          <div class="auth-field">
+            <label for="suEmail">ইমেইল (ঐচ্ছিক)</label>
+            <input id="suEmail" type="email" placeholder="name@example.com">
+          </div>
+          <div class="auth-field">
+            <label for="suPassword">পাসওয়ার্ড সেট করুন *</label>
+            <input id="suPassword" type="password" required minlength="6" placeholder="কমপক্ষে ৬ অক্ষর">
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%; justify-content:center; padding:12px;">নতুন অ্যাকাউন্ট তৈরি করুন</button>
         </form>
       </div>
-    </div>
+    </section>
+
+    <!-- Signed-in Customer View (no admin dashboard links) -->
+    <section id="authSignedInSection" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:22px 26px; margin-bottom:26px;">
+        <div>
+          <span id="signedInProviderBadge" style="display:inline-block; font-size:12px; font-weight:700; color:var(--brand-forest); background:var(--brand-sage); padding:4px 10px; border-radius:99px; margin-bottom:6px;">সাইন-ইন করা অ্যাকাউন্ট</span>
+          <h1 id="signedInGreeting" class="section-title" style="font-size:26px; margin:0;">স্বাগতম!</h1>
+          <p id="signedInSub" style="color:var(--ink-muted); font-size:14px; margin-top:4px;"></p>
+        </div>
+        <button type="button" id="btnSignOut" class="btn-secondary">সাইন আউট</button>
+      </div>
+
+      <div class="admin-two-col">
+        <div class="admin-card">
+          <div class="admin-card-head" style="flex-wrap:wrap; gap:10px;">
+            <h2 class="admin-card-title">আপনার সাম্প্রতিক অর্ডারসমূহ</h2>
+            <input type="text" id="accountOrderSearch" class="admin-input" aria-label="অর্ডার আইডি বা মোবাইল দিয়ে খুঁজুন" placeholder="অর্ডার আইডি বা ফোন...">
+          </div>
+          <div id="accountOrdersRoot"></div>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-card-head">
+            <h2 class="admin-card-title">সংরক্ষিত ডেলিভারি প্রোফাইল</h2>
+          </div>
+          <form id="accountProfileForm">
+            <div style="margin-bottom:12px;">
+              <label for="accProfName" style="display:block; font-size:13px; font-weight:700; margin-bottom:4px;">আপনার নাম</label>
+              <input type="text" id="accProfName" class="admin-input" style="width:100%;" placeholder="যেমন: হামীম মাহমুদ">
+            </div>
+            <div style="margin-bottom:12px;">
+              <label for="accProfPhone" style="display:block; font-size:13px; font-weight:700; margin-bottom:4px;">মোবাইল নম্বর</label>
+              <input type="tel" id="accProfPhone" class="admin-input" style="width:100%;" placeholder="01XXXXXXXXX">
+            </div>
+            <div style="margin-bottom:16px;">
+              <label for="accProfAddress" style="display:block; font-size:13px; font-weight:700; margin-bottom:4px;">ডেলিভারি ঠিকানা</label>
+              <textarea id="accProfAddress" rows="3" class="admin-input" style="width:100%;" placeholder="বাসা/রোড, এলাকা, থানা, জেলা"></textarea>
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%;">প্রোফাইল সংরক্ষণ করুন</button>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Complete Working Footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -161,7 +226,6 @@
             <a href="https://wa.me/8801911125266" target="_blank" class="footer-social-link" aria-label="WhatsApp">✆</a>
           </div>
         </div>
-
         <div>
           <h3 class="footer-col-title">আমাদের পণ্যসমূহ</h3>
           <ul class="footer-links">
@@ -173,7 +237,6 @@
             <li><a href="shop.html?category=herbs">ভেষজ ও চা</a></li>
           </ul>
         </div>
-
         <div>
           <h3 class="footer-col-title">গ্রাহক সেবা</h3>
           <ul class="footer-links">
@@ -182,10 +245,9 @@
             <li><a href="contact.html">যোগাযোগ করুন</a></li>
             <li><a href="my-account.html">আমার অ্যাকাউন্ট</a></li>
             <li><a href="cart.html">শপিং কার্ট</a></li>
-            <li><a href="admin.html">অ্যাডমিন ড্যাশবোর্ড</a></li>
+            <li><a href="shop.html">সকল পণ্য দেখুন</a></li>
           </ul>
         </div>
-
         <div>
           <h3 class="footer-col-title">সরাসরি যোগাযোগ</h3>
           <ul class="footer-links">
@@ -196,7 +258,6 @@
           </ul>
         </div>
       </div>
-
       <div class="footer-bottom">
         <div>&copy; ২০২৬ DeshiRoots — সর্বস্বত্ব সংরক্ষিত।</div>
         <img src="assets/images/SSLCommerz-footer-scaled-1-1-2048x96-1.png" alt="পেমেন্ট মেথড" class="footer-payment-strip">
@@ -204,7 +265,6 @@
     </div>
   </footer>
 
-  <!-- Mobile Bottom Bar -->
   <nav class="mobile-bottom-bar" aria-label="মোবাইল টুলবার">
     <a href="index.html" class="mobile-bar-item"><span>🏠</span>হোম</a>
     <a href="shop.html" class="mobile-bar-item"><span>🛍️</span>শপ</a>
@@ -214,5 +274,85 @@
 
   <script src="assets/js/products-data.js?v=29"></script>
   <script src="assets/js/app.js?v=35"></script>
+  <script>
+    (function() {
+      const AUTH_KEY = 'deshiroots_auth_user_v1';
+      const guestSec = document.getElementById('authGuestSection');
+      const signedSec = document.getElementById('authSignedInSection');
+      const tabIn = document.getElementById('tabSignInBtn');
+      const tabUp = document.getElementById('tabSignUpBtn');
+      const formIn = document.getElementById('signInForm');
+      const formUp = document.getElementById('signUpForm');
+
+      function renderAuthView() {
+        let user = null;
+        try { user = JSON.parse(localStorage.getItem(AUTH_KEY) || 'null'); } catch (e) {}
+        if (user && user.name) {
+          guestSec.style.display = 'none';
+          signedSec.style.display = 'block';
+          document.getElementById('signedInGreeting').textContent = `স্বাগতম, ${user.name}!`;
+          document.getElementById('signedInSub').textContent = user.contact || '';
+          document.getElementById('signedInProviderBadge').textContent = `${user.provider || 'ফোন নম্বর'} দিয়ে সাইন-ইন করা`;
+        } else {
+          guestSec.style.display = 'block';
+          signedSec.style.display = 'none';
+        }
+      }
+
+      function completeAuth(userObj) {
+        localStorage.setItem(AUTH_KEY, JSON.stringify(userObj));
+        if (userObj.name) {
+          const prof = JSON.parse(localStorage.getItem('organic_profile_v1') || '{}');
+          if (!prof.name) prof.name = userObj.name;
+          if (!prof.phone && userObj.phone) prof.phone = userObj.phone;
+          localStorage.setItem('organic_profile_v1', JSON.stringify(prof));
+        }
+        renderAuthView();
+      }
+
+      tabIn?.addEventListener('click', () => {
+        tabIn.classList.add('active'); tabIn.setAttribute('aria-selected', 'true');
+        tabUp.classList.remove('active'); tabUp.setAttribute('aria-selected', 'false');
+        formIn.style.display = 'block';
+        formUp.style.display = 'none';
+      });
+
+      tabUp?.addEventListener('click', () => {
+        tabUp.classList.add('active'); tabUp.setAttribute('aria-selected', 'true');
+        tabIn.classList.remove('active'); tabIn.setAttribute('aria-selected', 'false');
+        formUp.style.display = 'block';
+        formIn.style.display = 'none';
+      });
+
+      document.getElementById('btnGoogleSignIn')?.addEventListener('click', () => {
+        completeAuth({ name: 'Google ইউজার', contact: 'Google অ্যাকাউন্টের মাধ্যমে সংযুক্ত', provider: 'Google' });
+      });
+
+      document.getElementById('btnFacebookSignIn')?.addEventListener('click', () => {
+        completeAuth({ name: 'Facebook ইউজার', contact: 'Facebook অ্যাকাউন্টের মাধ্যমে সংযুক্ত', provider: 'Facebook' });
+      });
+
+      formIn?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const phone = document.getElementById('siPhone').value.trim();
+        completeAuth({ name: phone, phone, contact: `মোবাইল: ${phone}`, provider: 'মোবাইল নম্বর' });
+      });
+
+      formUp?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('suName').value.trim();
+        const phone = document.getElementById('suPhone').value.trim();
+        const email = document.getElementById('suEmail').value.trim();
+        completeAuth({ name, phone, contact: email ? `${phone} • ${email}` : phone, provider: 'নতুন অ্যাকাউন্ট' });
+      });
+
+      document.getElementById('btnSignOut')?.addEventListener('click', () => {
+        localStorage.removeItem(AUTH_KEY);
+        renderAuthView();
+      });
+
+      renderAuthView();
+    })();
+  </script>
 </body>
 </html>
