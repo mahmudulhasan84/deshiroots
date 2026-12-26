@@ -596,7 +596,6 @@ button, input, select, textarea {
 
 .hero-calligraphy-art .f-callig.w-sm {
   font-weight: 600;
-  -webkit-text-stroke: 0;
 }
 
 .hero-calligraphy-art .w-md {
@@ -605,7 +604,6 @@ button, input, select, textarea {
 
 .hero-calligraphy-art .f-callig.w-md {
   font-weight: 700;
-  -webkit-text-stroke: 0;
 }
 
 .hero-calligraphy-art .w-xl {
@@ -615,7 +613,6 @@ button, input, select, textarea {
 
 .hero-calligraphy-art .f-callig.w-xl {
   font-weight: 800;
-  -webkit-text-stroke: 0;
 }
 
 .hero-calligraphy-art .w-lg {
@@ -625,7 +622,6 @@ button, input, select, textarea {
 
 .hero-calligraphy-art .f-callig.w-lg {
   font-weight: 800;
-  -webkit-text-stroke: 0;
 }
 
 .hero-calligraphy-art .w-lift {
@@ -638,34 +634,35 @@ button, input, select, textarea {
   transform: translateY(9px);
 }
 
-/* Natural Botanical & Earthy Professional Palette */
-.hero-calligraphy-art .c-bark,
-.hero-calligraphy-art .c-deep {
-  color: #322017;
-  text-shadow: 1.5px 2px 0px rgba(217, 160, 54, 0.22);
-}
-
-.hero-calligraphy-art .c-clay,
-.hero-calligraphy-art .c-pop-red {
-  color: #9B3B18;
-  text-shadow: 2px 2.5px 0px #F7EFE2, 3.5px 5px 0px rgba(50, 32, 23, 0.14);
-}
-
+/* Strictly 3 Hero Title Colors: Mint Green, Golden Yellow, Crisp White */
+.hero-calligraphy-art .c-mint,
 .hero-calligraphy-art .c-forest,
-.hero-calligraphy-art .c-pop-emerald {
-  color: #1B3B2B;
-  text-shadow: 2px 2.5px 0px #F7EFE2, 3.5px 5px 0px rgba(27, 59, 43, 0.15);
-}
-
 .hero-calligraphy-art .c-moss {
-  color: #2F5D3A;
-  text-shadow: 2px 2.5px 0px #F7EFE2, 3.5px 5px 0px rgba(47, 93, 58, 0.15);
+  color: #6EE7B7;
+  -webkit-text-stroke: 2.5px #14281D;
+  paint-order: stroke fill;
+  text-shadow: 0 3px 8px rgba(20, 40, 29, 0.34);
 }
 
+.hero-calligraphy-art .c-gold,
 .hero-calligraphy-art .c-amber,
+.hero-calligraphy-art .c-clay,
+.hero-calligraphy-art .c-pop-red,
 .hero-calligraphy-art .c-pop-gold {
-  color: #9E6309;
-  text-shadow: 2px 2.5px 0px #F7EFE2, 3.5px 5px 0px rgba(158, 99, 9, 0.16);
+  color: #FBD338;
+  -webkit-text-stroke: 2.5px #2A1909;
+  paint-order: stroke fill;
+  text-shadow: 0 3px 8px rgba(42, 25, 9, 0.32);
+}
+
+.hero-calligraphy-art .c-white,
+.hero-calligraphy-art .c-bark,
+.hero-calligraphy-art .c-deep,
+.hero-calligraphy-art .c-pop-emerald {
+  color: #FFFFFF;
+  -webkit-text-stroke: 2.5px #1B251F;
+  paint-order: stroke fill;
+  text-shadow: 0 4px 10px rgba(20, 30, 24, 0.36);
 }
 
 .hero-calligraphy-art .brush-ul {
