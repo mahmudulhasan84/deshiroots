@@ -696,7 +696,7 @@
 
     const HERO_SLIDES_DATA = [
       {
-        title: `<span class="art-line art-top"><span class="f-bold w-sm c-bark">প্রকৃতির</span> <span class="f-callig w-lg c-amber w-lift brush-ul">অমূল্য</span></span><span class="art-line art-mid"><span class="f-bold w-lg c-forest">বিশুদ্ধ</span> <span class="f-callig w-xl c-clay w-drop">ঘি</span></span><span class="art-line art-bot"><span class="f-bold w-md c-bark">খেজুর</span> <span class="f-callig w-sm c-amber">ও</span> <span class="f-callig w-lg c-moss w-lift">বাদামে</span></span>${swishSvg}`,
+        title: `<span class="art-line art-top"><span class="f-bold w-md c-forest">শুদ্ধ</span> <span class="f-callig w-md c-clay">খাবারের</span> <span class="f-bold w-sm c-amber">স্বাদে</span></span><span class="art-line art-mid"><span class="f-bold w-lg c-clay">সুন্দর</span> <span class="f-callig w-md c-forest">হোক</span></span><span class="art-line art-bot"><span class="f-bold w-sm c-amber">প্রতিদিনের</span> <span class="f-callig w-lg c-forest brush-ul">আয়োজন</span></span>${swishSvg}`,
         side: 'সুস্থতার স্পর্শ',
         links: [
           { href: 'shop.html?category=ghee', title: 'বিশুদ্ধ গাওয়া ঘি দেখুন' },
@@ -705,7 +705,7 @@
         ]
       },
       {
-        title: `<span class="art-line art-top"><span class="f-bold w-md c-forest">সরিষার</span> <span class="f-callig w-sm c-bark">তেলে</span></span><span class="art-line art-mid"><span class="f-bold w-lg c-clay w-lift">প্রাকৃতিক</span> <span class="f-callig w-xl c-amber w-drop brush-ul">মধু</span></span><span class="art-line art-bot"><span class="f-callig w-sm c-bark">ভেষজ</span> <span class="f-bold w-lg c-moss">চায়ের</span> <span class="f-callig w-sm c-clay">স্বাদ</span></span>${swishSvg}`,
+        title: `<span class="art-line art-top"><span class="f-bold w-lg c-forest">রান্নায়</span> <span class="f-callig w-md c-amber">ফিরে</span></span><span class="art-line art-mid"><span class="f-bold w-md c-clay">আসুক</span> <span class="f-callig w-lg c-forest">স্বাদের</span></span><span class="art-line art-bot"><span class="f-callig w-xl c-clay brush-ul">পূর্ণতা</span></span>${swishSvg}`,
         side: 'প্রশান্তির সকাল',
         links: [
           { href: 'shop.html?category=honey', title: 'খাঁটি মধু দেখুন' },
@@ -714,7 +714,7 @@
         ]
       },
       {
-        title: `<span class="art-line art-top"><span class="f-bold w-sm c-forest">ঘি</span> <span class="f-callig w-md c-amber w-lift">মধু</span> <span class="f-bold w-sm c-bark">খেজুরে</span></span><span class="art-line art-mid"><span class="f-bold w-md c-clay">পূর্ণ</span> <span class="f-callig w-xl c-forest w-drop brush-ul">প্যান্ট্রি</span></span><span class="art-line art-bot"><span class="f-bold w-sm c-moss">স্বাস্থ্যকর</span> <span class="f-callig w-lg c-amber w-lift">পরিবার</span></span>${swishSvg}`,
+        title: `<span class="art-line art-top"><span class="f-bold w-md c-forest">মুহূর্তগুলোও</span></span><span class="art-line art-mid"><span class="f-bold w-md c-amber">হয়ে</span> <span class="f-callig w-lg c-clay">উঠুক</span></span><span class="art-line art-bot"><span class="f-callig w-xl c-forest brush-ul">অসাধারণ</span></span>${swishSvg}`,
         side: 'নিরাপদ ঘরের খাবার',
         links: [
           { href: 'shop.html?category=ghee', title: 'বিশুদ্ধ ঘি ও সরিষার তেল দেখুন' },
