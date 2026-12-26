@@ -461,7 +461,8 @@
         </form>
         <ul style="list-style:none; display:flex; flex-direction:column; gap:8px; font-weight:600;">
           <li><a href="index.html" style="display:block; padding:8px 10px; border-radius:8px;">হোম</a></li>
-          <li><a href="shop.html" style="display:block; padding:8px 10px; border-radius:8px;">সকল পণ্য (শপ)</a></li>
+          <li><a href="shop.html?view=bestseller" style="display:block; padding:8px 10px; border-radius:8px;">শপ (বেস্টসেলার)</a></li>
+          <li><a href="shop.html" style="display:block; padding:8px 10px; border-radius:8px;">সকল পণ্য</a></li>
           <li><a href="shop.html?category=ghee" style="display:block; padding:8px 10px; border-radius:8px;">বিশুদ্ধ ঘি</a></li>
           <li><a href="shop.html?category=oil" style="display:block; padding:8px 10px; border-radius:8px;">প্রাকৃতিক তেল</a></li>
           <li><a href="shop.html?category=honey" style="display:block; padding:8px 10px; border-radius:8px;">খাঁটি মধু</a></li>
@@ -470,10 +471,9 @@
           <li><a href="shop.html?category=herbs" style="display:block; padding:8px 10px; border-radius:8px;">ভেষজ ও চা</a></li>
           <li><a href="shop.html?category=spices" style="display:block; padding:8px 10px; border-radius:8px;">মসলা</a></li>
           <li><a href="shop.html?category=wellness" style="display:block; padding:8px 10px; border-radius:8px;">সুস্থতা</a></li>
-          <li style="border-top:1px solid var(--border-subtle); margin-top:6px; padding-top:8px;"><a href="about.html" style="display:block; padding:8px 10px; border-radius:8px;">আমাদের সম্পর্কে</a></li>
+          <li style="border-top:1px solid var(--border-subtle); margin-top:6px; padding-top:8px;"><a href="contact.html" style="display:block; padding:8px 10px; border-radius:8px;">যোগাযোগ ও আমাদের সম্পর্কে</a></li>
           <li><a href="track-order.html" style="display:block; padding:8px 10px; border-radius:8px;">অর্ডার ট্র্যাকিং</a></li>
-          <li><a href="contact.html" style="display:block; padding:8px 10px; border-radius:8px;">যোগাযোগ</a></li>
-          <li><a href="my-account.html" style="display:block; padding:8px 10px; border-radius:8px; color:var(--brand-forest);">আমার অ্যাকাউন্ট ও অর্ডার</a></li>
+          <li><a href="my-account.html" style="display:block; padding:8px 10px; border-radius:8px; color:var(--brand-forest);">সাইন আপ / অ্যাকাউন্ট</a></li>
         </ul>
       </aside>
 
@@ -1770,6 +1770,14 @@
         e.preventDefault();
         document.getElementById('mobileNavDrawer')?.classList.add('open');
         document.getElementById('drawerBackdrop')?.classList.add('open');
+        return;
+      }
+
+      if (e.target.closest('.js-open-mobile-search')) {
+        e.preventDefault();
+        document.getElementById('mobileNavDrawer')?.classList.add('open');
+        document.getElementById('drawerBackdrop')?.classList.add('open');
+        setTimeout(() => document.getElementById('mobileSearchInput')?.focus(), 200);
         return;
       }
 
