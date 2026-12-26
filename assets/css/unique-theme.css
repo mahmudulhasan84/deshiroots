@@ -537,7 +537,7 @@ button, input, select, textarea {
 }
 
 .hero-title.hero-calligraphy-art {
-  font-family: 'GaladaUser', 'BalooDa2Hero', cursive, sans-serif;
+  font-family: 'BalooDa2Hero', 'Bornomala', sans-serif;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -547,14 +547,15 @@ button, input, select, textarea {
 }
 
 .hero-calligraphy-art .f-bold {
-  font-family: 'BalooDa2Hero', 'GaladaUser', sans-serif;
+  font-family: 'BalooDa2Hero', sans-serif;
   font-weight: 800;
   letter-spacing: -0.01em;
 }
 
 .hero-calligraphy-art .f-callig {
-  font-family: 'GaladaUser', cursive, serif;
-  font-weight: 400;
+  font-family: 'BalooDa2Hero', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .hero-calligraphy-art .art-line {
@@ -594,7 +595,7 @@ button, input, select, textarea {
 }
 
 .hero-calligraphy-art .f-callig.w-sm {
-  font-weight: 400;
+  font-weight: 600;
   -webkit-text-stroke: 0;
 }
 
@@ -603,7 +604,8 @@ button, input, select, textarea {
 }
 
 .hero-calligraphy-art .f-callig.w-md {
-  -webkit-text-stroke: 0.4px currentColor;
+  font-weight: 700;
+  -webkit-text-stroke: 0;
 }
 
 .hero-calligraphy-art .w-xl {
@@ -612,7 +614,8 @@ button, input, select, textarea {
 }
 
 .hero-calligraphy-art .f-callig.w-xl {
-  -webkit-text-stroke: 0.85px currentColor;
+  font-weight: 800;
+  -webkit-text-stroke: 0;
 }
 
 .hero-calligraphy-art .w-lg {
@@ -621,7 +624,8 @@ button, input, select, textarea {
 }
 
 .hero-calligraphy-art .f-callig.w-lg {
-  -webkit-text-stroke: 0.6px currentColor;
+  font-weight: 800;
+  -webkit-text-stroke: 0;
 }
 
 .hero-calligraphy-art .w-lift {
