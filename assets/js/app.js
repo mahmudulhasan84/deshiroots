@@ -1081,9 +1081,7 @@
       const pageItems = list.slice((state.page - 1) * PAGE_SIZE, state.page * PAGE_SIZE);
       const countEl = document.getElementById('shopResultCount');
       if (countEl) {
-        countEl.textContent = total === 0
-          ? 'কোনো পণ্য পাওয়া যায়নি'
-          : `মোট ${total}টি পণ্যের মধ্যে ${(state.page - 1) * PAGE_SIZE + 1}–${(state.page - 1) * PAGE_SIZE + pageItems.length}টি দেখানো হচ্ছে`;
+        countEl.textContent = total === 0 ? 'কোনো পণ্য পাওয়া যায়নি' : '';
       }
 
       shopGrid.innerHTML = pageItems.length > 0
