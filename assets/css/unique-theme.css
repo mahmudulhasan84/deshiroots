@@ -634,35 +634,32 @@ button, input, select, textarea {
   transform: translateY(9px);
 }
 
-/* Strictly 3 Hero Title Colors: Mint Green, Golden Yellow, Crisp White */
+/* Screenshot-matched Botanical Earthy Palette: Deep Forest Green, Terracotta Clay & Warm Gold */
 .hero-calligraphy-art .c-mint,
 .hero-calligraphy-art .c-forest,
-.hero-calligraphy-art .c-moss {
-  color: #6EE7B7;
-  -webkit-text-stroke: 2.5px #14281D;
-  paint-order: stroke fill;
-  text-shadow: 0 3px 8px rgba(20, 40, 29, 0.34);
+.hero-calligraphy-art .c-moss,
+.hero-calligraphy-art .c-pop-emerald {
+  color: #1B3B2B;
+  -webkit-text-stroke: 0;
+  text-shadow: 2px 3px 0px rgba(27, 59, 43, 0.14);
 }
 
 .hero-calligraphy-art .c-gold,
 .hero-calligraphy-art .c-amber,
-.hero-calligraphy-art .c-clay,
-.hero-calligraphy-art .c-pop-red,
 .hero-calligraphy-art .c-pop-gold {
-  color: #FBD338;
-  -webkit-text-stroke: 2.5px #2A1909;
-  paint-order: stroke fill;
-  text-shadow: 0 3px 8px rgba(42, 25, 9, 0.32);
+  color: #E5A214;
+  -webkit-text-stroke: 0;
+  text-shadow: 2px 3px 0px rgba(138, 90, 8, 0.18);
 }
 
 .hero-calligraphy-art .c-white,
 .hero-calligraphy-art .c-bark,
 .hero-calligraphy-art .c-deep,
-.hero-calligraphy-art .c-pop-emerald {
-  color: #FFFFFF;
-  -webkit-text-stroke: 2.5px #1B251F;
-  paint-order: stroke fill;
-  text-shadow: 0 4px 10px rgba(20, 30, 24, 0.36);
+.hero-calligraphy-art .c-clay,
+.hero-calligraphy-art .c-pop-red {
+  color: #9B3B18;
+  -webkit-text-stroke: 0;
+  text-shadow: 2px 3px 0px rgba(155, 59, 24, 0.14);
 }
 
 .hero-calligraphy-art .brush-ul {
