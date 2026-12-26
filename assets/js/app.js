@@ -187,15 +187,6 @@
       }
     });
 
-    // Sync sidebar filter buttons on shop.html
-    document.querySelectorAll('.js-shop-cat').forEach(btn => {
-      const cat = btn.dataset.category || 'all';
-      const countSpan = btn.querySelector('span:last-child');
-      if (countSpan && counts[cat] !== undefined) {
-        countSpan.textContent = toBengaliDigits(counts[cat]);
-      }
-    });
-
     // Sync Bento category counts on index.html
     document.querySelectorAll('.bento-grid .bento-card').forEach(card => {
       const href = card.getAttribute('href') || '';
