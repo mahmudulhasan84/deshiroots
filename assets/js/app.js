@@ -1620,9 +1620,11 @@
 
   // --- Global Events ---
   function bindGlobalEvents() {
-    window.addEventListener('scroll', () => {
+    function syncHeaderSticky() {
       document.querySelector('.site-header')?.classList.toggle('scrolled', window.scrollY > 10);
-    });
+    }
+    window.addEventListener('scroll', syncHeaderSticky, { passive: true });
+    syncHeaderSticky();
 
     // Header live search (Bengali, English & Banglish)
     const searchInput = document.getElementById('headerSearchInput');
