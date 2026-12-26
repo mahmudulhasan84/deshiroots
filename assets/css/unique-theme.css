@@ -2560,3 +2560,113 @@ button, input, select, textarea {
 .auth-field input:focus {
   border-color: var(--brand-forest);
 }
+
+/* --- Payment Methods & Autofill Banner --- */
+.auth-autofill-banner {
+  background: #E8F3EC;
+  border: 1px solid rgba(27, 59, 43, 0.25);
+  color: var(--brand-forest);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.guest-signin-hint {
+  background: var(--bg-oat);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-secondary);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pay-methods-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.pay-option-card {
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-surface);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: all var(--transition);
+}
+
+.pay-option-card:has(input:checked) {
+  border-color: var(--brand-forest);
+  background: var(--brand-sage);
+  color: var(--brand-forest);
+}
+
+.pay-option-logo {
+  height: 22px;
+  width: auto;
+  max-width: 52px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.pay-option-badge-cod {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--brand-forest);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  flex-shrink: 0;
+}
+
+.pay-details-panel {
+  margin-top: 12px;
+  background: #F7F3EA;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  font-size: 13.5px;
+}
+
+.pay-details-info {
+  color: var(--brand-forest);
+  font-weight: 600;
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+.pay-details-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 560px) {
+  .pay-methods-grid, .pay-details-fields {
+    grid-template-columns: 1fr;
+  }
+}

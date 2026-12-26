@@ -471,18 +471,19 @@
         </div>
       </div>
 
-      <!-- 1-Click COD Order Modal -->
+      <!-- 1-Click Order Modal -->
       <div id="orderModal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="অর্ডার নিশ্চিত করুন">
-        <div class="modal-box" style="max-width:520px; overflow:hidden;">
-          <div style="background:var(--brand-forest); color:#fff; padding:16px 22px; display:flex; align-items:center; justify-content:space-between;">
+        <div class="modal-box" style="max-width:560px; max-height:92vh; overflow-y:auto;">
+          <div style="background:var(--brand-forest); color:#fff; padding:16px 22px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:2;">
             <div>
               <h3 style="font-family:var(--font-display); font-size:19px; margin:0;">অর্ডার নিশ্চিত করুন</h3>
-              <p style="font-size:12px; opacity:0.85; margin:0;">ক্যাশ অন ডেলিভারি — পণ্য হাতে পেয়ে পেমেন্ট</p>
+              <p style="font-size:12px; opacity:0.85; margin:0;">ডেলিভারি তথ্য ও পেমেন্ট মাধ্যম নির্বাচন করুন</p>
             </div>
             <button type="button" id="closeOrderModalBtn" aria-label="অর্ডার মডাল বন্ধ করুন" style="background:rgba(255,255,255,0.15); border:none; color:#fff; width:44px; height:44px; border-radius:50%; font-size:19px; cursor:pointer;"><span aria-hidden="true">&times;</span></button>
           </div>
-          <form id="codOrderForm" style="padding:22px;">
-            <div id="orderModalSummary" style="background:var(--bg-oat); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); padding:12px 14px; margin-bottom:16px; font-size:14px;"></div>
+          <form id="codOrderForm" style="padding:20px 22px;">
+            <div id="orderModalSummary" style="background:var(--bg-oat); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); padding:12px 14px; margin-bottom:14px; font-size:14px;"></div>
+            <div id="modalAuthNotice"></div>
 
             <div style="margin-bottom:12px;">
               <label for="modalCustName" style="display:block; font-size:13px; font-weight:700; margin-bottom:4px;">আপনার পুরো নাম <span style="color:var(--accent-terracotta);">*</span></label>
@@ -499,7 +500,7 @@
               <textarea id="modalCustAddress" required rows="2" placeholder="বাসা/রোড, এলাকা, থানা, জেলা" style="width:100%; padding:10px 12px; border:1.5px solid var(--border-subtle); border-radius:var(--radius-sm); outline:none;"></textarea>
             </div>
 
-            <div style="margin-bottom:18px;">
+            <div style="margin-bottom:16px;">
               <label style="display:block; font-size:13px; font-weight:700; margin-bottom:6px;">ডেলিভারি এলাকা</label>
               <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
                 <label style="border:1.5px solid var(--brand-forest); background:var(--brand-sage); padding:10px; border-radius:var(--radius-sm); cursor:pointer; display:flex; align-items:center; gap:8px; font-size:13px;">
@@ -511,6 +512,11 @@
                   <span><strong>ঢাকার বাইরে</strong> (৳১৫০)</span>
                 </label>
               </div>
+            </div>
+
+            <div style="margin-bottom:18px;">
+              <label style="display:block; font-size:13px; font-weight:700;">পেমেন্ট মাধ্যম নির্বাচন করুন <span style="color:var(--accent-terracotta);">*</span></label>
+              <div id="modalPaymentRoot"></div>
             </div>
 
             <button type="submit" class="btn-primary" style="width:100%; padding:13px; font-size:15px;">
@@ -615,6 +621,92 @@
     modal.classList.add('open');
   }
 
+  function getLoggedInCustomerInfo() {
+    let authUser = null;
+    let prof = null;
+    try { authUser = JSON.parse(localStorage.getItem('deshiroots_auth_user_v1') || 'null'); } catch (e) {}
+    try { prof = JSON.parse(localStorage.getItem('organic_profile_v1') || 'null'); } catch (e) {}
+    if (!authUser || !authUser.name) return null;
+    return {
+      name: prof?.name || authUser.name || '',
+      phone: prof?.phone || authUser.phone || '',
+      address: prof?.address || '',
+      provider: authUser.provider || 'অ্যাকাউন্ট'
+    };
+  }
+
+  const PAYMENT_META = {
+    cod: { label: 'ক্যাশ অন ডেলিভারি', info: 'পণ্য হাতে পেয়ে যাচাই করে ডেলিভারিম্যানকে নগদ মূল্য পরিশোধ করুন।' },
+    bkash: { label: 'বিকাশ (bKash)', info: 'বিকাশ মার্চেন্ট/পার্সোনাল নম্বর: 01911125266 (Send Money / Payment করে নিচে তথ্য দিন)', numLabel: 'আপনার বিকাশ নম্বর *', numPlaceholder: '01XXXXXXXXX', trxLabel: 'বিকাশ TrxID *', trxPlaceholder: 'যেমন: BGH7X92K1' },
+    nagad: { label: 'নগদ (Nagad)', info: 'নগদ নম্বর: 01911125266 (Send Money / Payment করে নিচে তথ্য দিন)', numLabel: 'আপনার নগদ নম্বর *', numPlaceholder: '01XXXXXXXXX', trxLabel: 'নগদ TrxID *', trxPlaceholder: 'যেমন: 72H8K91P' },
+    rocket: { label: 'রকেট (Rocket)', info: 'রকেট নম্বর: 01911125266-8 (Send Money করে নিচে তথ্য দিন)', numLabel: 'আপনার রকেট নম্বর *', numPlaceholder: '01XXXXXXXXXX', trxLabel: 'রকেট TrxID *', trxPlaceholder: 'যেমন: RKT49201A' },
+    upay: { label: 'উপায় (Upay)', info: 'উপায় নম্বর: 01911125266 (Send Money করে নিচে তথ্য দিন)', numLabel: 'আপনার উপায় নম্বর *', numPlaceholder: '01XXXXXXXXX', trxLabel: 'উপায় TrxID *', trxPlaceholder: 'যেমন: UPY83102B' },
+    bank: { label: 'ব্যাংক অ্যাকাউন্ট', info: 'Dutch-Bangla Bank • A/C Name: DeshiRoots • A/C: 115-110-0048291 (Dhanmondi Branch)', numLabel: 'ব্যাংক অ্যাকাউন্ট / নাম *', numPlaceholder: 'অ্যাকাউন্ট নম্বর বা প্রেরকের নাম', trxLabel: 'রেফারেন্স / Trx নম্বর *', trxPlaceholder: 'যেমন: DBBL-89421' }
+  };
+
+  function renderPaymentSelector(containerEl, prefix) {
+    if (!containerEl) return;
+    const radioName = `${prefix}_payment`;
+    containerEl.innerHTML = `
+      <div class="pay-methods-grid">
+        <label class="pay-option-card"><input type="radio" name="${radioName}" value="cod" checked><span class="pay-option-badge-cod">COD</span><span>ক্যাশ অন ডেলিভারি</span></label>
+        <label class="pay-option-card"><input type="radio" name="${radioName}" value="bkash"><img src="assets/images/pay-bkash.svg" alt="bKash" class="pay-option-logo"><span>বিকাশ</span></label>
+        <label class="pay-option-card"><input type="radio" name="${radioName}" value="nagad"><img src="assets/images/pay-nagad.svg" alt="Nagad" class="pay-option-logo"><span>নগদ</span></label>
+        <label class="pay-option-card"><input type="radio" name="${radioName}" value="rocket"><img src="assets/images/pay-rocket.png" alt="Rocket" class="pay-option-logo"><span>রকেট</span></label>
+        <label class="pay-option-card"><input type="radio" name="${radioName}" value="upay"><img src="assets/images/pay-upay.png" alt="Upay" class="pay-option-logo"><span>উপায়</span></label>
+        <label class="pay-option-card"><input type="radio" name="${radioName}" value="bank"><img src="assets/images/pay-bank.png" alt="Bank" class="pay-option-logo"><span>ব্যাংক অ্যাকাউন্ট</span></label>
+      </div>
+      <div id="${prefix}PayDetails" class="pay-details-panel">
+        <div id="${prefix}PayInfo" class="pay-details-info">${PAYMENT_META.cod.info}</div>
+        <div id="${prefix}PayFields" class="pay-details-fields" style="display:none;">
+          <div>
+            <label id="${prefix}PayNumLbl" for="${prefix}PayNum" style="display:block; font-size:12px; font-weight:700; margin-bottom:4px;"></label>
+            <input type="text" id="${prefix}PayNum" style="width:100%; padding:8px 10px; border:1.5px solid var(--border-subtle); border-radius:6px; background:#fff;">
+          </div>
+          <div>
+            <label id="${prefix}PayTrxLbl" for="${prefix}PayTrx" style="display:block; font-size:12px; font-weight:700; margin-bottom:4px;"></label>
+            <input type="text" id="${prefix}PayTrx" style="width:100%; padding:8px 10px; border:1.5px solid var(--border-subtle); border-radius:6px; background:#fff;">
+          </div>
+        </div>
+      </div>
+    `;
+
+    const infoEl = document.getElementById(`${prefix}PayInfo`);
+    const fieldsEl = document.getElementById(`${prefix}PayFields`);
+    const numIn = document.getElementById(`${prefix}PayNum`);
+    const trxIn = document.getElementById(`${prefix}PayTrx`);
+    const numLbl = document.getElementById(`${prefix}PayNumLbl`);
+    const trxLbl = document.getElementById(`${prefix}PayTrxLbl`);
+
+    containerEl.querySelectorAll(`input[name="${radioName}"]`).forEach(radio => {
+      radio.addEventListener('change', () => {
+        const meta = PAYMENT_META[radio.value] || PAYMENT_META.cod;
+        infoEl.textContent = meta.info;
+        if (radio.value === 'cod') {
+          fieldsEl.style.display = 'none';
+          numIn.required = false;
+          trxIn.required = false;
+        } else {
+          fieldsEl.style.display = 'grid';
+          numLbl.textContent = meta.numLabel;
+          numIn.placeholder = meta.numPlaceholder;
+          trxLbl.textContent = meta.trxLabel;
+          trxIn.placeholder = meta.trxPlaceholder;
+          numIn.required = true;
+          trxIn.required = true;
+        }
+      });
+    });
+  }
+
+  function readPaymentValues(prefix) {
+    const method = document.querySelector(`input[name="${prefix}_payment"]:checked`)?.value || 'cod';
+    const meta = PAYMENT_META[method] || PAYMENT_META.cod;
+    const senderNumber = (document.getElementById(`${prefix}PayNum`)?.value || '').trim();
+    const trxId = (document.getElementById(`${prefix}PayTrx`)?.value || '').trim();
+    return { method, label: meta.label, senderNumber, trxId };
+  }
+
   function openOrderModal(customItems = null) {
     activeOrderItems = customItems || (cart.length ? [...cart] : null);
     if (!activeOrderItems || activeOrderItems.length === 0) {
@@ -632,6 +724,25 @@
       </div>
     `).join('');
 
+    renderPaymentSelector(document.getElementById('modalPaymentRoot'), 'modal');
+
+    const noticeEl = document.getElementById('modalAuthNotice');
+    const nameEl = document.getElementById('modalCustName');
+    const phoneEl = document.getElementById('modalCustPhone');
+    const addrEl = document.getElementById('modalCustAddress');
+    const logged = getLoggedInCustomerInfo();
+    if (logged) {
+      nameEl.value = logged.name;
+      phoneEl.value = logged.phone;
+      addrEl.value = logged.address;
+      if (noticeEl) noticeEl.innerHTML = `<div class="auth-autofill-banner"><span>লগইন করা অ্যাকাউন্ট থেকে তথ্য স্বয়ংক্রিয়ভাবে পূরণ করা হয়েছে</span></div>`;
+    } else {
+      nameEl.value = '';
+      phoneEl.value = '';
+      addrEl.value = '';
+      if (noticeEl) noticeEl.innerHTML = `<div class="guest-signin-hint"><span>অর্ডার করতে সম্পূর্ণ ঠিকানা পূরণ করুন</span><a href="my-account.html" style="color:var(--brand-forest); font-weight:700; text-decoration:underline;">সাইন ইন করুন</a></div>`;
+    }
+
     recalcOrderModalTotal();
     modal.classList.add('open');
   }
@@ -645,13 +756,14 @@
     if (totalEl) totalEl.textContent = `৳${subtotal + delivery}`;
   }
 
-  function completeOrder(name, rawPhone, addr, area, items, shouldClearCart) {
+  function completeOrder(name, rawPhone, addr, area, items, shouldClearCart, paymentInfo = null) {
     const phone = normalizeBengaliDigits(rawPhone).replace(/[^\d+]/g, '');
     const subtotal = items.reduce((s, i) => s + (i.price * i.qty), 0);
     const deliveryCharge = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : (area === 'outside' ? SHIPPING_OUTSIDE : SHIPPING_DHAKA);
     const grandTotal = subtotal + deliveryCharge;
     const orderId = 'ORD-' + Math.floor(100000 + Math.random() * 900000);
     const orderDate = new Date().toLocaleDateString('bn-BD', { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    const pay = paymentInfo || { method: 'cod', label: 'ক্যাশ অন ডেলিভারি', senderNumber: '', trxId: '' };
 
     const record = {
       orderId,
@@ -661,11 +773,16 @@
       subtotal,
       deliveryCharge,
       grandTotal,
-      status: 'প্রসেসিং (ক্যাশ অন ডেলিভারি)'
+      payment: pay,
+      status: `প্রসেসিং (${pay.label})`
     };
 
     orders.unshift(record);
     localStorage.setItem('organic_orders', JSON.stringify(orders));
+
+    if (getLoggedInCustomerInfo()) {
+      localStorage.setItem('organic_profile_v1', JSON.stringify({ name, phone, address: addr }));
+    }
 
     if (shouldClearCart) {
       cart = [];
@@ -673,7 +790,8 @@
     }
 
     const itemsText = items.map(i => `• ${i.name} (৳${i.price} × ${i.qty})`).join('\n');
-    const waText = `*নতুন অর্ডার কনফার্মেশন (DeshiRoots)*\nঅর্ডার আইডি: ${orderId}\nতারিখ: ${orderDate}\nনাম: ${name}\nফোন: ${phone}\nঠিকানা: ${addr}\nডেলিভারি: ${record.customer.area}\nপণ্যসমূহ:\n${itemsText}\nসর্বমোট প্রদেয়: ৳${grandTotal} (ক্যাশ অন ডেলিভারি)`;
+    const payLine = pay.method === 'cod' ? pay.label : `${pay.label} | নম্বর: ${pay.senderNumber} | TrxID: ${pay.trxId}`;
+    const waText = `*নতুন অর্ডার কনফার্মেশন (DeshiRoots)*\nঅর্ডার আইডি: ${orderId}\nতারিখ: ${orderDate}\nনাম: ${name}\nফোন: ${phone}\nঠিকানা: ${addr}\nডেলিভারি: ${record.customer.area}\nপেমেন্ট: ${payLine}\nপণ্যসমূহ:\n${itemsText}\nসর্বমোট প্রদেয়: ৳${grandTotal}`;
 
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`, '_blank');
     showToast(`অর্ডার ${orderId} সফলভাবে সম্পন্ন হয়েছে!`);
@@ -1271,24 +1389,29 @@
     const subtotal = cart.reduce((s, i) => s + (i.price * i.qty), 0);
     const isFree = subtotal >= FREE_SHIPPING_THRESHOLD;
     const initDelivery = isFree ? 0 : SHIPPING_DHAKA;
+    const logged = getLoggedInCustomerInfo();
 
     chkRoot.innerHTML = `
       <form id="checkoutPageForm" class="organic-checkout-grid" style="display:grid; grid-template-columns:1.25fr 1fr; gap:30px; align-items:start;">
         <div style="background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:26px;">
-          <h2 style="font-family:var(--font-display); font-size:22px; color:var(--brand-forest); margin-bottom:18px; padding-bottom:10px; border-bottom:1px solid var(--border-subtle);">ডেলিভারি তথ্য</h2>
+          <h2 style="font-family:var(--font-display); font-size:22px; color:var(--brand-forest); margin-bottom:14px; padding-bottom:10px; border-bottom:1px solid var(--border-subtle);">ডেলিভারি ও পেমেন্ট তথ্য</h2>
+          ${logged
+            ? `<div class="auth-autofill-banner"><span>লগইন করা অ্যাকাউন্ট (${escapeHTML(logged.name)}) থেকে আপনার তথ্য স্বয়ংক্রিয়ভাবে পূরণ করা হয়েছে</span></div>`
+            : `<div class="guest-signin-hint"><span>অর্ডার করতে নিচের সম্পূর্ণ ঠিকানা ও তথ্য পূরণ করুন</span><a href="my-account.html" style="color:var(--brand-forest); font-weight:700; text-decoration:underline;">সাইন ইন করুন</a></div>`
+          }
           <div style="margin-bottom:14px;">
-            <label style="display:block; font-weight:700; font-size:14px; margin-bottom:5px;">আপনার পুরো নাম *</label>
-            <input type="text" id="chkName" required placeholder="নাম লিখুন" style="width:100%; padding:11px 14px; border:1.5px solid var(--border-subtle); border-radius:var(--radius-sm); outline:none;">
+            <label for="chkName" style="display:block; font-weight:700; font-size:14px; margin-bottom:5px;">আপনার পুরো নাম *</label>
+            <input type="text" id="chkName" required value="${escapeHTML(logged?.name || '')}" placeholder="নাম লিখুন" style="width:100%; padding:11px 14px; border:1.5px solid var(--border-subtle); border-radius:var(--radius-sm); outline:none;">
           </div>
           <div style="margin-bottom:14px;">
-            <label style="display:block; font-weight:700; font-size:14px; margin-bottom:5px;">মোবাইল নম্বর *</label>
-            <input type="tel" id="chkPhone" required placeholder="01XXXXXXXXX" style="width:100%; padding:11px 14px; border:1.5px solid var(--border-subtle); border-radius:var(--radius-sm); outline:none;">
+            <label for="chkPhone" style="display:block; font-weight:700; font-size:14px; margin-bottom:5px;">মোবাইল নম্বর *</label>
+            <input type="tel" id="chkPhone" required value="${escapeHTML(logged?.phone || '')}" placeholder="01XXXXXXXXX" style="width:100%; padding:11px 14px; border:1.5px solid var(--border-subtle); border-radius:var(--radius-sm); outline:none;">
           </div>
           <div style="margin-bottom:16px;">
-            <label style="display:block; font-weight:700; font-size:14px; margin-bottom:5px;">সম্পূর্ণ ঠিকানা *</label>
-            <textarea id="chkAddress" required rows="3" placeholder="বাসা/রোড, এলাকা, থানা, জেলা" style="width:100%; padding:11px 14px; border:1.5px solid var(--border-subtle); border-radius:var(--radius-sm); outline:none;"></textarea>
+            <label for="chkAddress" style="display:block; font-weight:700; font-size:14px; margin-bottom:5px;">সম্পূর্ণ ঠিকানা *</label>
+            <textarea id="chkAddress" required rows="3" placeholder="বাসা/রোড, এলাকা, থানা, জেলা" style="width:100%; padding:11px 14px; border:1.5px solid var(--border-subtle); border-radius:var(--radius-sm); outline:none;">${escapeHTML(logged?.address || '')}</textarea>
           </div>
-          <div>
+          <div style="margin-bottom:18px;">
             <label style="display:block; font-weight:700; font-size:14px; margin-bottom:8px;">ডেলিভারি এলাকা *</label>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
               <label style="border:1.5px solid var(--brand-forest); background:var(--brand-sage); padding:12px; border-radius:var(--radius-sm); cursor:pointer; display:flex; align-items:center; gap:8px;">
@@ -1300,6 +1423,10 @@
                 <span><strong>ঢাকার বাইরে</strong> (৳১৫০)</span>
               </label>
             </div>
+          </div>
+          <div>
+            <label style="display:block; font-weight:700; font-size:14px;">পেমেন্ট মাধ্যম নির্বাচন করুন *</label>
+            <div id="chkPaymentRoot"></div>
           </div>
         </div>
 
@@ -1330,6 +1457,8 @@
       </form>
     `;
 
+    renderPaymentSelector(document.getElementById('chkPaymentRoot'), 'chk');
+
     chkRoot.querySelectorAll('input[name="chk_delivery"]').forEach(r => {
       r.addEventListener('change', () => {
         const del = isFree ? 0 : (r.value === 'outside' ? SHIPPING_OUTSIDE : SHIPPING_DHAKA);
@@ -1346,13 +1475,14 @@
         document.getElementById('chkAddress').value.trim(),
         document.querySelector('input[name="chk_delivery"]:checked')?.value || 'dhaka',
         [...cart],
-        true
+        true,
+        readPaymentValues('chk')
       );
       chkRoot.innerHTML = `
         <div style="text-align:center; padding:56px 24px; background:var(--bg-surface); border:1.5px solid var(--brand-forest); border-radius:var(--radius-lg); max-width:620px; margin:0 auto;">
           <h2 style="font-family:var(--font-display); color:var(--brand-forest); margin-bottom:10px;">ধন্যবাদ, ${escapeHTML(rec.customer.name)}!</h2>
           <p style="font-size:16px; margin-bottom:8px;">আপনার অর্ডারটি সফলভাবে গৃহীত হয়েছে।</p>
-          <p style="font-weight:700; color:var(--accent-terracotta); margin-bottom:20px;">অর্ডার আইডি: ${rec.orderId} • মোট: ৳${rec.grandTotal}</p>
+          <p style="font-weight:700; color:var(--accent-terracotta); margin-bottom:20px;">অর্ডার আইডি: ${rec.orderId} • মোট: ৳${rec.grandTotal} • ${escapeHTML(rec.payment.label)}</p>
           <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
             <a href="my-account.html" class="btn-primary">আমার অর্ডার দেখুন</a>
             <a href="shop.html" class="btn-secondary">আরও শপ করুন</a>
@@ -1627,13 +1757,14 @@
       e.preventDefault();
       if (!activeOrderItems) return;
       const shouldClear = activeOrderItems.length === cart.length && JSON.stringify(activeOrderItems) === JSON.stringify(cart);
-      completeOrder(
+      const rec = completeOrder(
         document.getElementById('modalCustName').value.trim(),
         document.getElementById('modalCustPhone').value.trim(),
         document.getElementById('modalCustAddress').value.trim(),
         document.querySelector('input[name="modal_delivery"]:checked')?.value || 'dhaka',
         activeOrderItems,
-        shouldClear
+        shouldClear,
+        readPaymentValues('modal')
       );
       document.getElementById('orderModal')?.classList.remove('open');
       if (document.getElementById('cartPageRoot')) renderCartPage();
