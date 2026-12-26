@@ -530,9 +530,8 @@ button, input, select, textarea {
 }
 
 .hero-calligraphy-poster {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
+  display: block;
+  width: 100%;
   margin-bottom: 12px;
 }
 
@@ -541,7 +540,7 @@ button, input, select, textarea {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  width: auto;
+  width: 100%;
   margin: 0;
   position: relative;
 }
@@ -570,21 +569,21 @@ button, input, select, textarea {
 }
 
 .hero-calligraphy-art .art-top {
-  font-size: clamp(36px, 3.8vw, 52px);
-  padding-left: 6px;
+  font-size: clamp(40px, 4.4vw, 60px);
+  padding-left: 2px;
   z-index: 2;
 }
 
 .hero-calligraphy-art .art-mid {
-  font-size: clamp(48px, 5.2vw, 70px);
-  margin-top: -2px;
+  font-size: clamp(54px, 6.0vw, 82px);
+  margin-top: 2px;
   z-index: 3;
 }
 
 .hero-calligraphy-art .art-bot {
-  font-size: clamp(38px, 4.1vw, 56px);
-  margin-top: 2px;
-  padding-left: 22px;
+  font-size: clamp(44px, 4.9vw, 66px);
+  margin-top: 4px;
+  padding-left: 14px;
   z-index: 4;
 }
 
@@ -694,10 +693,10 @@ button, input, select, textarea {
 }
 
 .hero-calligraphy-art .art-swish {
-  width: min(360px, 88%);
+  width: min(460px, 92%);
   height: auto;
-  margin-top: 8px;
-  margin-left: 24px;
+  margin-top: 12px;
+  margin-left: 12px;
 }
 
 .hero-subtitle {
