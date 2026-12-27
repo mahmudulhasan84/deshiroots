@@ -398,7 +398,6 @@
           </a>
         </div>
         <div class="product-body">
-          <div class="product-cat-label">${escapeHTML(cat)}</div>
           <h3 class="product-title">
             <a href="product-detail.html?id=${p.id}">${escapeHTML(p.name)}</a>
           </h3>
@@ -617,7 +616,6 @@
           <img src="${escapeHTML(img)}" alt="${escapeHTML(p.name)}" style="width:100%; height:100%; object-fit:cover;">
         </div>
         <div>
-          <div style="font-size:12px; font-weight:700; color:var(--accent-terracotta); margin-bottom:4px;">${escapeHTML((p.categories && p.categories[0]) || 'অর্গানিক')}</div>
           <h2 style="font-family:var(--font-display); font-size:22px; color:var(--brand-forest); margin-bottom:10px;">${escapeHTML(p.name)}</h2>
           <div style="display:flex; align-items:baseline; gap:10px; margin-bottom:12px;">
             <span style="font-size:24px; font-weight:800; color:var(--brand-forest);">৳${p.price}</span>
@@ -1109,7 +1107,7 @@
         list = [...list].sort((a, b) => (a.name || '').localeCompare(b.name || '', 'bn'));
       }
 
-      const PAGE_SIZE = 9;
+      const PAGE_SIZE = 6;
       const total = list.length;
       const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
       state.page = Math.min(Math.max(1, state.page), totalPages);
@@ -1259,7 +1257,7 @@
 
         <div>
           <span style="display:inline-block; background:var(--brand-sage); color:var(--brand-forest); font-size:12px; font-weight:700; padding:4px 12px; border-radius:99px; margin-bottom:10px;">
-            ${escapeHTML(catName)} • স্টকে আছে
+            স্টকে আছে
           </span>
           <h1 style="font-family:var(--font-display); font-size:clamp(26px, 3vw, 36px); color:var(--brand-forest); line-height:1.25; margin-bottom:12px;">${escapeHTML(p.name)}</h1>
 
@@ -1309,7 +1307,7 @@
           ${(() => {
             const catRelated = uniqueProducts.filter(x => x.id !== p.id && (x.category_slugs || []).some(c => (p.category_slugs || []).includes(c)));
             const rest = uniqueProducts.filter(x => x.id !== p.id && !catRelated.includes(x));
-            return renderSculptedBentoGrid([...catRelated, ...rest].slice(0, 9), 'rel');
+            return renderSculptedBentoGrid([...catRelated, ...rest].slice(0, 6), 'rel');
           })()}
         </div>
       </div>
@@ -1425,50 +1423,155 @@
     { x: 533.38, y: 708.17, w: 465.86, h: 315.08, d: 'M 453.49 314.93 L 13.88 315.08 L 12.38 314.93 L 11.63 314.47 L 10.13 314.18 L 7.13 312.69 L 4.13 310.51 L 2.86 307.95 L 1.65 306.45 L 0.01 300.45 L 0.00 49.89 L 0.14 48.39 L 1.64 44.64 L 5.31 40.88 L 7.13 39.90 L 15.38 39.90 L 18.70 41.63 L 22.56 45.39 L 23.95 46.14 L 27.06 49.14 L 28.45 49.89 L 31.13 52.37 L 36.38 55.65 L 38.63 57.62 L 44.64 60.90 L 46.14 62.13 L 58.14 68.12 L 59.64 68.41 L 65.64 71.12 L 67.14 71.41 L 72.39 73.37 L 74.64 73.66 L 77.64 74.87 L 79.89 75.16 L 80.65 75.62 L 82.90 75.91 L 83.65 76.37 L 86.65 76.66 L 87.40 77.12 L 90.40 77.41 L 91.15 77.88 L 95.65 78.03 L 97.90 78.76 L 109.90 78.78 L 111.40 79.18 L 112.90 78.78 L 124.16 78.76 L 126.41 78.03 L 130.16 78.01 L 131.66 77.41 L 134.66 77.26 L 136.16 76.66 L 139.16 76.37 L 139.91 75.91 L 142.16 75.62 L 145.16 74.41 L 150.41 73.37 L 155.66 71.41 L 157.16 71.12 L 159.41 69.91 L 160.92 69.62 L 164.67 67.66 L 166.17 67.37 L 169.17 65.88 L 170.67 64.66 L 175.17 62.88 L 176.67 61.65 L 182.67 58.37 L 189.42 53.87 L 191.36 52.14 L 192.74 51.39 L 195.11 49.14 L 196.92 48.01 L 212.68 32.20 L 215.68 27.81 L 218.16 25.13 L 224.17 16.13 L 225.95 12.38 L 229.56 7.13 L 232.62 4.13 L 235.18 2.39 L 238.93 0.89 L 280.95 0.74 L 282.45 0.14 L 283.95 0.00 L 285.45 0.14 L 286.20 0.60 L 286.95 0.60 L 288.45 0.01 L 290.70 0.01 L 292.20 0.60 L 293.70 0.34 L 295.95 0.75 L 297.45 0.61 L 298.20 0.15 L 298.95 0.15 L 300.45 0.74 L 316.95 0.74 L 319.20 0.02 L 320.71 0.60 L 322.21 0.34 L 324.46 0.75 L 452.74 0.75 L 454.24 0.89 L 458.74 3.14 L 461.74 5.31 L 463.48 7.88 L 464.97 10.88 L 465.86 13.88 L 465.86 301.95 L 464.97 304.95 L 462.11 310.20 L 457.99 313.43 L 454.24 314.47 Z' }
   ];
 
+  const PRODUCT_SLOT_INDICES = [0, 1, 2, 4, 5, 6];
+  const SCULPT_AD_BANNERS = [
+    { src: 'assets/images/ad-banner-ghee.jpg?v=2', alt: 'DeshiRoots পাবনার খাঁটি গাওয়া ঘি', href: 'shop.html?category=ghee' },
+    { src: 'assets/images/ad-banner-combo.jpg?v=2', alt: 'DeshiRoots সুস্থ পরিবারের খাঁটি পছন্দ', href: 'shop.html' },
+    { src: 'assets/images/ad-banner-oil.jpg?v=2', alt: 'DeshiRoots ঘানি ভাঙ্গা সরিষার তেল', href: 'shop.html?category=oil' },
+    { src: 'assets/images/ad-banner-honey.jpg?v=2', alt: 'DeshiRoots সুন্দরবনের খাঁটি মধু', href: 'shop.html?category=honey' }
+  ];
+  const SCULPT_PROMO_VIDEOS = {
+    7: {
+      playlist: [
+        'assets/videos/promo-1.mp4',
+        'assets/videos/promo-2.mp4',
+        'assets/videos/promo-3.mp4'
+      ],
+      title: 'DeshiRoots স্পেশাল প্রোমো',
+      href: 'shop.html'
+    },
+    8: {
+      playlist: [
+        'assets/videos/promo-4.mp4',
+        'assets/videos/promo-5.mp4',
+        'assets/videos/promo-6.mp4'
+      ],
+      title: 'খাঁটি অর্গানিক কালেকশন',
+      href: 'shop.html?view=bestseller'
+    }
+  };
+  let sculptAdTimer = null;
+
+  function renderSculptSlotWrapper(slot, idx, clipId, innerHtml, extraClass = '', clickAttr = '') {
+    const leftPct = (slot.x / 1000 * 100).toFixed(3);
+    const topPct = (slot.y / 1024 * 100).toFixed(3);
+    const widthPct = (slot.w / 1000 * 100).toFixed(3);
+    const heightPct = (slot.h / 1024 * 100).toFixed(3);
+    return `
+      <article class="sculpt-card ${extraClass}" data-slot="${idx}"
+        style="left:${leftPct}%; top:${topPct}%; width:${widthPct}%; height:${heightPct}%; clip-path:url(#${clipId});"
+        ${clickAttr}>
+        <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+          <defs>
+            <clipPath id="${clipId}" clipPathUnits="objectBoundingBox">
+              <path d="${slot.d}" transform="scale(${(1 / slot.w).toFixed(6)}, ${(1 / slot.h).toFixed(6)})"/>
+            </clipPath>
+          </defs>
+        </svg>
+        ${innerHtml}
+        <svg class="sculpt-border-svg" viewBox="0 0 ${slot.w} ${slot.h}" preserveAspectRatio="none" aria-hidden="true">
+          <path d="${slot.d}" fill="none" stroke="rgba(212, 175, 90, 0.85)" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
+        </svg>
+      </article>
+    `;
+  }
+
   function renderSculptedBentoGrid(items, prefix = 'sb') {
     if (!items || !items.length) return '';
     let html = '';
-    for (let i = 0; i < items.length; i += 9) {
-      const chunk = items.slice(i, i + 9);
-      const cardsHtml = chunk.map((p, idx) => {
+    for (let i = 0; i < items.length; i += 6) {
+      const chunk = items.slice(i, i + 6);
+      const cardsHtml = [];
+
+      // 6 Product Slots: [0, 1, 2, 4, 5, 6]
+      chunk.forEach((p, pIdx) => {
+        const idx = PRODUCT_SLOT_INDICES[pIdx];
         const slot = SCULPT_SLOTS[idx];
-        const catName = (p.categories && p.categories[0]) || 'অর্গানিক পণ্য';
         const badgeText = idx === 4 ? 'বেস্টসেলার' : (p.on_sale && p.discount_percent > 0 ? `-${p.discount_percent}%` : '');
         const clipId = `${prefix}Clip_${i}_${idx}`;
-        const leftPct = (slot.x / 1000 * 100).toFixed(3);
-        const topPct = (slot.y / 1024 * 100).toFixed(3);
-        const widthPct = (slot.w / 1000 * 100).toFixed(3);
-        const heightPct = (slot.h / 1024 * 100).toFixed(3);
-        return `
-          <article class="sculpt-card" data-slot="${idx}" data-id="${p.id}"
-            style="left:${leftPct}%; top:${topPct}%; width:${widthPct}%; height:${heightPct}%; clip-path:url(#${clipId});"
-            onclick="if(!event.target.closest('button')) window.location.href='product-detail.html?id=${p.id}'">
-            <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
-              <defs>
-                <clipPath id="${clipId}" clipPathUnits="objectBoundingBox">
-                  <path d="${slot.d}" transform="scale(${(1 / slot.w).toFixed(6)}, ${(1 / slot.h).toFixed(6)})"/>
-                </clipPath>
-              </defs>
-            </svg>
-            <img class="sculpt-card-bg" src="${p.thumbnail}" alt="${escapeHTML(p.name)}" loading="lazy">
-            <div class="sculpt-card-vignette"></div>
-            <svg class="sculpt-border-svg" viewBox="0 0 ${slot.w} ${slot.h}" preserveAspectRatio="none" aria-hidden="true">
-              <path d="${slot.d}" fill="none" stroke="rgba(212, 175, 90, 0.85)" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
-            </svg>
-            <div class="sculpt-card-content">
-              ${badgeText ? `<span class="sculpt-badge">${escapeHTML(badgeText)}</span>` : ''}
-              <span class="sculpt-cat">${escapeHTML(catName)}</span>
-              <h3 class="sculpt-title">${escapeHTML(p.name)}</h3>
-              <div class="sculpt-footer">
-                <span class="sculpt-price">৳${p.price}</span>
-                <button type="button" class="sculpt-add-btn js-add-cart" data-id="${p.id}" ${!p.in_stock ? 'disabled' : ''}>${p.in_stock ? '+ কার্টে রাখুন' : 'স্টক শেষ'}</button>
-              </div>
+        const inner = `
+          <img class="sculpt-card-bg" src="${p.thumbnail}" alt="${escapeHTML(p.name)}" loading="lazy">
+          <div class="sculpt-card-vignette"></div>
+          ${badgeText ? `<span class="sculpt-badge sculpt-badge-top">${escapeHTML(badgeText)}</span>` : ''}
+          <div class="sculpt-card-content">
+            <h3 class="sculpt-title">${escapeHTML(p.name)}</h3>
+            <div class="sculpt-footer">
+              <span class="sculpt-price">৳${p.price}</span>
+              <button type="button" class="sculpt-add-btn js-add-cart" data-id="${p.id}" ${!p.in_stock ? 'disabled' : ''} aria-label="${p.in_stock ? 'কার্টে রাখুন' : 'স্টক শেষ'}">
+                ${p.in_stock ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span>কার্টে রাখুন</span>' : '<span>স্টক শেষ</span>'}
+              </button>
             </div>
-          </article>
+          </div>
         `;
-      }).join('');
-      html += `<div class="sculpt-bento-block">${cardsHtml}</div>`;
+        cardsHtml.push(renderSculptSlotWrapper(slot, idx, clipId, inner, '', `data-id="${p.id}" onclick="if(!event.target.closest('button')) window.location.href='product-detail.html?id=${p.id}'"`));
+      });
+
+      // Slot 3: Fast 1-second Advertising Banner Carousel
+      {
+        const idx = 3;
+        const slot = SCULPT_SLOTS[idx];
+        const clipId = `${prefix}Clip_${i}_3`;
+        const slides = SCULPT_AD_BANNERS.map((b, bIdx) =>
+          `<a href="${b.href}" class="sculpt-ad-slide ${bIdx === 0 ? 'active' : ''}" aria-label="${escapeHTML(b.alt)}"><img src="${b.src}" alt="${escapeHTML(b.alt)}"></a>`
+        ).join('');
+        const inner = `
+          <div class="sculpt-ad-carousel" data-ad-carousel>${slides}</div>
+        `;
+        cardsHtml.push(renderSculptSlotWrapper(slot, idx, clipId, inner, 'sculpt-ad-card'));
+      }
+
+      // Slots 7 & 8: 2 Rotating Promo Short Video Playlists (6 videos total)
+      [7, 8].forEach(idx => {
+        const slot = SCULPT_SLOTS[idx];
+        const vid = SCULPT_PROMO_VIDEOS[idx];
+        const clipId = `${prefix}Clip_${i}_${idx}`;
+        const inner = `
+          <video class="sculpt-card-bg js-promo-playlist" data-playlist='${JSON.stringify(vid.playlist)}' data-idx="0" src="${vid.playlist[0]}" autoplay muted playsinline preload="auto"></video>
+          <div class="sculpt-card-vignette" style="background:linear-gradient(to top, rgba(11,22,16,0.72) 0%, transparent 45%);"></div>
+          <span class="sculpt-media-pill">প্রোমো ভিডিও</span>
+          <div class="sculpt-card-content">
+            <h3 class="sculpt-title">${escapeHTML(vid.title)}</h3>
+            <div class="sculpt-footer">
+              <span class="sculpt-promo-link">এখনই দেখুন →</span>
+            </div>
+          </div>
+        `;
+        cardsHtml.push(renderSculptSlotWrapper(slot, idx, clipId, inner, 'sculpt-video-card', `onclick="window.location.href='${vid.href}'"`));
+      });
+
+      html += `<div class="sculpt-bento-block">${cardsHtml.join('')}</div>`;
     }
+
+    if (sculptAdTimer) clearInterval(sculptAdTimer);
+    setTimeout(() => {
+      document.querySelectorAll('.js-promo-playlist').forEach(videoEl => {
+        if (videoEl.dataset.bound) return;
+        videoEl.dataset.bound = '1';
+        videoEl.addEventListener('ended', () => {
+          let list = [];
+          try { list = JSON.parse(videoEl.dataset.playlist || '[]'); } catch {}
+          if (!list.length) return;
+          const nextIdx = (parseInt(videoEl.dataset.idx || '0', 10) + 1) % list.length;
+          videoEl.dataset.idx = String(nextIdx);
+          videoEl.src = list[nextIdx];
+          videoEl.play().catch(() => {});
+        });
+      });
+
+      const carousels = document.querySelectorAll('[data-ad-carousel]');
+      if (!carousels.length) return;
+      let step = 0;
+      sculptAdTimer = setInterval(() => {
+        step++;
+        document.querySelectorAll('[data-ad-carousel]').forEach(box => {
+          const slides = box.querySelectorAll('.sculpt-ad-slide');
+          if (!slides.length) return;
+          const activeIdx = step % slides.length;
+          slides.forEach((s, idx) => s.classList.toggle('active', idx === activeIdx));
+        });
+      }, 800);
+    }, 50);
+
     return html;
   }
 
@@ -1714,7 +1817,7 @@
                 <img src="${escapeHTML(p.thumbnail)}" alt="${escapeHTML(p.name)}" style="width:42px; height:42px; object-fit:cover; border-radius:8px; background:var(--bg-oat);">
                 <div style="flex:1; min-width:0;">
                   <div style="font-weight:700; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHTML(p.name)}</div>
-                  <div style="font-size:12px; color:var(--ink-muted);">${escapeHTML((p.categories && p.categories[0]) || '')} • <strong style="color:var(--brand-forest);">৳${p.price}</strong></div>
+                  <div style="font-size:12px; color:var(--ink-muted);"><strong style="color:var(--brand-forest);">৳${p.price}</strong></div>
                 </div>
               </a>
             `).join('') + `<a href="shop.html?search=${encodeURIComponent(q)}" style="display:block; text-align:center; padding:10px; background:var(--bg-oat); color:var(--brand-forest); font-weight:700; font-size:13px;">সকল ফলাফল দেখুন (${toBengaliDigits(allMatches.length)}টি) →</a>`;
