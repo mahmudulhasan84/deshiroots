@@ -246,7 +246,7 @@
       orders.unshift({
         orderId,
         date: new Date().toLocaleDateString('bn-BD', { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
-        customer: { name: 'হামীম মাহমুদ (ডেমো)', phone: '01911125266', address: 'ধানমন্ডি, ঢাকা', area: 'ঢাকার ভিতরে' },
+        customer: { name: 'হামীম মাহমুদ (ডেমো)', phone: '01963118484', address: 'ধানমন্ডি, ঢাকা', area: 'ঢাকার ভিতরে' },
         items,
         subtotal,
         deliveryCharge,

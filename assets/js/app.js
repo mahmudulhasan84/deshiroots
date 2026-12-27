@@ -23,7 +23,7 @@
   let SHIPPING_DHAKA = getShopSettings().dhakaCharge;
   let SHIPPING_OUTSIDE = getShopSettings().outsideCharge;
   let FREE_SHIPPING_THRESHOLD = getShopSettings().freeThreshold;
-  const WHATSAPP_NUMBER = '8801911125266';
+  const WHATSAPP_NUMBER = '8801963118484';
 
   const CATEGORY_SEARCH_ALIASES = {
     ghee: 'ঘি গাওয়া গাওয়া গরুর ঘী ghee ghi gawa gaoya cow butter clarified milk vita aarong arong pabna acme ashul ecur pure',
@@ -486,7 +486,7 @@
 
       <!-- 1-Click Order Modal -->
       <div id="orderModal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="অর্ডার নিশ্চিত করুন">
-        <div class="modal-box" style="max-width:560px; max-height:92vh; overflow-y:auto;">
+        <div class="modal-box" style="max-width:740px; max-height:92vh; overflow-y:auto; overscroll-behavior:contain;">
           <div style="background:var(--brand-forest); color:#fff; padding:16px 22px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:2;">
             <div>
               <h3 style="font-family:var(--font-display); font-size:19px; margin:0;">অর্ডার নিশ্চিত করুন</h3>
@@ -649,24 +649,61 @@
 
   const PAYMENT_META = {
     cod: { label: 'ক্যাশ অন ডেলিভারি', info: 'পণ্য হাতে পেয়ে যাচাই করে ডেলিভারিম্যানকে নগদ মূল্য পরিশোধ করুন।' },
-    bkash: { label: 'বিকাশ (bKash)', info: 'বিকাশ মার্চেন্ট/পার্সোনাল নম্বর: 01911125266 (Send Money / Payment করে নিচে তথ্য দিন)', numLabel: 'আপনার বিকাশ নম্বর *', numPlaceholder: '01XXXXXXXXX', trxLabel: 'বিকাশ TrxID *', trxPlaceholder: 'যেমন: BGH7X92K1' },
-    nagad: { label: 'নগদ (Nagad)', info: 'নগদ নম্বর: 01911125266 (Send Money / Payment করে নিচে তথ্য দিন)', numLabel: 'আপনার নগদ নম্বর *', numPlaceholder: '01XXXXXXXXX', trxLabel: 'নগদ TrxID *', trxPlaceholder: 'যেমন: 72H8K91P' },
-    rocket: { label: 'রকেট (Rocket)', info: 'রকেট নম্বর: 01911125266-8 (Send Money করে নিচে তথ্য দিন)', numLabel: 'আপনার রকেট নম্বর *', numPlaceholder: '01XXXXXXXXXX', trxLabel: 'রকেট TrxID *', trxPlaceholder: 'যেমন: RKT49201A' },
-    upay: { label: 'উপায় (Upay)', info: 'উপায় নম্বর: 01911125266 (Send Money করে নিচে তথ্য দিন)', numLabel: 'আপনার উপায় নম্বর *', numPlaceholder: '01XXXXXXXXX', trxLabel: 'উপায় TrxID *', trxPlaceholder: 'যেমন: UPY83102B' },
+    bkash: { label: 'বিকাশ (bKash)', info: 'বিকাশ মার্চেন্ট/পার্সোনাল নম্বর: 01963118484 (Send Money / Payment করে নিচে তথ্য দিন)', numLabel: 'আপনার বিকাশ নম্বর *', numPlaceholder: '01XXXXXXXXX', trxLabel: 'বিকাশ TrxID *', trxPlaceholder: 'যেমন: BGH7X92K1' },
+    nagad: { label: 'নগদ (Nagad)', info: 'নগদ নম্বর: 01963118484 (Send Money / Payment করে নিচে তথ্য দিন)', numLabel: 'আপনার নগদ নম্বর *', numPlaceholder: '01XXXXXXXXX', trxLabel: 'নগদ TrxID *', trxPlaceholder: 'যেমন: 72H8K91P' },
+    rocket: { label: 'রকেট (Rocket)', info: 'রকেট নম্বর: 01963118484-8 (Send Money করে নিচে তথ্য দিন)', numLabel: 'আপনার রকেট নম্বর *', numPlaceholder: '01XXXXXXXXXX', trxLabel: 'রকেট TrxID *', trxPlaceholder: 'যেমন: RKT49201A' },
+    upay: { label: 'উপায় (Upay)', info: 'উপায় নম্বর: 01963118484 (Send Money করে নিচে তথ্য দিন)', numLabel: 'আপনার উপায় নম্বর *', numPlaceholder: '01XXXXXXXXX', trxLabel: 'উপায় TrxID *', trxPlaceholder: 'যেমন: UPY83102B' },
     bank: { label: 'ব্যাংক অ্যাকাউন্ট', info: 'Dutch-Bangla Bank • A/C Name: DeshiRoots • A/C: 115-110-0048291 (Dhanmondi Branch)', numLabel: 'ব্যাংক অ্যাকাউন্ট / নাম *', numPlaceholder: 'অ্যাকাউন্ট নম্বর বা প্রেরকের নাম', trxLabel: 'রেফারেন্স / Trx নম্বর *', trxPlaceholder: 'যেমন: DBBL-89421' }
   };
+
+  function lockPageScroll() {
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+  }
+
+  function unlockPageScroll() {
+    document.documentElement.style.overflow = '';
+    document.body.style.overflow = '';
+  }
+
+  function closeOrderModal() {
+    const om = document.getElementById('orderModal');
+    if (om) om.classList.remove('open');
+    unlockPageScroll();
+  }
 
   function renderPaymentSelector(containerEl, prefix) {
     if (!containerEl) return;
     const radioName = `${prefix}_payment`;
     containerEl.innerHTML = `
-      <div class="pay-methods-grid">
-        <label class="pay-option-card"><input type="radio" name="${radioName}" value="cod" checked><span class="pay-option-badge-cod">COD</span><span>ক্যাশ অন ডেলিভারি</span></label>
-        <label class="pay-option-card"><input type="radio" name="${radioName}" value="bkash"><img src="assets/images/pay-bkash.svg" alt="bKash" class="pay-option-logo"><span>বিকাশ</span></label>
-        <label class="pay-option-card"><input type="radio" name="${radioName}" value="nagad"><img src="assets/images/pay-nagad.svg" alt="Nagad" class="pay-option-logo"><span>নগদ</span></label>
-        <label class="pay-option-card"><input type="radio" name="${radioName}" value="rocket"><img src="assets/images/pay-rocket.png" alt="Rocket" class="pay-option-logo"><span>রকেট</span></label>
-        <label class="pay-option-card"><input type="radio" name="${radioName}" value="upay"><img src="assets/images/pay-upay.png" alt="Upay" class="pay-option-logo"><span>উপায়</span></label>
-        <label class="pay-option-card"><input type="radio" name="${radioName}" value="bank"><img src="assets/images/pay-bank.png" alt="Bank" class="pay-option-logo"><span>ব্যাংক অ্যাকাউন্ট</span></label>
+      <div class="pay-methods-stack">
+        <label class="pay-option-card pay-option-cod-row">
+          <input type="radio" name="${radioName}" value="cod" checked>
+          <span class="pay-option-badge-cod">COD</span>
+          <span>ক্যাশ অন ডেলিভারি</span>
+        </label>
+        <div class="pay-methods-row">
+          <label class="pay-option-card pay-option-logo-only" title="বিকাশ (bKash)" aria-label="বিকাশ">
+            <input type="radio" name="${radioName}" value="bkash">
+            <img src="assets/images/pay-bkash.svg" alt="bKash" class="pay-option-logo">
+          </label>
+          <label class="pay-option-card pay-option-logo-only" title="নগদ (Nagad)" aria-label="নগদ">
+            <input type="radio" name="${radioName}" value="nagad">
+            <img src="assets/images/pay-nagad.svg" alt="Nagad" class="pay-option-logo">
+          </label>
+          <label class="pay-option-card pay-option-logo-only" title="রকেট (Rocket)" aria-label="রকেট">
+            <input type="radio" name="${radioName}" value="rocket">
+            <img src="assets/images/pay-rocket.png" alt="Rocket" class="pay-option-logo">
+          </label>
+          <label class="pay-option-card pay-option-logo-only" title="উপায় (Upay)" aria-label="উপায়">
+            <input type="radio" name="${radioName}" value="upay">
+            <img src="assets/images/pay-upay.png" alt="Upay" class="pay-option-logo">
+          </label>
+          <label class="pay-option-card pay-option-logo-only" title="ব্যাংক অ্যাকাউন্ট" aria-label="ব্যাংক অ্যাকাউন্ট">
+            <input type="radio" name="${radioName}" value="bank">
+            <img src="assets/images/pay-bank.png" alt="Bank" class="pay-option-logo">
+          </label>
+        </div>
       </div>
       <div id="${prefix}PayDetails" class="pay-details-panel">
         <div id="${prefix}PayInfo" class="pay-details-info">${PAYMENT_META.cod.info}</div>
@@ -757,6 +794,7 @@
 
     recalcOrderModalTotal();
     modal.classList.add('open');
+    lockPageScroll();
   }
 
   function recalcOrderModalTotal() {
@@ -917,7 +955,10 @@
         const allInCat = uniqueProducts.filter(p => (p.category_slugs || []).includes(catSlug));
         if (allInCat.length === 0) return '';
         const dir = rowIdx % 2 === 0 ? 'rtl' : 'ltr';
-        const rowItems = allInCat.slice(0, 4);
+        let trackItems = [...allInCat];
+        while (trackItems.length < 6) {
+          trackItems = trackItems.concat(allInCat);
+        }
         const [adj, noun] = HOME_CATEGORY_TITLES[catSlug] || ['', CATEGORY_NAMES[catSlug] || catSlug];
         const headingText = adj ? `${adj} ${noun}` : noun;
         return `
@@ -928,8 +969,8 @@
               </div>
             </div>
             <div class="home-carousel-viewport">
-              <div class="products-grid home-carousel-grid" data-row-cat="${catSlug}">
-                ${rowItems.map(renderProductCard).join('')}
+              <div class="home-carousel-track" data-row-cat="${catSlug}">
+                ${trackItems.map(renderProductCard).join('')}
               </div>
             </div>
             <div class="category-row-footer">
@@ -939,41 +980,51 @@
         `;
       }).join('');
 
-      // Alternating Right-to-Left & Left-to-Right 12s Category Carousels
-      const rowOffsets = {};
-      HOME_CATEGORY_ORDER.forEach(s => { rowOffsets[s] = 0; });
-      if (window.__homeCatCarouselTimer) clearInterval(window.__homeCatCarouselTimer);
-      window.__homeCatCarouselTimer = setInterval(() => {
-        document.querySelectorAll('.category-row-block[data-carousel-dir]').forEach(block => {
-          const catSlug = block.dataset.category;
-          const dir = block.dataset.carouselDir;
-          const allInCat = uniqueProducts.filter(p => (p.category_slugs || []).includes(catSlug));
-          if (allInCat.length <= 1) return;
-          const grid = block.querySelector('.home-carousel-grid');
-          if (!grid) return;
+      // Staggered 2s Alternating Right-to-Left & Left-to-Right Track Carousel (no fade/hiding, never simultaneous)
+      if (Array.isArray(window.__homeCatCarouselTimers)) {
+        window.__homeCatCarouselTimers.forEach(t => { clearTimeout(t); clearInterval(t); });
+      }
+      window.__homeCatCarouselTimers = [];
 
-          const outClass = dir === 'rtl' ? 'slide-out-left' : 'slide-out-right';
-          const inClass = dir === 'rtl' ? 'slide-in-right' : 'slide-in-left';
+      const slideCategoryRow = (block) => {
+        const dir = block.dataset.carouselDir;
+        const track = block.querySelector('.home-carousel-track');
+        if (!track || track.children.length < 5) return;
 
-          grid.classList.add(outClass);
+        const firstCard = track.firstElementChild;
+        const gap = parseFloat(getComputedStyle(track).gap) || 16;
+        const stepPx = firstCard.getBoundingClientRect().width + gap;
+
+        if (dir === 'rtl') {
+          track.style.transition = 'transform 0.65s cubic-bezier(0.22, 1, 0.36, 1)';
+          track.style.transform = `translateX(-${stepPx}px)`;
           setTimeout(() => {
-            rowOffsets[catSlug] = (rowOffsets[catSlug] + (allInCat.length > 4 ? 2 : 1)) % allInCat.length;
-            const rotated = [];
-            const showCount = Math.min(4, allInCat.length);
-            for (let k = 0; k < showCount; k++) {
-              rotated.push(allInCat[(rowOffsets[catSlug] + k) % allInCat.length]);
-            }
-            grid.innerHTML = rotated.map(renderProductCard).join('');
-            grid.classList.remove(outClass);
-            grid.classList.add(inClass);
+            track.style.transition = 'none';
+            track.appendChild(track.firstElementChild);
+            track.style.transform = 'translateX(0)';
+          }, 670);
+        } else {
+          track.style.transition = 'none';
+          track.insertBefore(track.lastElementChild, track.firstElementChild);
+          track.style.transform = `translateX(-${stepPx}px)`;
+          requestAnimationFrame(() => {
             requestAnimationFrame(() => {
-              requestAnimationFrame(() => {
-                grid.classList.remove(inClass);
-              });
+              track.style.transition = 'transform 0.65s cubic-bezier(0.22, 1, 0.36, 1)';
+              track.style.transform = 'translateX(0)';
             });
-          }, 340);
-        });
-      }, 3000);
+          });
+        }
+      };
+
+      document.querySelectorAll('.category-row-block[data-carousel-dir]').forEach((block, idx) => {
+        const startDelay = 750 + idx * 750;
+        const initTimer = setTimeout(() => {
+          slideCategoryRow(block);
+          const intervalTimer = setInterval(() => slideCategoryRow(block), 2000);
+          window.__homeCatCarouselTimers.push(intervalTimer);
+        }, startDelay);
+        window.__homeCatCarouselTimers.push(initTimer);
+      });
     } else if (showcaseGrid) {
       const renderShowcase = (catSlug) => {
         const filtered = catSlug === 'all'
@@ -1288,10 +1339,7 @@
     syncTopNavCategory(catSlug);
 
     pdpRoot.innerHTML = `
-      <div class="breadcrumb" style="margin-bottom:24px;">
-        <a href="index.html">হোম</a> / <a href="shop.html?category=${escapeHTML(catSlug)}">${escapeHTML(catName)}</a> / <strong>${escapeHTML(p.name)}</strong>
-      </div>
-      <div class="pdp-grid" style="padding-top:0;">
+      <div class="pdp-grid" style="padding-top:8px;">
         <div class="pdp-gallery">
           <div class="pdp-main-img">
             <img id="pdpMainImg" src="${escapeHTML(images[0])}" alt="${escapeHTML(p.name)}">
@@ -1308,9 +1356,6 @@
         </div>
 
         <div>
-          <span style="display:inline-block; background:var(--brand-sage); color:var(--brand-forest); font-size:12px; font-weight:700; padding:4px 12px; border-radius:99px; margin-bottom:10px;">
-            স্টকে আছে
-          </span>
           <h1 style="font-family:var(--font-display); font-size:clamp(26px, 3vw, 36px); color:var(--brand-forest); line-height:1.25; margin-bottom:12px;">${escapeHTML(p.name)}</h1>
 
           <div style="display:flex; align-items:baseline; gap:12px; margin-bottom:16px;">
@@ -1331,13 +1376,24 @@
             <button type="button" id="pdpBuyNowBtn" class="btn-buy-now" style="flex:1; min-width:160px; padding:13px 24px; border-radius:999px; font-size:15px;">অর্ডার করুন</button>
           </div>
 
-          <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`আসসালামু আলাইকুম, আমি "${p.name}" (৳${p.price}) পণ্যটি অর্ডার করতে চাই।`)}" target="_blank" class="btn-secondary" style="width:100%; margin-bottom:22px;">
+          <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`আসসালামু আলাইকুম, আমি "${p.name}" (৳${p.price}) পণ্যটি অর্ডার করতে চাই।`)}" target="_blank" class="btn-secondary" style="width:100%; margin-bottom:22px; gap:8px;">
+            <svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#25D366"/><path fill="#FFFFFF" d="M23.5 8.4A10.5 10.5 0 0 0 6.9 21.1L5.4 26.6l5.6-1.5a10.5 10.5 0 0 0 5 .3 10.5 10.5 0 0 0 7.5-17Zm-7.5 16a8.7 8.7 0 0 1-4.4-1.2l-.3-.2-3.3.9.9-3.2-.2-.3a8.7 8.7 0 1 1 7.3 4Zm4.8-6.5c-.3-.1-1.6-.8-1.8-.9-.3-.1-.4-.1-.6.1s-.7.9-.9 1.1c-.1.2-.3.2-.6.1a7.2 7.2 0 0 1-2.1-1.3 8 8 0 0 1-1.5-1.8c-.1-.3 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5s0-.3 0-.5c-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3a3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.6-.6 1.8-1.3.2-.6.2-1.2.1-1.3-.1-.1-.2-.2-.5-.3Z"/></svg>
             WhatsApp-এ সরাসরি অর্ডার করুন
           </a>
 
-          <div style="background:var(--bg-oat); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:16px; display:grid; grid-template-columns:1fr 1fr; gap:12px; font-size:13px;">
-            <div><strong>১০০% মানি-ব্যাক গ্যারান্টি</strong><br><span style="color:var(--ink-muted);">খাঁটি পণ্যের নিশ্চয়তা</span></div>
-            <div><strong>ফ্রি ডেলিভারি</strong><br><span style="color:var(--ink-muted);">৳১৫০০+ অর্ডারে সারা দেশে</span></div>
+          <div class="pdp-trust-seals" style="display:flex; flex-direction:column; gap:10px;">
+            <div style="display:flex; align-items:center; gap:12px; padding:11px 16px; border-radius:10px; background:#1B2420; color:#F7F5EE; border:1px solid rgba(255,255,255,0.12); box-shadow:0 3px 10px rgba(0,0,0,0.08); font-size:13.5px; font-weight:600; letter-spacing:0.01em;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8FD1A6" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>১০০% খাঁটি ও ভেজালমুক্ত পণ্য</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:12px; padding:11px 16px; border-radius:10px; background:#24211E; color:#F7F5EE; border:1px solid rgba(255,255,255,0.12); box-shadow:0 3px 10px rgba(0,0,0,0.08); font-size:13.5px; font-weight:600; letter-spacing:0.01em;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F0B36E" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>১০০% মানি-ব্যাক গ্যারান্টি</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:12px; padding:11px 16px; border-radius:10px; background:#1E2529; color:#F7F5EE; border:1px solid rgba(255,255,255,0.12); box-shadow:0 3px 10px rgba(0,0,0,0.08); font-size:13.5px; font-weight:600; letter-spacing:0.01em;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+              <span>৳১,৫০০+ অর্ডারে সারা দেশে ফ্রি হোম ডেলিভারি</span>
+            </div>
           </div>
         </div>
       </div>
@@ -1482,25 +1538,18 @@
     { src: 'assets/images/ad-banner-oil.jpg?v=2', alt: 'DeshiRoots ঘানি ভাঙ্গা সরিষার তেল', href: 'shop.html?category=oil' },
     { src: 'assets/images/ad-banner-honey.jpg?v=2', alt: 'DeshiRoots সুন্দরবনের খাঁটি মধু', href: 'shop.html?category=honey' }
   ];
-  const SCULPT_WIDE_BANNERS = {
-    7: [
-      { src: 'assets/images/promo-wide-1.jpg', alt: 'DeshiRoots প্রতিদিনের শুদ্ধ আয়োজন', href: 'shop.html' },
-      { src: 'assets/images/promo-wide-2.jpg', alt: 'DeshiRoots প্রকৃতির খাঁটি সব একসাথে', href: 'shop.html?view=bestseller' },
-      { src: 'assets/images/promo-wide-3.jpg', alt: 'DeshiRoots খাঁটি স্বাদে সুস্থ পরিবার', href: 'shop.html' }
-    ],
-    8: [
-      { src: 'assets/images/promo-wide-2.jpg', alt: 'DeshiRoots প্রকৃতির খাঁটি সব একসাথে', href: 'shop.html?view=bestseller' },
-      { src: 'assets/images/promo-wide-3.jpg', alt: 'DeshiRoots খাঁটি স্বাদে সুস্থ পরিবার', href: 'shop.html' },
-      { src: 'assets/images/promo-wide-1.jpg', alt: 'DeshiRoots প্রতিদিনের শুদ্ধ আয়োজন', href: 'shop.html' }
-    ]
-  };
+  const SCULPT_WIDE_BANNERS = [
+    { src: 'assets/images/promo-wide-1.jpg', alt: 'DeshiRoots প্রতিদিনের শুদ্ধ আয়োজন', href: 'shop.html' },
+    { src: 'assets/images/promo-wide-2.jpg', alt: 'DeshiRoots প্রকৃতির খাঁটি সব একসাথে', href: 'shop.html?view=bestseller' },
+    { src: 'assets/images/promo-wide-3.jpg', alt: 'DeshiRoots খাঁটি স্বাদে সুস্থ পরিবার', href: 'shop.html' }
+  ];
   let sculptAdTimer = null;
 
   function renderSculptSlotWrapper(slot, idx, clipId, innerHtml, extraClass = '', clickAttr = '') {
     const leftPct = (slot.x / 1000 * 100).toFixed(3);
-    const topPct = (slot.y / 1024 * 100).toFixed(3);
+    const topPct = (slot.y / 772 * 100).toFixed(3);
     const widthPct = (slot.w / 1000 * 100).toFixed(3);
-    const heightPct = (slot.h / 1024 * 100).toFixed(3);
+    const heightPct = (slot.h / 772 * 100).toFixed(3);
     return `
       <article class="sculpt-card ${extraClass}" data-slot="${idx}"
         style="left:${leftPct}%; top:${topPct}%; width:${widthPct}%; height:${heightPct}%; clip-path:url(#${clipId});"
@@ -1568,19 +1617,16 @@
         cardsHtml.push(renderSculptSlotWrapper(slot, idx, clipId, inner, 'sculpt-ad-card'));
       }
 
-      // Slots 7 & 8: Wide Promotional Banners
-      [7, 8].forEach(idx => {
-        const slot = SCULPT_SLOTS[idx];
-        const banners = SCULPT_WIDE_BANNERS[idx];
-        const clipId = `${prefix}Clip_${i}_${idx}`;
-        const slides = banners.map((b, bIdx) =>
-          `<a href="${b.href}" class="sculpt-wide-slide ${bIdx === 0 ? 'active' : ''}" aria-label="${escapeHTML(b.alt)}"><img src="${b.src}" alt="${escapeHTML(b.alt)}"></a>`
-        ).join('');
-        const inner = `<div class="sculpt-wide-carousel" data-wide-carousel>${slides}</div>`;
-        cardsHtml.push(renderSculptSlotWrapper(slot, idx, clipId, inner, 'sculpt-wide-banner-card'));
-      });
+      const wideSlides = SCULPT_WIDE_BANNERS.map((b, bIdx) =>
+        `<a href="${b.href}" class="sculpt-wide-slide ${bIdx === 0 ? 'active' : ''}" aria-label="${escapeHTML(b.alt)}"><img src="${b.src}" alt="${escapeHTML(b.alt)}"></a>`
+      ).join('');
 
-      html += `<div class="sculpt-bento-block">${cardsHtml.join('')}</div>`;
+      html += `
+        <div class="sculpt-bento-block">${cardsHtml.join('')}</div>
+        <div class="sculpt-full-wide-banner">
+          <div class="sculpt-wide-carousel" data-wide-carousel>${wideSlides}</div>
+        </div>
+      `;
     }
 
     if (sculptAdTimer) clearInterval(sculptAdTimer);
@@ -1983,22 +2029,22 @@
         return;
       }
 
-      if (e.target.id === 'drawerBackdrop' || e.target.id === 'closeCartDrawerBtn' || e.target.id === 'closeMobileNavBtn') {
+      if (e.target.id === 'drawerBackdrop' || e.target.closest('#closeCartDrawerBtn') || e.target.closest('#closeMobileNavBtn')) {
         closeAllDrawers();
         return;
       }
 
-      if (e.target.id === 'closeQuickViewBtn' || e.target.id === 'quickViewModal') {
+      if (e.target.closest('#closeQuickViewBtn') || e.target.id === 'quickViewModal') {
         document.getElementById('quickViewModal')?.classList.remove('open');
         return;
       }
 
-      if (e.target.id === 'closeOrderModalBtn' || e.target.id === 'orderModal') {
-        document.getElementById('orderModal')?.classList.remove('open');
+      if (e.target.closest('#closeOrderModalBtn') || e.target.id === 'orderModal') {
+        closeOrderModal();
         return;
       }
 
-      if (e.target.id === 'drawerCheckoutBtn') {
+      if (e.target.closest('#drawerCheckoutBtn')) {
         closeAllDrawers();
         openOrderModal(null);
         return;
@@ -2036,7 +2082,7 @@
         shouldClear,
         readPaymentValues('modal')
       );
-      document.getElementById('orderModal')?.classList.remove('open');
+      closeOrderModal();
       if (document.getElementById('cartPageRoot')) renderCartPage();
     });
   }
