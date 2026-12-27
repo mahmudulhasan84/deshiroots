@@ -913,21 +913,24 @@
       wellness: ['স্বাস্থ্যকর', 'সুস্থতা']
     };
     if (categoryRowsRoot) {
-      categoryRowsRoot.innerHTML = HOME_CATEGORY_ORDER.map(catSlug => {
+      categoryRowsRoot.innerHTML = HOME_CATEGORY_ORDER.map((catSlug, rowIdx) => {
         const allInCat = uniqueProducts.filter(p => (p.category_slugs || []).includes(catSlug));
         if (allInCat.length === 0) return '';
+        const dir = rowIdx % 2 === 0 ? 'rtl' : 'ltr';
         const rowItems = allInCat.slice(0, 4);
         const [adj, noun] = HOME_CATEGORY_TITLES[catSlug] || ['', CATEGORY_NAMES[catSlug] || catSlug];
         const headingText = adj ? `${adj} ${noun}` : noun;
         return `
-          <div class="category-row-block" data-category="${catSlug}">
+          <div class="category-row-block" data-category="${catSlug}" data-carousel-dir="${dir}">
             <div class="category-row-header">
               <div class="category-row-title-wrap">
                 <h3 class="category-row-title">${adj ? `<span class="cat-adj">${escapeHTML(adj)}</span> ` : ''}${escapeHTML(noun)}</h3>
               </div>
             </div>
-            <div class="products-grid">
-              ${rowItems.map(renderProductCard).join('')}
+            <div class="home-carousel-viewport">
+              <div class="products-grid home-carousel-grid" data-row-cat="${catSlug}">
+                ${rowItems.map(renderProductCard).join('')}
+              </div>
             </div>
             <div class="category-row-footer">
               <a href="shop.html?category=${catSlug}" class="section-link category-row-viewall" aria-label="${escapeHTML(headingText)} সবগুলো দেখুন">সবগুলো দেখুন →</a>
@@ -935,6 +938,42 @@
           </div>
         `;
       }).join('');
+
+      // Alternating Right-to-Left & Left-to-Right 12s Category Carousels
+      const rowOffsets = {};
+      HOME_CATEGORY_ORDER.forEach(s => { rowOffsets[s] = 0; });
+      if (window.__homeCatCarouselTimer) clearInterval(window.__homeCatCarouselTimer);
+      window.__homeCatCarouselTimer = setInterval(() => {
+        document.querySelectorAll('.category-row-block[data-carousel-dir]').forEach(block => {
+          const catSlug = block.dataset.category;
+          const dir = block.dataset.carouselDir;
+          const allInCat = uniqueProducts.filter(p => (p.category_slugs || []).includes(catSlug));
+          if (allInCat.length <= 1) return;
+          const grid = block.querySelector('.home-carousel-grid');
+          if (!grid) return;
+
+          const outClass = dir === 'rtl' ? 'slide-out-left' : 'slide-out-right';
+          const inClass = dir === 'rtl' ? 'slide-in-right' : 'slide-in-left';
+
+          grid.classList.add(outClass);
+          setTimeout(() => {
+            rowOffsets[catSlug] = (rowOffsets[catSlug] + (allInCat.length > 4 ? 2 : 1)) % allInCat.length;
+            const rotated = [];
+            const showCount = Math.min(4, allInCat.length);
+            for (let k = 0; k < showCount; k++) {
+              rotated.push(allInCat[(rowOffsets[catSlug] + k) % allInCat.length]);
+            }
+            grid.innerHTML = rotated.map(renderProductCard).join('');
+            grid.classList.remove(outClass);
+            grid.classList.add(inClass);
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                grid.classList.remove(inClass);
+              });
+            });
+          }, 340);
+        });
+      }, 3000);
     } else if (showcaseGrid) {
       const renderShowcase = (catSlug) => {
         const filtered = catSlug === 'all'
@@ -1443,24 +1482,17 @@
     { src: 'assets/images/ad-banner-oil.jpg?v=2', alt: 'DeshiRoots ঘানি ভাঙ্গা সরিষার তেল', href: 'shop.html?category=oil' },
     { src: 'assets/images/ad-banner-honey.jpg?v=2', alt: 'DeshiRoots সুন্দরবনের খাঁটি মধু', href: 'shop.html?category=honey' }
   ];
-  const SCULPT_PROMO_VIDEOS = {
-    7: {
-      playlist: [
-        'assets/videos/promo-1.mp4',
-        'assets/videos/promo-3.mp4'
-      ],
-      title: 'DeshiRoots স্পেশাল প্রো',
-      href: 'shop.html'
-    },
-    8: {
-      playlist: [
-        'assets/videos/promo-4.mp4',
-        'assets/videos/promo-5.mp4',
-        'assets/videos/promo-6.mp4'
-      ],
-      title: 'খাঁটি অর্গানিক কালেকশন',
-      href: 'shop.html?view=bestseller'
-    }
+  const SCULPT_WIDE_BANNERS = {
+    7: [
+      { src: 'assets/images/promo-wide-1.jpg', alt: 'DeshiRoots প্রতিদিনের শুদ্ধ আয়োজন', href: 'shop.html' },
+      { src: 'assets/images/promo-wide-2.jpg', alt: 'DeshiRoots প্রকৃতির খাঁটি সব একসাথে', href: 'shop.html?view=bestseller' },
+      { src: 'assets/images/promo-wide-3.jpg', alt: 'DeshiRoots খাঁটি স্বাদে সুস্থ পরিবার', href: 'shop.html' }
+    ],
+    8: [
+      { src: 'assets/images/promo-wide-2.jpg', alt: 'DeshiRoots প্রকৃতির খাঁটি সব একসাথে', href: 'shop.html?view=bestseller' },
+      { src: 'assets/images/promo-wide-3.jpg', alt: 'DeshiRoots খাঁটি স্বাদে সুস্থ পরিবার', href: 'shop.html' },
+      { src: 'assets/images/promo-wide-1.jpg', alt: 'DeshiRoots প্রতিদিনের শুদ্ধ আয়োজন', href: 'shop.html' }
+    ]
   };
   let sculptAdTimer = null;
 
@@ -1536,19 +1568,16 @@
         cardsHtml.push(renderSculptSlotWrapper(slot, idx, clipId, inner, 'sculpt-ad-card'));
       }
 
-      // Slots 7 & 8: 2 Rotating Promo Short Video Playlists (6 videos total)
+      // Slots 7 & 8: Wide Promotional Banners
       [7, 8].forEach(idx => {
         const slot = SCULPT_SLOTS[idx];
-        const vid = SCULPT_PROMO_VIDEOS[idx];
+        const banners = SCULPT_WIDE_BANNERS[idx];
         const clipId = `${prefix}Clip_${i}_${idx}`;
-        const inner = `
-          <video class="sculpt-card-bg js-promo-playlist" data-playlist='${JSON.stringify(vid.playlist)}' data-idx="0" src="${vid.playlist[0]}" autoplay muted playsinline preload="auto"></video>
-          <div class="sculpt-card-vignette" style="background:linear-gradient(to top, rgba(11,22,16,0.58) 0%, transparent 40%);"></div>
-          <div class="sculpt-card-content sculpt-video-btn-wrap">
-            <a href="${vid.href}" class="sculpt-video-cta-btn">${escapeHTML(vid.title)}</a>
-          </div>
-        `;
-        cardsHtml.push(renderSculptSlotWrapper(slot, idx, clipId, inner, 'sculpt-video-card', `onclick="window.location.href='${vid.href}'"`));
+        const slides = banners.map((b, bIdx) =>
+          `<a href="${b.href}" class="sculpt-wide-slide ${bIdx === 0 ? 'active' : ''}" aria-label="${escapeHTML(b.alt)}"><img src="${b.src}" alt="${escapeHTML(b.alt)}"></a>`
+        ).join('');
+        const inner = `<div class="sculpt-wide-carousel" data-wide-carousel>${slides}</div>`;
+        cardsHtml.push(renderSculptSlotWrapper(slot, idx, clipId, inner, 'sculpt-wide-banner-card'));
       });
 
       html += `<div class="sculpt-bento-block">${cardsHtml.join('')}</div>`;
@@ -1556,21 +1585,7 @@
 
     if (sculptAdTimer) clearInterval(sculptAdTimer);
     setTimeout(() => {
-      document.querySelectorAll('.js-promo-playlist').forEach(videoEl => {
-        if (videoEl.dataset.bound) return;
-        videoEl.dataset.bound = '1';
-        videoEl.addEventListener('ended', () => {
-          let list = [];
-          try { list = JSON.parse(videoEl.dataset.playlist || '[]'); } catch {}
-          if (!list.length) return;
-          const nextIdx = (parseInt(videoEl.dataset.idx || '0', 10) + 1) % list.length;
-          videoEl.dataset.idx = String(nextIdx);
-          videoEl.src = list[nextIdx];
-          videoEl.play().catch(() => {});
-        });
-      });
-
-      const carousels = document.querySelectorAll('[data-ad-carousel]');
+      const carousels = document.querySelectorAll('[data-ad-carousel], [data-wide-carousel]');
       if (!carousels.length) return;
       let step = 0;
       sculptAdTimer = setInterval(() => {
@@ -1581,6 +1596,15 @@
           const activeIdx = step % slides.length;
           slides.forEach((s, idx) => s.classList.toggle('active', idx === activeIdx));
         });
+        if (step % 4 === 0) {
+          const wideStep = Math.floor(step / 4);
+          document.querySelectorAll('[data-wide-carousel]').forEach(box => {
+            const slides = box.querySelectorAll('.sculpt-wide-slide');
+            if (!slides.length) return;
+            const activeIdx = wideStep % slides.length;
+            slides.forEach((s, idx) => s.classList.toggle('active', idx === activeIdx));
+          });
+        }
       }, 800);
     }, 50);
 

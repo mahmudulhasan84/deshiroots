@@ -499,9 +499,9 @@ window.ORGANIC_PRODUCTS = [
       "ghee"
     ],
     "images": [
-      "assets/images/1-9.webp"
+      "assets/images/dr-asol-ghee.jpg"
     ],
-    "thumbnail": "assets/images/1-9.webp",
+    "thumbnail": "assets/images/dr-asol-ghee.jpg",
     "rating": 0,
     "review_count": 12,
     "in_stock": true,
@@ -523,10 +523,9 @@ window.ORGANIC_PRODUCTS = [
       "ghee"
     ],
     "images": [
-      "assets/images/22-Photoroom.webp",
-      "assets/images/22-Photoroom.webp"
+      "assets/images/dr-acure-ghee.jpg"
     ],
-    "thumbnail": "assets/images/22-Photoroom.webp",
+    "thumbnail": "assets/images/dr-acure-ghee.jpg",
     "rating": 0,
     "review_count": 12,
     "in_stock": true,
