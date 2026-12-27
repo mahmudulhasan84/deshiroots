@@ -3,140 +3,453 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>অ্যাডমিন ড্যাশবোর্ড — DeshiRoots</title>
+  <meta name="robots" content="noindex, nofollow">
+  <title>অ্যাডমিন কন্ট্রোল প্যানেল — DeshiRoots</title>
   <link rel="icon" type="image/png" href="assets/images/deshiroots-favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/unique-theme.css?v=42">
+  <link rel="stylesheet" href="assets/css/unique-theme.css?v=80">
 </head>
-<body>
+<body class="admin-body">
   <a href="#main-content" class="skip-link">মূল বিষয়বস্তুতে যান</a>
 
-  <!-- Admin Top Header -->
-  <header class="site-header">
+  <!-- Dedicated Admin Top Bar (Isolated from Storefront Nav) -->
+  <header class="admin-topbar">
     <div class="container">
-      <div class="header-main">
-        <a href="index.html" class="brand-logo" aria-label="DeshiRoots">
-          <img src="assets/images/deshiroots-logo.png" alt="DeshiRoots" class="brand-logo-img">
-        </a>
-
-        <div class="admin-header-badge">অ্যাডমিন কন্ট্রোল প্যানেল</div>
-
-        <div class="header-actions">
-          <button type="button" class="header-pill-btn header-cart-btn js-open-cart" aria-expanded="false">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-            <span class="header-cart-meta"><span class="js-cart-subtotal">৳0</span> <span class="cart-badge js-cart-count">0</span></span>
-          </button>
-          <a href="my-account.html" class="header-pill-btn" title="আমার অ্যাকাউন্ট">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            <span>অ্যাকাউন্ট</span>
+      <div class="admin-topbar-inner">
+        <div class="admin-topbar-left">
+          <a href="index.html" class="brand-logo" aria-label="DeshiRoots স্টোরফ্রন্ট">
+            <img src="assets/images/deshiroots-logo.png" alt="DeshiRoots" class="brand-logo-img">
           </a>
-          <div class="header-more-wrap">
-            <button type="button" class="header-pill-btn header-more-btn js-toggle-more" aria-expanded="false" aria-haspopup="true" aria-label="আরও">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/><circle cx="5" cy="12" r="1.2"/></svg>
-              <span>আরও</span>
-            </button>
-            <div class="header-more-menu" role="menu">
-              <a href="about.html" class="header-more-item" role="menuitem">আমাদের সম্পর্কে</a>
-              <a href="track-order.html" class="header-more-item" role="menuitem">অর্ডার ট্র্যাকিং</a>
-              <a href="contact.html" class="header-more-item" role="menuitem">যোগাযোগ করুন</a>
-              <a href="about.html#faq" class="header-more-item" role="menuitem">সচরাচর জিজ্ঞাসা</a>
+          <span class="admin-header-badge">অ্যাডমিন কন্ট্রোল প্যানেল</span>
+        </div>
+
+        <div class="admin-topbar-actions">
+          <a href="index.html" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:8px 14px; font-size:13px;">স্টোরফ্রন্ট দেখুন ↗</a>
+          <button type="button" id="adminSignOutBtn" class="btn-secondary" style="padding:8px 14px; font-size:13px; color:#9B3B18; border-color:#E5B7A3;" hidden>সাইন আউট</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Authentication Gate -->
+  <section id="adminAuthGate" class="admin-auth-wrap">
+    <div class="admin-auth-card">
+      <div style="margin-bottom:14px;">
+        <span class="admin-header-badge" style="display:inline-block;">সুরক্ষিত প্রবেশ</span>
+      </div>
+      <h1 class="admin-auth-title">অ্যাডমিন লগইন</h1>
+      <p class="admin-auth-sub">সম্পূর্ণ ওয়েবসাইট, অর্ডার, পণ্য ও সেটিংস নিয়ন্ত্রণ করতে অ্যাডমিন পাসওয়ার্ড দিন।</p>
+
+      <div id="adminAuthError" class="admin-alert-error" hidden></div>
+
+      <form id="adminLoginForm">
+        <div class="admin-field">
+          <label for="adminPasswordInput">অ্যাডমিন পাসওয়ার্ড *</label>
+          <input type="password" id="adminPasswordInput" class="admin-input" required autocomplete="current-password" placeholder="পাসওয়ার্ড লিখুন">
+        </div>
+        <button type="submit" id="adminLoginSubmitBtn" class="btn-primary" style="width:100%; justify-content:center; padding:12px;">প্রবেশ করুন</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Main Admin Workspace (Hidden until authenticated) -->
+  <main id="main-content" class="container admin-shell" hidden>
+    <aside class="admin-sidebar" aria-label="অ্যাডমিন মেনু">
+      <div class="admin-sidebar-label">স্টোর নিয়ন্ত্রণ</div>
+      <nav class="admin-nav-list" role="tablist">
+        <button type="button" class="admin-nav-btn js-admin-tab active" data-tab="overview" role="tab" aria-selected="true">
+          <span>ওভারভিউ</span>
+        </button>
+        <button type="button" class="admin-nav-btn js-admin-tab" data-tab="orders" role="tab" aria-selected="false">
+          <span>অর্ডারসমূহ</span>
+          <span class="admin-nav-count" id="navCountOrders">0</span>
+        </button>
+        <button type="button" class="admin-nav-btn js-admin-tab" data-tab="products" role="tab" aria-selected="false">
+          <span>পণ্য ও ইনভেন্টরি</span>
+          <span class="admin-nav-count" id="navCountProducts">0</span>
+        </button>
+        <button type="button" class="admin-nav-btn js-admin-tab" data-tab="homepage" role="tab" aria-selected="false">
+          <span>হোমপেজ ও ব্যানার</span>
+        </button>
+        <button type="button" class="admin-nav-btn js-admin-tab" data-tab="customers" role="tab" aria-selected="false">
+          <span>ক্রেতা, বার্তা ও রিভিউ</span>
+          <span class="admin-nav-count" id="navCountMessages">0</span>
+        </button>
+        <button type="button" class="admin-nav-btn js-admin-tab" data-tab="settings" role="tab" aria-selected="false">
+          <span>যোগাযোগ ও পেমেন্ট</span>
+        </button>
+        <button type="button" class="admin-nav-btn js-admin-tab" data-tab="security" role="tab" aria-selected="false">
+          <span>নিরাপত্তা ও ব্যাকআপ</span>
+        </button>
+      </nav>
+    </aside>
+
+    <div id="adminAppRoot" class="admin-workspace">
+      <!-- Tab 1: Overview -->
+      <section id="adminTabOverview" class="admin-tab-panel active">
+        <div class="admin-section-head">
+          <div>
+            <h1 class="admin-page-title">স্টোর ওভারভিউ</h1>
+            <p class="admin-page-desc">DeshiRoots-এর পণ্য, অর্ডার, বিক্রয় এবং গ্রাহক বার্তার সারসংক্ষেপ।</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn-secondary js-switch-admin-tab" data-tab="orders" style="padding:9px 15px; font-size:13px;">সকল অর্ডার</button>
+            <button type="button" class="btn-primary js-switch-admin-tab" data-tab="products" style="padding:9px 15px; font-size:13px;">পণ্য পরিচালনা</button>
+          </div>
+        </div>
+
+        <div id="adminKpiGrid" class="admin-kpi-grid"></div>
+
+        <div class="admin-two-col">
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <h2 class="admin-card-title">ক্যাটাগরি অনুযায়ী পণ্য</h2>
+            </div>
+            <div id="adminCategoryBars"></div>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <h2 class="admin-card-title">সাম্প্রতিক অর্ডারসমূহ</h2>
+              <button type="button" class="btn-secondary js-switch-admin-tab" data-tab="orders" style="padding:6px 12px; font-size:12px;">সব দেখুন →</button>
+            </div>
+            <div id="adminRecentOrders"></div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-card-head">
+            <h2 class="admin-card-title">সাম্প্রতিক কাস্টমার বার্তা</h2>
+            <button type="button" class="btn-secondary js-switch-admin-tab" data-tab="customers" style="padding:6px 12px; font-size:12px;">বার্তা দেখুন →</button>
+          </div>
+          <div id="adminRecentInquiries"></div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Orders Management -->
+      <section id="adminTabOrders" class="admin-tab-panel" hidden>
+        <div class="admin-section-head">
+          <div>
+            <h1 class="admin-page-title">অর্ডার ম্যানেজমেন্ট</h1>
+            <p class="admin-page-desc">অর্ডারের স্ট্যাটাস পরিবর্তন করলে গ্রাহকের অর্ডার ট্র্যাকিং ও অ্যাকাউন্টে সাথে সাথে আপডেট হবে।</p>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-card-head" style="flex-wrap:wrap; gap:12px;">
+            <h2 class="admin-card-title">সকল অর্ডার তালিকা</h2>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <input type="text" id="adminOrderSearch" class="admin-input" aria-label="অর্ডার খুঁজুন" placeholder="অর্ডার আইডি, নাম বা ফোন...">
+              <select id="adminOrderStatusFilter" class="admin-input" aria-label="অর্ডার স্ট্যাটাস ফিল্টার">
+                <option value="all">সব স্ট্যাটাস</option>
+                <option value="প্রসেসিং (ক্যাশ অন ডেলিভারি)">প্রসেসিং</option>
+                <option value="নিশ্চিত করা হয়েছে">নিশ্চিত করা হয়েছে</option>
+                <option value="প্যাকিং চলছে">প্যাকিং চলছে</option>
+                <option value="ডেলিভারির পথে">ডেলিভারির পথে</option>
+                <option value="ডেলিভারি সম্পন্ন">ডেলিভারি সম্পন্ন</option>
+                <option value="বাতিল">বাতিল</option>
+              </select>
+              <button type="button" id="adminAddDemoOrderBtn" class="btn-secondary" style="padding:9px 14px; font-size:13px;">+ নমুনা অর্ডার</button>
+              <button type="button" id="adminExportOrdersBtn" class="btn-primary" style="padding:9px 14px; font-size:13px;">JSON এক্সপোর্ট</button>
             </div>
           </div>
+          <div id="adminOrdersTableWrap" class="admin-table-wrap"></div>
         </div>
-          <div id="adminRecentOrders"></div>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Tab 2: Orders Management -->
-    <section id="adminTabOrders" class="admin-tab-panel" hidden>
-      <div class="admin-card">
-        <div class="admin-card-head" style="flex-wrap:wrap; gap:12px;">
-          <h2 class="admin-card-title">সকল অর্ডার তালিকা</h2>
-          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-            <input type="text" id="adminOrderSearch" class="admin-input" aria-label="অর্ডার খুঁজুন" placeholder="অর্ডার আইডি, নাম বা ফোন...">
-            <select id="adminOrderStatusFilter" class="admin-input" aria-label="অর্ডার স্ট্যাটাস ফিল্টার">
-              <option value="all">সব স্ট্যাটাস</option>
-              <option value="প্রসেসিং (ক্যাশ অন ডেলিভারি)">প্রসেসিং</option>
-              <option value="নিশ্চিত করা হয়েছে">নিশ্চিত</option>
-              <option value="ডেলিভারির পথে">ডেলিভারির পথে</option>
-              <option value="ডেলিভারি সম্পন্ন">ডেলিভারি সম্পন্ন</option>
-              <option value="বাতিল">বাতিল</option>
-            </select>
-            <button type="button" id="adminAddDemoOrderBtn" class="btn-secondary" style="padding:9px 16px; font-size:13px;">+ নমুনা অর্ডার</button>
-            <button type="button" id="adminExportOrdersBtn" class="btn-primary" style="padding:9px 16px; font-size:13px;">JSON এক্সপোর্ট</button>
+      <!-- Tab 3: Products & Inventory -->
+      <section id="adminTabProducts" class="admin-tab-panel" hidden>
+        <div class="admin-section-head">
+          <div>
+            <h1 class="admin-page-title">পণ্য ও ইনভেন্টরি</h1>
+            <p class="admin-page-desc">নতুন পণ্য যোগ, মূল্য/ডিসকাউন্ট, ছবি, বিবরণ এবং স্টক স্ট্যাটাস লাইভ পরিবর্তন করুন।</p>
           </div>
         </div>
-        <div id="adminOrdersTableWrap" class="admin-table-wrap"></div>
-      </div>
-    </section>
 
-    <!-- Tab 3: Products & Inventory -->
-    <section id="adminTabProducts" class="admin-tab-panel" hidden>
-      <div class="admin-card">
-        <div class="admin-card-head" style="flex-wrap:wrap; gap:12px;">
-          <h2 class="admin-card-title">পণ্য, মূল্য ও স্টক ব্যবস্থাপনা</h2>
-          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-            <input type="text" id="adminProdSearch" class="admin-input" aria-label="পণ্য খুঁজুন (বাংলা, English বা Banglish)" placeholder="পণ্য খুঁজুন (যেমন: ঘি, Honey, Modhu)...">
-            <select id="adminProdCatFilter" class="admin-input" aria-label="ক্যাটাগরি ফিল্টার">
-              <option value="all">সব ক্যাটাগরি</option>
-              <option value="ghee">ঘি</option>
-              <option value="oil">তেল</option>
-              <option value="honey">মধু</option>
-              <option value="dates">খেজুর</option>
-              <option value="nuts">বাদাম</option>
-              <option value="herbs">ভেষজ</option>
-              <option value="spices">মসলা</option>
-              <option value="wellness">সুস্থতা</option>
-            </select>
-            <button type="button" id="adminOpenNewProdBtn" class="btn-primary" style="padding:9px 16px; font-size:13px;">+ নতুন পণ্য যোগ</button>
-            <button type="button" id="adminResetStoreBtn" class="btn-secondary" style="padding:9px 14px; font-size:13px;">ডিফল্ট রিসেট</button>
+        <div class="admin-card">
+          <div class="admin-card-head" style="flex-wrap:wrap; gap:12px;">
+            <h2 class="admin-card-title">পণ্য তালিকা</h2>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <input type="text" id="adminProdSearch" class="admin-input" aria-label="পণ্য খুঁজুন" placeholder="পণ্য খুঁজুন (ঘি, Honey, Modhu)...">
+              <select id="adminProdCatFilter" class="admin-input" aria-label="ক্যাটাগরি ফিল্টার">
+                <option value="all">সব ক্যাটাগরি</option>
+                <option value="ghee">ঘি</option>
+                <option value="oil">তেল</option>
+                <option value="honey">মধু</option>
+                <option value="dates">খেজুর</option>
+                <option value="nuts">বাদাম</option>
+                <option value="herbs">ভেষজ</option>
+                <option value="spices">মসলা</option>
+                <option value="wellness">সুস্থতা</option>
+              </select>
+              <select id="adminProdStockFilter" class="admin-input" aria-label="স্টক ফিল্টার">
+                <option value="all">সব স্টক</option>
+                <option value="in">স্টকে আছে</option>
+                <option value="out">স্টক শেষ</option>
+              </select>
+              <button type="button" id="adminOpenNewProdBtn" class="btn-primary" style="padding:9px 16px; font-size:13px;">+ নতুন পণ্য যোগ</button>
+              <button type="button" id="adminResetStoreBtn" class="btn-secondary" style="padding:9px 14px; font-size:13px;">ডিফল্ট রিসেট</button>
+            </div>
+          </div>
+          <div id="adminProductsTableWrap" class="admin-table-wrap"></div>
+        </div>
+      </section>
+
+      <!-- Tab 4: Homepage & Banners -->
+      <section id="adminTabHomepage" class="admin-tab-panel" hidden>
+        <div class="admin-section-head">
+          <div>
+            <h1 class="admin-page-title">হোমপেজ, হিরো স্লাইড ও ব্যানার</h1>
+            <p class="admin-page-desc">হোমপেজের অ্যানাউন্সমেন্ট বার, ৩টি হিরো স্লাইড, প্রোমো ব্যানার এবং ডিসকাউন্ট সেকশন নিয়ন্ত্রণ করুন।</p>
           </div>
         </div>
-        <div id="adminProductsTableWrap" class="admin-table-wrap"></div>
-      </div>
-    </section>
 
-    <!-- Tab 4: Settings -->
-    <section id="adminTabSettings" class="admin-tab-panel" hidden>
-      <div class="admin-card" style="max-width:640px;">
-        <h2 class="admin-card-title" style="margin-bottom:18px;">ডেলিভারি চার্জ ও স্টোর সেটিংস</h2>
-        <form id="adminSettingsForm">
-          <div style="margin-bottom:14px;">
-            <label for="setDhakaCharge" style="display:block; font-weight:700; font-size:14px; margin-bottom:6px;">ঢাকার ভিতরে ডেলিভারি চার্জ (৳)</label>
-            <input type="number" id="setDhakaCharge" min="0" required class="admin-input" style="width:100%;">
+        <form id="adminHomepageForm" style="display:flex; flex-direction:column; gap:20px;">
+          <!-- Announcement & Promo Banner -->
+          <div class="admin-card">
+            <h2 class="admin-card-title" style="margin-bottom:16px;">টপ অ্যানাউন্সমেন্ট বার ও প্রোমো ব্যানার</h2>
+
+            <div class="admin-switch-row">
+              <div>
+                <strong>টপ অ্যানাউন্সমেন্ট বার চালু করুন</strong>
+                <div class="admin-field-help">চালু থাকলে ওয়েবসাইটের সবার উপরে ঘোষণা বার দেখাবে।</div>
+              </div>
+              <input type="checkbox" id="hpAnnounceEnabled" style="width:20px; height:20px; accent-color:var(--brand-forest); cursor:pointer;">
+            </div>
+            <div class="admin-field">
+              <label for="hpAnnounceText">অ্যানাউন্সমেন্ট টেক্সট</label>
+              <input type="text" id="hpAnnounceText" class="admin-input" placeholder="যেমন: ৳১৫০০+ অর্ডারে সারা দেশে ফ্রি ডেলিভারি!">
+            </div>
+
+            <hr style="border:none; border-top:1px solid var(--border-subtle); margin:18px 0;">
+
+            <div class="admin-switch-row">
+              <div>
+                <strong>হোমপেজ প্রোমো ব্যানার দেখান</strong>
+                <div class="admin-field-help">ক্যাটাগরি সারির নিচের ওয়াইড প্রোমো ব্যানার।</div>
+              </div>
+              <input type="checkbox" id="hpPromoVisible" style="width:20px; height:20px; accent-color:var(--brand-forest); cursor:pointer;">
+            </div>
+            <div class="admin-form-grid">
+              <div class="admin-field">
+                <label for="hpPromoImage">প্রোমো ব্যানার ছবির পাথ</label>
+                <input type="text" id="hpPromoImage" class="admin-input" placeholder="assets/images/home-promo-banner.jpg">
+              </div>
+              <div class="admin-field">
+                <label for="hpPromoHref">প্রোমো ব্যানার লিঙ্ক</label>
+                <input type="text" id="hpPromoHref" class="admin-input" placeholder="shop.html">
+              </div>
+            </div>
+
+            <hr style="border:none; border-top:1px solid var(--border-subtle); margin:18px 0;">
+
+            <div class="admin-switch-row">
+              <div>
+                <strong>চলমান ডিসকাউন্ট অফার সেকশন দেখান</strong>
+                <div class="admin-field-help">হোমপেজের নিচের ডিসকাউন্ট পণ্যের গ্রিড।</div>
+              </div>
+              <input type="checkbox" id="hpDealsVisible" style="width:20px; height:20px; accent-color:var(--brand-forest); cursor:pointer;">
+            </div>
+            <div class="admin-form-grid">
+              <div class="admin-field">
+                <label for="hpDealsEyebrow">সেকশন সাব-হেডিং (Eyebrow)</label>
+                <input type="text" id="hpDealsEyebrow" class="admin-input" placeholder="বিশেষ মূল্য ছাড়">
+              </div>
+              <div class="admin-field">
+                <label for="hpDealsTitle">সেকশন শিরোনাম</label>
+                <input type="text" id="hpDealsTitle" class="admin-input" placeholder="চলমান ডিসকাউন্ট অফার">
+              </div>
+            </div>
           </div>
-          <div style="margin-bottom:14px;">
-            <label for="setOutsideCharge" style="display:block; font-weight:700; font-size:14px; margin-bottom:6px;">ঢাকার বাইরে ডেলিভারি চার্জ (৳)</label>
-            <input type="number" id="setOutsideCharge" min="0" required class="admin-input" style="width:100%;">
+
+          <!-- Hero Slides -->
+          <div class="admin-card">
+            <h2 class="admin-card-title" style="margin-bottom:16px;">হিরো ক্যারোজেল স্লাইডসমূহ (৩টি স্লাইড)</h2>
+            <div id="adminHeroSlidesContainer"></div>
+            <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:8px;">
+              <button type="submit" class="btn-primary">হোমপেজ পরিবর্তন সংরক্ষণ করুন</button>
+              <button type="button" id="adminResetHomepageBtn" class="btn-secondary">হোমপেজ ডিফল্টে ফিরিয়ে নিন</button>
+            </div>
           </div>
-          <div style="margin-bottom:20px;">
-            <label for="setFreeThreshold" style="display:block; font-weight:700; font-size:14px; margin-bottom:6px;">ফ্রি ডেলিভারি ন্যূনতম অর্ডার (৳)</label>
-            <input type="number" id="setFreeThreshold" min="0" required class="admin-input" style="width:100%;">
-          </div>
-          <button type="submit" class="btn-primary">সেটিংস সংরক্ষণ করুন</button>
         </form>
-      </div>
-    </section>
+      </section>
+
+      <!-- Tab 5: Customers, Inquiries & Reviews -->
+      <section id="adminTabCustomers" class="admin-tab-panel" hidden>
+        <div class="admin-section-head">
+          <div>
+            <h1 class="admin-page-title">ক্রেতা, বার্তা ও রিভিউ</h1>
+            <p class="admin-page-desc">যোগাযোগ পেজ থেকে আসা বার্তা, ক্রেতা তালিকা এবং পণ্যের রিভিউ পরিচালনা করুন।</p>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-subtabs" role="tablist">
+            <button type="button" class="admin-subtab-btn js-cust-subtab active" data-subtab="inquiries">কাস্টমার বার্তা</button>
+            <button type="button" class="admin-subtab-btn js-cust-subtab" data-subtab="customers">ক্রেতা তালিকা</button>
+            <button type="button" class="admin-subtab-btn js-cust-subtab" data-subtab="reviews">পণ্যের রিভিউ</button>
+          </div>
+
+          <div id="adminSubInquiries"></div>
+          <div id="adminSubCustomers" hidden></div>
+          <div id="adminSubReviews" hidden></div>
+        </div>
+      </section>
+
+      <!-- Tab 6: Contact, Delivery & Payment Settings -->
+      <section id="adminTabSettings" class="admin-tab-panel" hidden>
+        <div class="admin-section-head">
+          <div>
+            <h1 class="admin-page-title">যোগাযোগ, ডেলিভারি ও পেমেন্ট সেটিংস</h1>
+            <p class="admin-page-desc">এখান থেকে পরিবর্তন করলে চেকআউট, ফুটার ও যোগাযোগ পেজ সব জায়গায় সাথে সাথে আপডেট হবে।</p>
+          </div>
+        </div>
+
+        <form id="adminSettingsForm" style="display:flex; flex-direction:column; gap:20px;">
+          <div class="admin-two-col">
+            <div class="admin-card">
+              <h2 class="admin-card-title" style="margin-bottom:16px;">ডেলিভারি চার্জ</h2>
+              <div class="admin-field">
+                <label for="setDhakaCharge">ঢাকার ভিতরে ডেলিভারি চার্জ (৳)</label>
+                <input type="number" id="setDhakaCharge" min="0" required class="admin-input">
+              </div>
+              <div class="admin-field">
+                <label for="setOutsideCharge">ঢাকার বাইরে ডেলিভারি চার্জ (৳)</label>
+                <input type="number" id="setOutsideCharge" min="0" required class="admin-input">
+              </div>
+              <div class="admin-field">
+                <label for="setFreeThreshold">ফ্রি ডেলিভারি ন্যূনতম অর্ডার (৳)</label>
+                <input type="number" id="setFreeThreshold" min="0" required class="admin-input">
+              </div>
+            </div>
+
+            <div class="admin-card">
+              <h2 class="admin-card-title" style="margin-bottom:16px;">যোগাযোগ ও ব্র্যান্ড তথ্য</h2>
+              <div class="admin-form-grid">
+                <div class="admin-field">
+                  <label for="setHotline">হটলাইন নম্বর</label>
+                  <input type="text" id="setHotline" required class="admin-input">
+                </div>
+                <div class="admin-field">
+                  <label for="setWhatsapp">WhatsApp নম্বর (880 সহ)</label>
+                  <input type="text" id="setWhatsapp" required class="admin-input">
+                </div>
+              </div>
+              <div class="admin-form-grid">
+                <div class="admin-field">
+                  <label for="setEmail">অফিসিয়াল ইমেইল</label>
+                  <input type="email" id="setEmail" required class="admin-input">
+                </div>
+                <div class="admin-field">
+                  <label for="setHours">সাপোর্ট সময়</label>
+                  <input type="text" id="setHours" required class="admin-input">
+                </div>
+              </div>
+              <div class="admin-field">
+                <label for="setAddress">ডিস্ট্রিবিউশন হাব ঠিকানা</label>
+                <input type="text" id="setAddress" required class="admin-input">
+              </div>
+              <div class="admin-field">
+                <label for="setFooterDesc">ফুটার ব্র্যান্ড বিবরণ</label>
+                <textarea id="setFooterDesc" rows="2" class="admin-input"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <h2 class="admin-card-title" style="margin-bottom:16px;">পেমেন্ট গেটওয়ে / মোবাইল ব্যাংকিং নম্বর</h2>
+            <div class="admin-form-grid">
+              <div class="admin-field">
+                <label for="setBkash">বিকাশ (bKash) নম্বর</label>
+                <input type="text" id="setBkash" required class="admin-input">
+              </div>
+              <div class="admin-field">
+                <label for="setNagad">নগদ (Nagad) নম্বর</label>
+                <input type="text" id="setNagad" required class="admin-input">
+              </div>
+              <div class="admin-field">
+                <label for="setRocket">রকেট (Rocket) নম্বর</label>
+                <input type="text" id="setRocket" required class="admin-input">
+              </div>
+              <div class="admin-field">
+                <label for="setUpay">উপায় (Upay) নম্বর</label>
+                <input type="text" id="setUpay" required class="admin-input">
+              </div>
+            </div>
+            <div class="admin-field">
+              <label for="setBankInfo">ব্যাংক অ্যাকাউন্ট তথ্য</label>
+              <input type="text" id="setBankInfo" required class="admin-input">
+            </div>
+            <button type="submit" class="btn-primary">সব সেটিংস সংরক্ষণ করুন</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Tab 7: Security & Backup -->
+      <section id="adminTabSecurity" class="admin-tab-panel" hidden>
+        <div class="admin-section-head">
+          <div>
+            <h1 class="admin-page-title">নিরাপত্তা ও ডেটা ব্যাকআপ</h1>
+            <p class="admin-page-desc">অ্যাডমিন পাসওয়ার্ড পরিবর্তন এবং সম্পূর্ণ স্টোরের ডেটা ব্যাকআপ বা রিস্টোর করুন।</p>
+          </div>
+        </div>
+
+        <div class="admin-two-col">
+          <div class="admin-card">
+            <h2 class="admin-card-title" style="margin-bottom:16px;">অ্যাডমিন পাসওয়ার্ড পরিবর্তন</h2>
+            <form id="adminChangePassForm">
+              <div class="admin-field">
+                <label for="secCurrentPass">বর্তমান পাসওয়ার্ড *</label>
+                <input type="password" id="secCurrentPass" required class="admin-input">
+              </div>
+              <div class="admin-field">
+                <label for="secNewPass">নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর) *</label>
+                <input type="password" id="secNewPass" required minlength="6" class="admin-input">
+              </div>
+              <div class="admin-field">
+                <label for="secConfirmPass">নতুন পাসওয়ার্ড নিশ্চিত করুন *</label>
+                <input type="password" id="secConfirmPass" required minlength="6" class="admin-input">
+              </div>
+              <button type="submit" class="btn-primary">পাসওয়ার্ড আপডেট করুন</button>
+            </form>
+          </div>
+
+          <div class="admin-card">
+            <h2 class="admin-card-title" style="margin-bottom:16px;">ব্যাকআপ ও রিস্টোর</h2>
+            <p style="font-size:14px; color:var(--ink-secondary); margin-bottom:16px;">সকল পণ্য, অর্ডার, কাস্টমার বার্তা, রিভিউ এবং ওয়েবসাইট সেটিংস একসাথে JSON ফাইল হিসেবে সংরক্ষণ বা রিস্টোর করুন।</p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px;">
+              <button type="button" id="adminFullBackupBtn" class="btn-primary" style="padding:10px 16px; font-size:13.5px;">সম্পূর্ণ ব্যাকআপ ডাউনলোড</button>
+              <label class="btn-secondary" style="padding:10px 16px; font-size:13.5px; cursor:pointer;">
+                ব্যাকআপ ইম্পোর্ট করুন
+                <input type="file" id="adminRestoreFileInput" accept=".json,application/json" hidden>
+              </label>
+            </div>
+            <hr style="border:none; border-top:1px solid var(--border-subtle); margin:16px 0;">
+            <p style="font-size:13px; color:#9B3B18; margin-bottom:10px;">সতর্কতা: নিচের বাটনে ক্লিক করলে কাস্টম পণ্য, মূল্য পরিবর্তন ও সাইট সেটিংস ডিফল্ট অবস্থায় ফিরে যাবে।</p>
+            <button type="button" id="adminSecurityResetBtn" class="btn-secondary" style="padding:9px 14px; font-size:13px; color:#9B3B18; border-color:#9B3B18;">স্টোর ডিফল্ট রিসেট করুন</button>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
   <!-- Product Create/Edit Modal -->
   <div id="adminProductModal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="পণ্য যোগ বা সম্পাদনা">
-    <div class="modal-box" style="max-width:540px; padding:26px; position:relative;">
+    <div class="modal-box" style="max-width:580px; max-height:92vh; overflow-y:auto; padding:26px; position:relative;">
       <button type="button" id="closeAdminProdModal" aria-label="মডাল বন্ধ করুন" style="position:absolute; top:14px; right:14px; width:40px; height:40px; border-radius:50%; border:1px solid var(--border-subtle); background:var(--bg-oat); cursor:pointer; font-size:20px;">&times;</button>
       <h2 id="adminProdModalHeading" style="font-family:var(--font-display); font-size:22px; color:var(--brand-forest); margin-bottom:16px;">নতুন পণ্য যোগ করুন</h2>
       <form id="adminProductForm">
         <input type="hidden" id="editProdId">
-        <div style="margin-bottom:12px;">
-          <label for="prodNameInput" style="display:block; font-size:13px; font-weight:700; margin-bottom:4px;">পণ্যের নাম *</label>
-          <input type="text" id="prodNameInput" required class="admin-input" style="width:100%;" placeholder="যেমন: সুন্দরবনের খাঁটি মধু">
+        <div class="admin-field">
+          <label for="prodNameInput">পণ্যের নাম *</label>
+          <input type="text" id="prodNameInput" required class="admin-input" placeholder="যেমন: সুন্দরবনের খাঁটি মধু">
         </div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
-          <div>
-            <label for="prodCatInput" style="display:block; font-size:13px; font-weight:700; margin-bottom:4px;">ক্যাটাগরি *</label>
-            <select id="prodCatInput" class="admin-input" style="width:100%;">
+        <div class="admin-form-grid">
+          <div class="admin-field">
+            <label for="prodCatInput">ক্যাটাগরি *</label>
+            <select id="prodCatInput" class="admin-input">
               <option value="ghee">ঘি</option>
               <option value="oil">তেল</option>
               <option value="honey">মধু</option>
@@ -147,9 +460,10 @@
               <option value="wellness">সুস্থতা</option>
             </select>
           </div>
-          <div>
-            <label for="prodImgInput" style="display:block; font-size:13px; font-weight:700; margin-bottom:4px;">ছবির পাথ *</label>
-            <select id="prodImgInput" class="admin-input" style="width:100%;">
+          <div class="admin-field">
+            <label for="prodImgPreset">প্রিসেট ছবি নির্বাচন</label>
+            <select id="prodImgPreset" class="admin-input">
+              <option value="">-- প্রিসেট বাছাই করুন --</option>
               <option value="assets/images/dr-khalisha-honey.jpg">খলিশা মধু জার</option>
               <option value="assets/images/1-3-1.webp">বিশুদ্ধ ঘি জার</option>
               <option value="assets/images/dr-kalonji-oil.jpg">কালোজিরার তেল বোতল</option>
@@ -161,36 +475,54 @@
             </select>
           </div>
         </div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
-          <div>
-            <label for="prodPriceInput" style="display:block; font-size:13px; font-weight:700; margin-bottom:4px;">বিক্রয়মূল্য (৳) *</label>
-            <input type="number" id="prodPriceInput" min="1" required class="admin-input" style="width:100%;">
-          </div>
-          <div>
-            <label for="prodRegPriceInput" style="display:block; font-size:13px; font-weight:700; margin-bottom:4px;">পূর্বমূল্য (৳)</label>
-            <input type="number" id="prodRegPriceInput" min="1" class="admin-input" style="width:100%;">
+        <div class="admin-field">
+          <label for="prodImgInput">ছবির পাথ বা URL *</label>
+          <div style="display:flex; gap:12px; align-items:center;">
+            <input type="text" id="prodImgInput" required class="admin-input" style="flex:1;" value="assets/images/dr-khalisha-honey.jpg" placeholder="assets/images/...">
+            <img id="prodImgPreview" src="assets/images/dr-khalisha-honey.jpg" alt="প্রিভিউ" class="admin-img-preview">
           </div>
         </div>
-        <div style="margin-bottom:16px;">
-          <label for="prodDescInput" style="display:block; font-size:13px; font-weight:700; margin-bottom:4px;">সংক্ষিপ্ত বিবরণ</label>
-          <textarea id="prodDescInput" rows="2" class="admin-input" style="width:100%;" placeholder="পণ্যের মান ও বৈশিষ্ট্য লিখুন..."></textarea>
+        <div class="admin-form-grid">
+          <div class="admin-field">
+            <label for="prodPriceInput">বিক্রয়মূল্য (৳) *</label>
+            <input type="number" id="prodPriceInput" min="1" required class="admin-input">
+          </div>
+          <div class="admin-field">
+            <label for="prodRegPriceInput">পূর্বমূল্য (৳)</label>
+            <input type="number" id="prodRegPriceInput" min="1" class="admin-input">
+          </div>
         </div>
-        <button type="submit" class="btn-primary" style="width:100%;">সংরক্ষণ করুন</button>
+        <div class="admin-field">
+          <label for="prodDescInput">সংক্ষিপ্ত বিবরণ</label>
+          <textarea id="prodDescInput" rows="2" class="admin-input" placeholder="পণ্যের মান ও বৈশিষ্ট্য লিখুন..."></textarea>
+        </div>
+        <div class="admin-field">
+          <label for="prodFullDescInput">বিস্তারিত বিবরণ (ঐচ্ছিক)</label>
+          <textarea id="prodFullDescInput" rows="3" class="admin-input" placeholder="ব্যবহারের উপায়, উপকারিতা ও সংরক্ষণ নির্দেশনা..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%; justify-content:center;">সংরক্ষণ করুন</button>
       </form>
     </div>
   </div>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-bottom" style="border-top:none; padding-top:0;">
-        <div>&copy; ২০২৬ DeshiRoots অ্যাডমিন প্যানেল — সর্বস্বত্ব সংরক্ষিত।</div>
-        <div><a href="index.html" style="color:var(--accent-honey); font-weight:700;">← ওয়েবসাইটে ফিরে যান</a></div>
-      </div>
+  <!-- Order Detail Modal -->
+  <div id="adminOrderDetailModal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="অর্ডারের বিস্তারিত">
+    <div class="modal-box" style="max-width:560px; max-height:90vh; overflow-y:auto; padding:26px; position:relative;">
+      <button type="button" id="closeAdminOrderDetailModal" aria-label="মডাল বন্ধ করুন" style="position:absolute; top:14px; right:14px; width:40px; height:40px; border-radius:50%; border:1px solid var(--border-subtle); background:var(--bg-oat); cursor:pointer; font-size:20px;">&times;</button>
+      <h2 style="font-family:var(--font-display); font-size:22px; color:var(--brand-forest); margin-bottom:14px;">অর্ডার বিস্তারিত</h2>
+      <div id="adminOrderDetailBody"></div>
+    </div>
+  </div>
+
+  <footer class="admin-footer">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div>&copy; ২০২৬ DeshiRoots অ্যাডমিন প্যানেল — সর্বস্বত্ব সংরক্ষিত।</div>
+      <div><a href="index.html" style="color:var(--brand-forest); font-weight:700;">← স্টোরফ্রন্টে ফিরে যান</a></div>
     </div>
   </footer>
 
-  <script src="assets/js/products-data.js?v=29"></script>
-  <script src="assets/js/app.js?v=43"></script>
-  <script src="assets/js/admin.js?v=29"></script>
+  <script src="assets/js/products-data.js?v=32"></script>
+  <script src="assets/js/app.js?v=80"></script>
+  <script src="assets/js/admin.js?v=80"></script>
 </body>
 </html>

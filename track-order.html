@@ -161,36 +161,45 @@
   </nav>
 
   <script src="assets/js/products-data.js?v=32"></script>
-  <script src="assets/js/app.js?v=75"></script>
+  <script src="assets/js/app.js?v=77"></script>
   <script>
     (function() {
       const form = document.getElementById('trackOrderForm');
       const input = document.getElementById('trackQueryInput');
       const out = document.getElementById('trackResultArea');
+      const esc = (s) => (window.DeshiRootsApp ? window.DeshiRootsApp.escapeHTML(s) : String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c])));
 
       function renderOrderCard(ord) {
-        const st = (ord.status || 'প্রসেসিং').toLowerCase();
-        const step = st.includes('সম্পন্ন') || st.includes('delivered') ? 4 : st.includes('কুরিয়ার') || st.includes('ship') ? 3 : st.includes('প্যাক') ? 2 : 1;
+        const oid = ord.orderId || ord.id || '';
+        const cname = ord.customer?.name || ord.customerName || 'সম্মানিত গ্রাহক';
+        const cphone = ord.customer?.phone || ord.phone || '';
+        const caddr = ord.customer?.address || ord.address || 'ঢাকা, বাংলাদেশ';
+        const total = ord.grandTotal ?? ord.total ?? 0;
+        const stRaw = ord.status || 'প্রসেসিং';
+        const st = stRaw.toLowerCase();
+        const isCancelled = st.includes('বাতিল') || st.includes('cancel');
+        const step = isCancelled ? 0 : (st.includes('সম্পন্ন') || st.includes('delivered') ? 4 : (st.includes('পথে') || st.includes('কুরিয়ার') || st.includes('ship') ? 3 : (st.includes('প্যাক') || st.includes('নিশ্চিত') ? 2 : 1)));
+
         out.innerHTML = `
           <div style="border-top:1px solid var(--border-subtle); padding-top:20px;">
             <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
               <div>
-                <strong style="font-size:18px; color:var(--brand-forest);">অর্ডার আইডি: ${ord.id}</strong>
-                <div style="font-size:13.5px; color:var(--ink-muted);">গ্রাহক: ${ord.customerName || 'সম্মানিত গ্রাহক'} • ${ord.phone || ''}</div>
+                <strong style="font-size:18px; color:var(--brand-forest);">অর্ডার আইডি: ${esc(oid)}</strong>
+                <div style="font-size:13.5px; color:var(--ink-muted);">গ্রাহক: ${esc(cname)} • ${esc(cphone)}</div>
               </div>
               <div style="text-align:right;">
-                <span style="display:inline-block; background:#E8F3EC; color:var(--brand-forest); font-weight:700; font-size:13px; padding:5px 12px; border-radius:99px;">${ord.status || 'প্রসেসিং (ক্যাশ অন ডেলিভারি)'}</span>
-                <div style="font-weight:700; margin-top:4px; color:var(--ink-primary);">মোট: ৳${ord.total || 0}</div>
+                <span style="display:inline-block; background:${isCancelled ? '#FCEAEA' : '#E8F3EC'}; color:${isCancelled ? '#9B3B18' : 'var(--brand-forest)'}; font-weight:700; font-size:13px; padding:5px 12px; border-radius:99px;">${esc(stRaw)}</span>
+                <div style="font-weight:700; margin-top:4px; color:var(--ink-primary);">মোট: ৳${esc(total)}</div>
               </div>
             </div>
             <div class="track-stepper">
               <div class="track-step ${step >= 1 ? 'done' : ''}"><strong>১. অর্ডার গৃহীত</strong><div style="font-size:12px; margin-top:4px;">কনফার্ম করা হয়েছে</div></div>
-              <div class="track-step ${step >= 2 ? 'done' : ''}"><strong>২. প্যাকিং</strong><div style="font-size:12px; margin-top:4px;">ফুড-গ্রেড প্যাকিং</div></div>
-              <div class="track-step ${step >= 3 ? 'done' : ''}"><strong>৩. কুরিয়ারে প্রেরণ</strong><div style="font-size:12px; margin-top:4px;">ডেলিভারি পথে</div></div>
+              <div class="track-step ${step >= 2 ? 'done' : ''}"><strong>২. নিশ্চিত ও প্যাকিং</strong><div style="font-size:12px; margin-top:4px;">ফুড-গ্রেড প্যাকিং</div></div>
+              <div class="track-step ${step >= 3 ? 'done' : ''}"><strong>৩. ডেলিভারির পথে</strong><div style="font-size:12px; margin-top:4px;">কুরিয়ার / রাইডার</div></div>
               <div class="track-step ${step >= 4 ? 'done' : ''}"><strong>৪. ডেলিভারি সম্পন্ন</strong><div style="font-size:12px; margin-top:4px;">হাতে পৌঁছেছে</div></div>
             </div>
             <div style="font-size:13.5px; color:var(--ink-secondary); background:var(--bg-oat); padding:12px 14px; border-radius:var(--radius-sm);">
-              ঠিকানা: ${ord.address || 'ঢাকা, বাংলাদেশ'} — আরও জানতে <a href="my-account.html" style="color:var(--brand-forest); font-weight:700; text-decoration:underline;">আমার অ্যাকাউন্ট</a> দেখুন।
+              ঠিকানা: ${esc(caddr)} — আরও জানতে <a href="my-account.html" style="color:var(--brand-forest); font-weight:700; text-decoration:underline;">আমার অ্যাকাউন্ট</a> দেখুন।
             </div>
           </div>`;
       }
@@ -198,11 +207,17 @@
       form?.addEventListener('submit', function(e) {
         e.preventDefault();
         const q = (input.value || '').trim().toLowerCase().replace(/^#/, '');
-        const orders = JSON.parse(localStorage.getItem('organic_orders_v1') || '[]');
-        const found = orders.find(o =>
-          String(o.id || '').toLowerCase().replace(/^#/, '') === q ||
-          String(o.phone || '').toLowerCase().includes(q)
-        );
+        let primaryOrders = [];
+        let legacyOrders = [];
+        try { primaryOrders = JSON.parse(localStorage.getItem('organic_orders') || '[]'); } catch {}
+        try { legacyOrders = JSON.parse(localStorage.getItem('organic_orders_v1') || '[]'); } catch {}
+        const allOrders = [...(Array.isArray(primaryOrders) ? primaryOrders : []), ...(Array.isArray(legacyOrders) ? legacyOrders : [])];
+
+        const found = allOrders.find(o => {
+          const oid = String(o.orderId || o.id || '').toLowerCase().replace(/^#/, '');
+          const phone = String(o.customer?.phone || o.phone || '').toLowerCase();
+          return oid === q || (q.length >= 6 && phone.includes(q));
+        });
         if (found) {
           renderOrderCard(found);
         } else {
@@ -213,12 +228,10 @@
       document.getElementById('trackDemoBtn')?.addEventListener('click', function() {
         input.value = '#DR-1001';
         renderOrderCard({
-          id: '#DR-1001',
-          customerName: 'নমুনা গ্রাহক',
-          phone: '01963118484',
-          status: 'কুরিয়ারে প্রেরণ করা হয়েছে',
-          total: 1450,
-          address: 'ধানমন্ডি, ঢাকা-১২০৯'
+          orderId: '#DR-1001',
+          customer: { name: 'নমুনা গ্রাহক', phone: '01963118484', address: 'ধানমন্ডি, ঢাকা-১২০৯' },
+          status: 'ডেলিভারির পথে',
+          grandTotal: 1450
         });
       });
     })();
