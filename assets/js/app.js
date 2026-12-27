@@ -407,7 +407,7 @@
           </div>
           <div class="product-actions">
             ${inStock ? `
-              <button type="button" class="btn-add-cart js-add-cart" data-id="${p.id}">+ কার্টে রাখুন</button>
+              <button type="button" class="btn-add-cart js-add-cart" data-id="${p.id}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span>কার্টে রাখুন</span></button>
               <button type="button" class="btn-buy-now js-buy-now" data-id="${p.id}">অর্ডার করুন</button>
             ` : `
               <button type="button" class="btn-add-cart" disabled style="opacity:0.55; cursor:not-allowed; grid-column:1/-1;">বর্তমানে স্টকে নেই</button>
@@ -467,7 +467,7 @@
           <li><a href="shop.html?category=honey" style="display:block; padding:8px 10px; border-radius:8px;">খাঁটি মধু</a></li>
           <li><a href="shop.html?category=dates" style="display:block; padding:8px 10px; border-radius:8px;">কালমি খেজুর</a></li>
           <li><a href="shop.html?category=nuts" style="display:block; padding:8px 10px; border-radius:8px;">প্রিমিয়াম বাদাম</a></li>
-          <li><a href="shop.html?category=herbs" style="display:block; padding:8px 10px; border-radius:8px;">ভেষজ ও চা</a></li>
+          <li><a href="shop.html?category=herbs" style="display:block; padding:8px 10px; border-radius:8px;">ভেষজ পণ্য</a></li>
           <li><a href="shop.html?category=spices" style="display:block; padding:8px 10px; border-radius:8px;">মসলা</a></li>
           <li><a href="shop.html?category=wellness" style="display:block; padding:8px 10px; border-radius:8px;">সুস্থতা</a></li>
           <li style="border-top:1px solid var(--border-subtle); margin-top:6px; padding-top:8px;"><a href="contact.html" style="display:block; padding:8px 10px; border-radius:8px;">যোগাযোগ ও আমাদের সম্পর্কে</a></li>
@@ -900,24 +900,37 @@
 
     startAutoPlay();
 
-    // Serial Category Rows (1 category per 4-card horizontal row + View All button)
+    // Serial Category Rows (1 category per 4-card horizontal row + View All button below 4th card)
     const HOME_CATEGORY_ORDER = ['ghee', 'oil', 'honey', 'dates', 'nuts', 'herbs', 'spices', 'wellness'];
+    const HOME_CATEGORY_TITLES = {
+      ghee: ['বিশুদ্ধ', 'ঘি'],
+      oil: ['ঘানিভাঙা', 'তেল'],
+      honey: ['প্রাকৃতিক', 'মধু'],
+      dates: ['প্রিমিয়াম', 'খেজুর'],
+      nuts: ['বাছাইকৃত', 'বাদাম'],
+      herbs: ['টাটকা', 'ভেষজ'],
+      spices: ['সুবাসিত', 'মসলা'],
+      wellness: ['স্বাস্থ্যকর', 'সুস্থতা']
+    };
     if (categoryRowsRoot) {
       categoryRowsRoot.innerHTML = HOME_CATEGORY_ORDER.map(catSlug => {
         const allInCat = uniqueProducts.filter(p => (p.category_slugs || []).includes(catSlug));
         if (allInCat.length === 0) return '';
         const rowItems = allInCat.slice(0, 4);
-        const heading = CATEGORY_NAMES[catSlug] || catSlug;
+        const [adj, noun] = HOME_CATEGORY_TITLES[catSlug] || ['', CATEGORY_NAMES[catSlug] || catSlug];
+        const headingText = adj ? `${adj} ${noun}` : noun;
         return `
           <div class="category-row-block" data-category="${catSlug}">
             <div class="category-row-header">
               <div class="category-row-title-wrap">
-                <h3 class="category-row-title">${escapeHTML(heading)}</h3>
+                <h3 class="category-row-title">${adj ? `<span class="cat-adj">${escapeHTML(adj)}</span> ` : ''}${escapeHTML(noun)}</h3>
               </div>
-              <a href="shop.html?category=${catSlug}" class="section-link category-row-viewall" aria-label="${escapeHTML(heading)} সবগুলো দেখুন">সবগুলো দেখুন →</a>
             </div>
             <div class="products-grid">
               ${rowItems.map(renderProductCard).join('')}
+            </div>
+            <div class="category-row-footer">
+              <a href="shop.html?category=${catSlug}" class="section-link category-row-viewall" aria-label="${escapeHTML(headingText)} সবগুলো দেখুন">সবগুলো দেখুন →</a>
             </div>
           </div>
         `;
@@ -1107,7 +1120,7 @@
         list = [...list].sort((a, b) => (a.name || '').localeCompare(b.name || '', 'bn'));
       }
 
-      const PAGE_SIZE = 6;
+      const PAGE_SIZE = state.category === 'all' ? 12 : 6;
       const total = list.length;
       const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
       state.page = Math.min(Math.max(1, state.page), totalPages);
@@ -1434,10 +1447,9 @@
     7: {
       playlist: [
         'assets/videos/promo-1.mp4',
-        'assets/videos/promo-2.mp4',
         'assets/videos/promo-3.mp4'
       ],
-      title: 'DeshiRoots স্পেশাল প্রোমো',
+      title: 'DeshiRoots স্পেশাল প্রো',
       href: 'shop.html'
     },
     8: {
@@ -1487,19 +1499,23 @@
       chunk.forEach((p, pIdx) => {
         const idx = PRODUCT_SLOT_INDICES[pIdx];
         const slot = SCULPT_SLOTS[idx];
-        const badgeText = idx === 4 ? 'বেস্টসেলার' : (p.on_sale && p.discount_percent > 0 ? `-${p.discount_percent}%` : '');
+        const badgeText = (p.on_sale && p.discount_percent > 0) ? `-${p.discount_percent}%` : '';
         const clipId = `${prefix}Clip_${i}_${idx}`;
         const inner = `
-          <img class="sculpt-card-bg" src="${p.thumbnail}" alt="${escapeHTML(p.name)}" loading="lazy">
-          <div class="sculpt-card-vignette"></div>
-          ${badgeText ? `<span class="sculpt-badge sculpt-badge-top">${escapeHTML(badgeText)}</span>` : ''}
-          <div class="sculpt-card-content">
+          <div class="sculpt-card-media">
+            <img class="sculpt-card-bg" src="${p.thumbnail}" alt="${escapeHTML(p.name)}" loading="lazy">
+            ${badgeText ? `<span class="sculpt-badge sculpt-badge-top">${escapeHTML(badgeText)}</span>` : ''}
+          </div>
+          <div class="sculpt-card-white-body">
             <h3 class="sculpt-title">${escapeHTML(p.name)}</h3>
             <div class="sculpt-footer">
               <span class="sculpt-price">৳${p.price}</span>
-              <button type="button" class="sculpt-add-btn js-add-cart" data-id="${p.id}" ${!p.in_stock ? 'disabled' : ''} aria-label="${p.in_stock ? 'কার্টে রাখুন' : 'স্টক শেষ'}">
-                ${p.in_stock ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span>কার্টে রাখুন</span>' : '<span>স্টক শেষ</span>'}
-              </button>
+              <div class="sculpt-footer-actions">
+                <button type="button" class="sculpt-icon-cart-btn js-add-cart" data-id="${p.id}" ${!p.in_stock ? 'disabled' : ''} aria-label="কার্টে রাখুন" title="কার্টে রাখুন">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                </button>
+                <button type="button" class="sculpt-order-btn js-buy-now" data-id="${p.id}" ${!p.in_stock ? 'disabled' : ''}>${p.in_stock ? 'অর্ডার করুন' : 'স্টক শেষ'}</button>
+              </div>
             </div>
           </div>
         `;
@@ -1527,13 +1543,9 @@
         const clipId = `${prefix}Clip_${i}_${idx}`;
         const inner = `
           <video class="sculpt-card-bg js-promo-playlist" data-playlist='${JSON.stringify(vid.playlist)}' data-idx="0" src="${vid.playlist[0]}" autoplay muted playsinline preload="auto"></video>
-          <div class="sculpt-card-vignette" style="background:linear-gradient(to top, rgba(11,22,16,0.72) 0%, transparent 45%);"></div>
-          <span class="sculpt-media-pill">প্রোমো ভিডিও</span>
-          <div class="sculpt-card-content">
-            <h3 class="sculpt-title">${escapeHTML(vid.title)}</h3>
-            <div class="sculpt-footer">
-              <span class="sculpt-promo-link">এখনই দেখুন →</span>
-            </div>
+          <div class="sculpt-card-vignette" style="background:linear-gradient(to top, rgba(11,22,16,0.58) 0%, transparent 40%);"></div>
+          <div class="sculpt-card-content sculpt-video-btn-wrap">
+            <a href="${vid.href}" class="sculpt-video-cta-btn">${escapeHTML(vid.title)}</a>
           </div>
         `;
         cardsHtml.push(renderSculptSlotWrapper(slot, idx, clipId, inner, 'sculpt-video-card', `onclick="window.location.href='${vid.href}'"`));

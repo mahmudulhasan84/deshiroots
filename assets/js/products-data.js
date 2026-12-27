@@ -1,34 +1,7 @@
-/**
- * Embedded Organic Products Catalog Data for 100% Offline / file:// protocol compatibility
- */
 window.ORGANIC_PRODUCTS = [
   {
-    "id": 1271,
-    "name": "প্রিমিয়াম চা - 1KG",
-    "slug": "%e0%a6%aa%e0%a7%8d%e0%a6%b0%e0%a6%bf%e0%a6%ae%e0%a6%bf%e0%a6%af%e0%a6%bc%e0%a6%be%e0%a6%ae-%e0%a6%9a%e0%a6%be-1kg",
-    "price": 500,
-    "regular_price": 500,
-    "on_sale": false,
-    "discount_percent": 0,
-    "categories": [
-      "ভেষজ"
-    ],
-    "category_slugs": [
-      "herbs"
-    ],
-    "images": [
-      "assets/images/Masala-Chai-Tea-Recipe-Card.jpg"
-    ],
-    "thumbnail": "assets/images/Masala-Chai-Tea-Recipe-Card.jpg",
-    "rating": 0.0,
-    "review_count": 12,
-    "in_stock": true,
-    "short_description": "সুন্দর ঘ্রাণ, সমৃদ্ধ স্বাদ ও সতেজ অনুভূতির জন্য বাছাই করা উন্নতমানের চা। প্রতিটি কাপেই পাবেন চায়ের আসল স্বাদ।",
-    "description": "বাছাই করা উন্নতমানের চা পাতা দিয়ে তৈরি এই প্রিমিয়াম চা আপনাকে দেবে চমৎকার ঘ্রাণ, মসৃণ স্বাদ এবং সতেজ অনুভূতি। সকালে দিনের শুরুতে, বিকেলের আড্ডায় কিংবা পরিবার ও বন্ধুদের সঙ্গে এক কাপ গরম চা উপভোগ করার জন্য এটি হতে পারে দারুণ পছন্দ।\nবৈশিষ্ট্য:\n\nউন্নতমানের চা পাতা\nচমৎকার ঘ্রাণ ও স্বাদ\nপ্রতিদিনের জন্য উপযোগী\nসহজে প্রস্তুত করা যায়\nবাসা ও অফিসের জন্য উপযুক্ত"
-  },
-  {
     "id": 1058,
-    "name": "পাবনা ডেইরি বিশুদ্ধ ঘি",
+    "name": "ডেইরি বিশুদ্ধ ঘি",
     "slug": "%e0%a6%aa%e0%a6%be%e0%a6%ac%e0%a6%a8%e0%a6%be-%e0%a6%a1%e0%a7%87%e0%a6%87%e0%a6%b0%e0%a6%bf-%e0%a6%ac%e0%a6%bf%e0%a6%b6%e0%a7%81%e0%a6%a6%e0%a7%8d%e0%a6%a7-%e0%a6%98%e0%a6%bf-2",
     "price": 560,
     "regular_price": 660,
@@ -45,7 +18,7 @@ window.ORGANIC_PRODUCTS = [
       "assets/images/1-3-1.webp"
     ],
     "thumbnail": "assets/images/1-3-1.webp",
-    "rating": 0.0,
+    "rating": 0,
     "review_count": 12,
     "in_stock": true,
     "short_description": "পাবনা ডেইরি বিশুদ্ধ ঘি উন্নত মানের দুধ থেকে প্রস্তুত একটি প্রিমিয়াম ঘি। এর সমৃদ্ধ স্বাদ, মনোমুগ্ধকর সুবাস এবং মসৃণ টেক্সচার ভাত, খিচুড়ি, পোলাও, রুটি ও বিভিন্ন রান্নার স্বাদকে আরও সমৃদ্ধ করে।",
@@ -69,7 +42,7 @@ window.ORGANIC_PRODUCTS = [
       "assets/images/lafz-luminous-skin-face-serum-alpha-arbutin-30-ml.webp"
     ],
     "thumbnail": "assets/images/lafz-luminous-skin-face-serum-alpha-arbutin-30-ml.webp",
-    "rating": 0.0,
+    "rating": 0,
     "review_count": 12,
     "in_stock": true,
     "short_description": "লাফজ লুমিনাস স্কিন ফেস সিরাম আলফা আরবুটিন (Lafz Luminous Skin Face Serum Alpha Arbutin) ত্বকের নিয়মিত পরিচর্যার জন্য তৈরি একটি হালকা ও দ্রুত শোষণযোগ্য ফেস সিরাম। এটি ত্বককে মসৃণ, উজ্জ্বল ও সতেজ রাখতে দৈনন্দিন স্কিনকেয়ার রুটিনে ব্যবহার করা যায়।",
@@ -93,7 +66,7 @@ window.ORGANIC_PRODUCTS = [
       "assets/images/golden-grain-chia-seed-100-gm.webp"
     ],
     "thumbnail": "assets/images/golden-grain-chia-seed-100-gm.webp",
-    "rating": 5.0,
+    "rating": 5,
     "review_count": 1,
     "in_stock": true,
     "short_description": "গোল্ডেন গ্রেইন চিয়া সিড (Golden Grain Chia Seed) নির্বাচিত মানের চিয়া বীজ দিয়ে প্রস্তুত একটি প্রিমিয়াম সুপারফুড। স্মুদি, ওটস, দই, সালাদ ও বিভিন্ন স্বাস্থ্যকর রেসিপিতে সহজেই ব্যবহার করা যায়।",
@@ -117,59 +90,11 @@ window.ORGANIC_PRODUCTS = [
       "assets/images/shan-biryani-masala-50-gm.webp"
     ],
     "thumbnail": "assets/images/shan-biryani-masala-50-gm.webp",
-    "rating": 0.0,
+    "rating": 0,
     "review_count": 12,
     "in_stock": true,
     "short_description": "শান বিরিয়ানি মসলা (Shan Biryani Masala) নির্বাচিত মসলার নিখুঁত সংমিশ্রণে তৈরি একটি প্রিমিয়াম মসলা। সুগন্ধি ও সুস্বাদু বিরিয়ানি সহজেই প্রস্তুত করতে এটি একটি আদর্শ পছন্দ।",
     "description": "শান বিরিয়ানি মসলা (Shan Biryani Masala) উন্নত মানের নির্বাচিত মসলার সমন্বয়ে প্রস্তুত একটি প্রিমিয়াম মসলা মিক্স। এটি বিরিয়ানিতে সমৃদ্ধ স্বাদ, মনোমুগ্ধকর সুবাস এবং আকর্ষণীয় রং এনে দেয়। গরু, খাসি, মুরগি বা সবজি বিরিয়ানি তৈরিতে এটি সমানভাবে উপযোগী। ঘরে রেস্টুরেন্টের মতো সুস্বাদু বিরিয়ানি রান্না করতে শান বিরিয়ানি মসলা হতে পারে আপনার নির্ভরযোগ্য সঙ্গী।\nবৈশিষ্ট্য\n\nনির্বাচিত প্রিমিয়াম মানের মসলার সংমিশ্রণ\nবিরিয়ানির জন্য বিশেষভাবে প্রস্তুত\nসমৃদ্ধ স্বাদ ও মনোমুগ্ধকর সুবাস\nগরু, খাসি, মুরগি ও সবজি বিরিয়ানির জন্য উপযোগী\nঘরে সহজেই সুস্বাদু বিরিয়ানি রান্না করা যায়\nব্যবহার সহজ ও ঝামেলামুক্ত\nস্বাস্থ্যসম্মত ও নিরাপদ প্যাকেজিং\nদৈনন্দিন ও বিশেষ অনুষ্ঠানের রান্নার জন্য উপযুক্ত\n\nব্যবহারের উপায়\n\nপ্যাকেটের নির্দেশনা অনুযায়ী পরিমাণমতো মসলা ব্যবহার করুন।\nমাংস বা সবজির সঙ্গে ভালোভাবে মিশিয়ে রান্না করুন।\nচাল, মাংস ও অন্যান্য উপকরণের সঙ্গে ধাপে ধাপে ব্যবহার করুন।\nরান্না শেষে কিছুক্ষণ দমে রেখে পরিবেশন করুন।\nসালাদ, রায়তা বা বোরহানির সঙ্গে পরিবেশন করলে আরও সুস্বাদু লাগে।\n\nসংরক্ষণ নির্দেশনা\n\nঠান্ডা ও শুষ্ক স্থানে সংরক্ষণ করুন।\nসরাসরি সূর্যের আলো থেকে দূরে রাখুন।\nপ্যাকেট খোলার পর মুখ ভালোভাবে বন্ধ রাখুন।\nদীর্ঘদিন সতেজ রাখতে বায়ুরোধী পাত্রে সংরক্ষণ করুন।\n\n\nদ্রষ্টব্য: মসলা একটি প্রাকৃতিক খাদ্যপণ্য। কাঁচামালের বৈশিষ্ট্যের কারণে রং, ঘ্রাণ বা স্বাদে সামান্য পরিবর্তন হতে পারে, যা স্বাভাবিক এবং পণ্যের গুণগত মানের ওপর কোনো প্রভাব ফেলে না।"
-  },
-  {
-    "id": 150,
-    "name": "কাজী অ্যান্ড কাজী মোরিঙ্গা চা",
-    "slug": "%e0%a6%95%e0%a6%be%e0%a6%9c%e0%a7%80-%e0%a6%85%e0%a7%8d%e0%a6%af%e0%a6%be%e0%a6%a8%e0%a7%8d%e0%a6%a1-%e0%a6%95%e0%a6%be%e0%a6%9c%e0%a7%80-%e0%a6%ae%e0%a7%8b%e0%a6%b0%e0%a6%bf%e0%a6%99%e0%a7%8d",
-    "price": 649,
-    "regular_price": 699,
-    "on_sale": true,
-    "discount_percent": 7,
-    "categories": [
-      "ভেষজ"
-    ],
-    "category_slugs": [
-      "herbs"
-    ],
-    "images": [
-      "assets/images/kazi-kazi-organic-moringa-herbal-infusion-tea-25-pcs-375-gm.webp"
-    ],
-    "thumbnail": "assets/images/kazi-kazi-organic-moringa-herbal-infusion-tea-25-pcs-375-gm.webp",
-    "rating": 0.0,
-    "review_count": 12,
-    "in_stock": true,
-    "short_description": "কাজী অ্যান্ড কাজী অর্গানিক মোরিঙ্গা হারবাল ইনফিউশন টি (২৫ পিস) নির্বাচিত অর্গানিক মোরিঙ্গা পাতার তৈরি ক্যাফেইন-মুক্ত হারবাল চা। প্রাকৃতিক স্বাদ ও মনোরম সুবাসের এই চা প্রতিদিনের চা-পানের জন্য একটি দারুণ পছন্দ।",
-    "description": "কাজী অ্যান্ড কাজী অর্গানিক মোরিঙ্গা হারবাল ইনফিউশন টি (Kazi &amp; Kazi Organic Moringa Herbal Infusion Tea 25 pcs) উন্নত মানের অর্গানিক মোরিঙ্গা পাতা দিয়ে প্রস্তুত একটি প্রিমিয়াম হারবাল চা। প্রতিটি প্যাকে ২৫টি টি-ব্যাগ রয়েছে, যা প্রতিদিন সহজেই এক কাপ সতেজ ও সুস্বাদু হারবাল চা উপভোগ করার সুযোগ দেয়। এটি ক্যাফেইন-মুক্ত হওয়ায় দিনের যেকোনো সময় পান করা যায়।\nবৈশিষ্ট্য\n\nনির্বাচিত অর্গানিক মোরিঙ্গা পাতা দিয়ে প্রস্তুত\n২৫টি পৃথক টি-ব্যাগ সমৃদ্ধ প্যাক\nক্যাফেইন-মুক্ত হারবাল ইনফিউশন\nপ্রাকৃতিক স্বাদ ও মনোরম সুবাস\nদৈনন্দিন চা-পানের জন্য উপযোগী\nগরম পানি দিয়ে সহজেই প্রস্তুত করা যায়\nইচ্ছামতো মধু বা লেবুর সঙ্গে উপভোগ করা যায়\nস্বাস্থ্যসম্মত ও নিরাপদ প্যাকেজিং\n\nপ্রস্তুত প্রণালী\n\nএকটি কাপে ১টি টি-ব্যাগ নিন।\nগরম পানি ঢেলে ৩–৫ মিনিট ভিজিয়ে রাখুন।\nপছন্দ অনুযায়ী মধু বা লেবু যোগ করতে পারেন।\nগরম গরম পরিবেশন করুন।\n\nসংরক্ষণ নির্দেশনা\n\nঠান্ডা ও শুষ্ক স্থানে সংরক্ষণ করুন।\nসরাসরি সূর্যের আলো থেকে দূরে রাখুন।\nপ্যাকেট ব্যবহারের পর ভালোভাবে বন্ধ রাখুন।\nআর্দ্রতা থেকে দূরে সংরক্ষণ করুন।\n\n\nদ্রষ্টব্য: এটি একটি হারবাল ইনফিউশন চা। এর স্বাদ, রঙ ও সুবাস ব্যবহৃত প্রাকৃতিক মোরিঙ্গা পাতার বৈশিষ্ট্যের কারণে সামান্য ভিন্ন হতে পারে, যা সম্পূর্ণ স্বাভাবিক।"
-  },
-  {
-    "id": 145,
-    "name": "কেডি হারবাল টি",
-    "slug": "%e0%a6%95%e0%a7%87%e0%a6%a1%e0%a6%bf-%e0%a6%b9%e0%a6%be%e0%a6%b0%e0%a6%ac%e0%a6%be%e0%a6%b2-%e0%a6%9f%e0%a6%bf",
-    "price": 1370,
-    "regular_price": 1420,
-    "on_sale": true,
-    "discount_percent": 4,
-    "categories": [
-      "ভেষজ"
-    ],
-    "category_slugs": [
-      "herbs"
-    ],
-    "images": [
-      "assets/images/kd-herbal-tea-100-gm.webp"
-    ],
-    "thumbnail": "assets/images/kd-herbal-tea-100-gm.webp",
-    "rating": 0.0,
-    "review_count": 12,
-    "in_stock": true,
-    "short_description": "কেডি হারবাল টি (KD Herbal Tea) প্রাকৃতিক ভেষজ উপাদান দিয়ে প্রস্তুত একটি সুগন্ধি হারবাল চা। প্রতিদিনের চা-পানের অভিজ্ঞতায় প্রাকৃতিক স্বাদ ও সতেজতার ছোঁয়া আনতে এটি একটি দারুণ পছন্দ।",
-    "description": "কেডি হারবাল টি (KD Herbal Tea) নির্বাচিত প্রাকৃতিক ভেষজ উপাদান দিয়ে প্রস্তুত একটি প্রিমিয়াম মানের হারবাল চা। এর মনোরম সুবাস, প্রাকৃতিক স্বাদ এবং আরামদায়ক চা-পানের অভিজ্ঞতা একে দৈনন্দিন ব্যবহারের জন্য উপযুক্ত করে তুলেছে। সকালের শুরু, বিকেলের আড্ডা কিংবা দিনের যেকোনো সময় এক কাপ হারবাল চা আপনাকে এনে দিতে পারে প্রশান্তির অনুভূতি। এটি গরম পানি দিয়ে সহজেই প্রস্তুত করা যায় এবং ইচ্ছামতো মধু বা লেবুর সঙ্গে উপভোগ করা যায়।\nবৈশিষ্ট্য\n\nনির্বাচিত প্রাকৃতিক ভেষজ উপাদান দিয়ে প্রস্তুত\nপ্রিমিয়াম মানের হারবাল চা\nমনোমুগ্ধকর সুবাস ও প্রাকৃতিক স্বাদ\nপ্রতিদিনের চা-পানের জন্য উপযোগী\nগরম পানি দিয়ে সহজেই প্রস্তুত করা যায়\nমধু বা লেবুর সঙ্গে উপভোগ করা যায়\nস্বাস্থ্যসম্মত ও নিরাপদ প্যাকেজিং\nপরিবারের সকল সদস্যের জন্য উপযোগী\n\nপ্রস্তুত প্রণালী\n\nএক কাপ গরম পানিতে ১টি টি-ব্যাগ বা পরিমাণমতো হারবাল চা দিন।\n৩–৫ মিনিট ঢেকে রাখুন।\nস্বাদ অনুযায়ী মধু বা লেবু যোগ করতে পারেন।\nগরম গরম পরিবেশন করুন।\n\nসংরক্ষণ নির্দেশনা\n\nঠান্ডা ও শুষ্ক স্থানে সংরক্ষণ করুন।\nসরাসরি সূর্যের আলো থেকে দূরে রাখুন।\nপ্যাকেটের মুখ ব্যবহারের পর ভালোভাবে বন্ধ রাখুন।\nআর্দ্রতা থেকে দূরে রাখুন।\n\n\nদ্রষ্টব্য: এটি একটি হারবাল পানীয়। স্বাদ, রঙ ও সুবাস ব্যবহৃত ভেষজ উপাদানের প্রাকৃতিক বৈশিষ্ট্যের কারণে সামান্য ভিন্ন হতে পারে। এটি স্বাভাবিক এবং পণ্যের গুণগত মানের ওপর কোনো প্রভাব ফেলে না।"
   },
   {
     "id": 140,
@@ -189,7 +114,7 @@ window.ORGANIC_PRODUCTS = [
       "assets/images/tong-garden-salted-almonds-35-gm.webp"
     ],
     "thumbnail": "assets/images/tong-garden-salted-almonds-35-gm.webp",
-    "rating": 0.0,
+    "rating": 0,
     "review_count": 12,
     "in_stock": true,
     "short_description": "টং গার্ডেন সল্টেড আমন্ড (Tong Garden Salted Almonds) নির্বাচিত প্রিমিয়াম মানের আমন্ড হালকা লবণ দিয়ে ভাজা একটি সুস্বাদু ও মচমচে স্ন্যাকস। প্রতিদিনের স্বাস্থ্যকর নাস্তা, অফিস, ভ্রমণ কিংবা অতিথি আপ্যায়নের জন্য এটি একটি চমৎকার পছন্দ।",
@@ -213,7 +138,7 @@ window.ORGANIC_PRODUCTS = [
       "assets/images/blue-diamond-almonds-honey-roasted-170-gm.webp"
     ],
     "thumbnail": "assets/images/blue-diamond-almonds-honey-roasted-170-gm.webp",
-    "rating": 0.0,
+    "rating": 0,
     "review_count": 12,
     "in_stock": true,
     "short_description": "ব্লু ডায়মন্ড হানি রোস্টেড বাদাম (Blue Diamond Almonds Honey Roasted) মধুর মিষ্টতা ও রোস্টেড বাদামের মচমচে স্বাদের অনন্য সমন্বয়। স্বাস্থ্যকর স্ন্যাকস, ভ্রমণ, অফিস কিংবা অতিথি আপ্যায়নের জন্য এটি একটি চমৎকার পছন্দ।",
@@ -237,7 +162,7 @@ window.ORGANIC_PRODUCTS = [
       "assets/images/cashew-nut-kaju-badam-100-gm.webp"
     ],
     "thumbnail": "assets/images/cashew-nut-kaju-badam-100-gm.webp",
-    "rating": 0.0,
+    "rating": 0,
     "review_count": 12,
     "in_stock": true,
     "short_description": "প্রিমিয়াম কাজু বাদাম (Cashew Nut) সুস্বাদু, মচমচে এবং পুষ্টিগুণে সমৃদ্ধ একটি জনপ্রিয় ড্রাই ফ্রুট। প্রতিদিনের স্বাস্থ্যকর নাস্তা, বিভিন্ন রান্না, ডেজার্ট ও বেকিংয়ের জন্য এটি একটি উৎকৃষ্ট পছন্দ।",
@@ -261,7 +186,7 @@ window.ORGANIC_PRODUCTS = [
       "assets/images/lafz-luminous-skin-face-serum-alpha-arbutin-30-ml.webp"
     ],
     "thumbnail": "assets/images/lafz-luminous-skin-face-serum-alpha-arbutin-30-ml.webp",
-    "rating": 0.0,
+    "rating": 0,
     "review_count": 12,
     "in_stock": true,
     "short_description": "লাফজ লুমিনাস স্কিন ফেস সিরাম আলফা আরবুটিন (Lafz Luminous Skin Face Serum Alpha Arbutin) ত্বকের নিয়মিত পরিচর্যার জন্য তৈরি একটি হালকা ও দ্রুত শোষণযোগ্য ফেস সিরাম। এটি ত্বককে মসৃণ, উজ্জ্বল ও সতেজ রাখতে দৈনন্দিন স্কিনকেয়ার রুটিনে ব্যবহার করা যায়।",
@@ -285,7 +210,7 @@ window.ORGANIC_PRODUCTS = [
       "assets/images/yo-we-fragrance-sesame-oil-630-ml.webp"
     ],
     "thumbnail": "assets/images/yo-we-fragrance-sesame-oil-630-ml.webp",
-    "rating": 0.0,
+    "rating": 0,
     "review_count": 12,
     "in_stock": true,
     "short_description": "ইয়ো উই সুগন্ধি তিলের তেল (YO WE Fragrance Sesame Oil) নির্বাচিত তিল থেকে প্রস্তুত একটি প্রিমিয়াম মানের তেল। এর মনোরম সুগন্ধ ও খাঁটি স্বাদ রান্না, সালাদ, মেরিনেশন এবং বিভিন্ন ঐতিহ্যবাহী খাবারে বিশেষ স্বাদ যোগ করে।",
@@ -309,7 +234,7 @@ window.ORGANIC_PRODUCTS = [
       "assets/images/maya-true-herbs-marula-oil-30-ml.webp"
     ],
     "thumbnail": "assets/images/maya-true-herbs-marula-oil-30-ml.webp",
-    "rating": 0.0,
+    "rating": 0,
     "review_count": 12,
     "in_stock": true,
     "short_description": "মায়া ট্রু হার্বস মারুলা অয়েল (Maya True Herbs Marula Oil) প্রিমিয়াম মানের মারুলা ফলের বীজ থেকে প্রস্তুত একটি হালকা ও পুষ্টিকর তেল। ত্বক ও চুলের নিয়মিত পরিচর্যায় এটি ব্যবহার করা যায় এবং ত্বককে কোমল ও মসৃণ অনুভূতি দিতে সহায়ক।",
@@ -333,7 +258,7 @@ window.ORGANIC_PRODUCTS = [
       "assets/images/farmers-gold-flaxseed-oil-100-ml.webp"
     ],
     "thumbnail": "assets/images/farmers-gold-flaxseed-oil-100-ml.webp",
-    "rating": 0.0,
+    "rating": 0,
     "review_count": 12,
     "in_stock": true,
     "short_description": "ফার্মার্স গোল্ড ফ্ল্যাক্সসিড অয়েল (Farmer&#8217;s Gold Flaxseed Oil) উন্নত মানের তিসি বীজ (Flaxseed) থেকে প্রস্তুত একটি প্রিমিয়াম ভোজ্য তেল। সালাদ, স্মুদি, বিভিন্ন স্বাস্থ্যকর খাবার এবং দৈনন্দিন খাদ্যাভ্যাসে এটি সহজেই ব্যবহার করা যায়।",
@@ -357,7 +282,7 @@ window.ORGANIC_PRODUCTS = [
       "assets/images/kd-natures-aid-rose-oil-50-ml.webp"
     ],
     "thumbnail": "assets/images/kd-natures-aid-rose-oil-50-ml.webp",
-    "rating": 0.0,
+    "rating": 0,
     "review_count": 12,
     "in_stock": true,
     "short_description": "কেডি নেচারস এইড রোজ অয়েল (KD Natures Aid Rose Oil) প্রাকৃতিক গোলাপের নির্যাস থেকে প্রস্তুত একটি প্রিমিয়াম মানের তেল। ত্বক ও চুলের নিয়মিত পরিচর্যার পাশাপাশি অ্যারোমাথেরাপি ও ম্যাসাজের জন্যও এটি ব্যবহার করা যায়।",
@@ -381,7 +306,7 @@ window.ORGANIC_PRODUCTS = [
       "assets/images/radhuni-pure-mustard-oil-500-ml.webp"
     ],
     "thumbnail": "assets/images/radhuni-pure-mustard-oil-500-ml.webp",
-    "rating": 0.0,
+    "rating": 0,
     "review_count": 12,
     "in_stock": true,
     "short_description": "রাঁধুনি বিশুদ্ধ সরিষার তেল উৎকৃষ্ট মানের সরিষা থেকে প্রস্তুত একটি প্রিমিয়াম ভোজ্য তেল। এর প্রাকৃতিক ঝাঁজ, সমৃদ্ধ ঘ্রাণ ও খাঁটি স্বাদ প্রতিদিনের রান্নাকে করে তোলে আরও সুস্বাদু।",
@@ -405,7 +330,7 @@ window.ORGANIC_PRODUCTS = [
       "assets/images/fresh-fortified-soyabean-oil-5-ltr.webp"
     ],
     "thumbnail": "assets/images/fresh-fortified-soyabean-oil-5-ltr.webp",
-    "rating": 0.0,
+    "rating": 0,
     "review_count": 12,
     "in_stock": true,
     "short_description": "ফ্রেশ ফোর্টিফাইড সয়াবিন তেল উন্নত মানের সয়াবিন থেকে পরিশোধিত একটি ভোজ্য তেল। প্রতিদিনের রান্না, ভাজাপোড়া ও বিভিন্ন খাবার তৈরিতে এটি একটি নির্ভরযোগ্য পছন্দ।",
@@ -413,7 +338,7 @@ window.ORGANIC_PRODUCTS = [
   },
   {
     "id": 98,
-    "name": "পাবনা ডেইরি বিশুদ্ধ ঘি",
+    "name": "ডেইরি বিশুদ্ধ ঘি",
     "slug": "%e0%a6%aa%e0%a6%be%e0%a6%ac%e0%a6%a8%e0%a6%be-%e0%a6%a1%e0%a7%87%e0%a6%87%e0%a6%b0%e0%a6%bf-%e0%a6%ac%e0%a6%bf%e0%a6%b6%e0%a7%81%e0%a6%a6%e0%a7%8d%e0%a6%a7-%e0%a6%98%e0%a6%bf",
     "price": 660,
     "regular_price": 660,
@@ -430,7 +355,7 @@ window.ORGANIC_PRODUCTS = [
       "assets/images/1-3-1.webp"
     ],
     "thumbnail": "assets/images/1-3-1.webp",
-    "rating": 0.0,
+    "rating": 0,
     "review_count": 12,
     "in_stock": true,
     "short_description": "পাবনা ডেইরি বিশুদ্ধ ঘি উন্নত মানের দুধ থেকে প্রস্তুত একটি প্রিমিয়াম ঘি। এর সমৃদ্ধ স্বাদ, মনোমুগ্ধকর সুবাস এবং মসৃণ টেক্সচার ভাত, খিচুড়ি, পোলাও, রুটি ও বিভিন্ন রান্নার স্বাদকে আরও সমৃদ্ধ করে।",
@@ -454,7 +379,7 @@ window.ORGANIC_PRODUCTS = [
       "assets/images/1-5.webp"
     ],
     "thumbnail": "assets/images/1-5.webp",
-    "rating": 0.0,
+    "rating": 0,
     "review_count": 12,
     "in_stock": true,
     "short_description": "জিও ন্যাচারালস মালাই ঘি উন্নত মানের দুধের মালাই থেকে প্রস্তুত একটি প্রিমিয়াম ঘি। এর সমৃদ্ধ স্বাদ, মনোমুগ্ধকর সুবাস এবং মসৃণ টেক্সচার প্রতিদিনের রান্না ও বিভিন্ন ঐতিহ্যবাহী খাবারে বাড়তি স্বাদ যোগ করে।",
@@ -479,7 +404,7 @@ window.ORGANIC_PRODUCTS = [
       "assets/images/1-4-1.webp"
     ],
     "thumbnail": "assets/images/1-4-1.webp",
-    "rating": 0.0,
+    "rating": 0,
     "review_count": 12,
     "in_stock": true,
     "short_description": "মিল্ক ভিটা বিশুদ্ধ ঘি উন্নত মানের দুধ থেকে প্রস্তুত একটি প্রিমিয়াম ঘি। এর খাঁটি স্বাদ, সমৃদ্ধ সুবাস এবং মসৃণ টেক্সচার ভাত, খিচুড়ি, পোলাও, রুটি ও বিভিন্ন রান্নায় অতুলনীয় স্বাদ যোগ করে।",
@@ -503,7 +428,7 @@ window.ORGANIC_PRODUCTS = [
       "assets/images/1-6.webp"
     ],
     "thumbnail": "assets/images/1-6.webp",
-    "rating": 0.0,
+    "rating": 0,
     "review_count": 12,
     "in_stock": true,
     "short_description": "দেশি গরুর দুধের প্রিমিয়াম গাওয়া ঘি ঐতিহ্যবাহী পদ্ধতিতে প্রস্তুত, যা সমৃদ্ধ সুবাস, খাঁটি স্বাদ এবং উৎকৃষ্ট মানের জন্য পরিচিত। ভাত, খিচুড়ি, পোলাও, রুটি, মিষ্টান্ন ও বিভিন্ন রান্নায় এটি খাবারের স্বাদকে আরও সমৃদ্ধ করে।",
@@ -528,7 +453,7 @@ window.ORGANIC_PRODUCTS = [
       "assets/images/1-1-1.webp"
     ],
     "thumbnail": "assets/images/1-1-1.webp",
-    "rating": 0.0,
+    "rating": 0,
     "review_count": 12,
     "in_stock": true,
     "short_description": "আড়ং ডেইরি বিশুদ্ধ ঘি উন্নত মানের দুধ থেকে প্রস্তুত একটি প্রিমিয়াম ঘি। এর সমৃদ্ধ স্বাদ, মনোমুগ্ধকর সুবাস এবং মসৃণ টেক্সচার ভাত, খিচুড়ি, পোলাও, রুটি ও বিভিন্ন রান্নার স্বাদকে আরও সমৃদ্ধ করে।",
@@ -553,7 +478,7 @@ window.ORGANIC_PRODUCTS = [
       "assets/images/1-2-1.webp"
     ],
     "thumbnail": "assets/images/1-2-1.webp",
-    "rating": 0.0,
+    "rating": 0,
     "review_count": 12,
     "in_stock": true,
     "short_description": "Acme প্রিমিয়াম বিশুদ্ধ ঘি উন্নত মানের দুধ থেকে প্রস্তুত, যা প্রাকৃতিক স্বাদ, সমৃদ্ধ সুবাস এবং মসৃণ টেক্সচারের জন্য পরিচিত। ভাত, খিচুড়ি, পোলাও, রুটি ও বিভিন্ন রান্নায় এটি খাবারের স্বাদকে আরও সুস্বাদু করে তোলে।",
@@ -577,7 +502,7 @@ window.ORGANIC_PRODUCTS = [
       "assets/images/1-9.webp"
     ],
     "thumbnail": "assets/images/1-9.webp",
-    "rating": 0.0,
+    "rating": 0,
     "review_count": 12,
     "in_stock": true,
     "short_description": "আসল প্রিমিয়াম বিশুদ্ধ ঘি উৎকৃষ্ট মানের দুধ থেকে প্রস্তুত, যা প্রাকৃতিক স্বাদ, সমৃদ্ধ সুবাস এবং মসৃণ টেক্সচারের জন্য পরিচিত। ভাত, খিচুড়ি, পোলাও, রুটি এবং বিভিন্ন রান্নায় এটি খাবারের স্বাদকে আরও সমৃদ্ধ করে।",
@@ -602,7 +527,7 @@ window.ORGANIC_PRODUCTS = [
       "assets/images/22-Photoroom.webp"
     ],
     "thumbnail": "assets/images/22-Photoroom.webp",
-    "rating": 0.0,
+    "rating": 0,
     "review_count": 12,
     "in_stock": true,
     "short_description": "একিউর প্রিমিয়াম বিশুদ্ধ ঘি উৎকৃষ্ট মানের দুধের ক্রিম থেকে প্রস্তুত, যা প্রাকৃতিক স্বাদ, সমৃদ্ধ সুবাস ও মসৃণ টেক্সচারের জন্য পরিচিত। ভাত, খিচুড়ি, পোলাও, রুটি এবং বিভিন্ন রান্নায় এটি খাবারের স্বাদকে আরও সমৃদ্ধ করে।",
@@ -627,7 +552,7 @@ window.ORGANIC_PRODUCTS = [
       "assets/images/kalmi-dates-khejur-500-gm-1.webp"
     ],
     "thumbnail": "assets/images/kalmi-dates-khejur-500-gm.webp",
-    "rating": 0.0,
+    "rating": 0,
     "review_count": 12,
     "in_stock": true,
     "short_description": "অর্গানিক ফ্রেশ কালমি খেজুর প্রাকৃতিকভাবে উৎপাদিত, নরম, রসালো ও সুস্বাদু একটি প্রিমিয়াম মানের খেজুর। প্রতিদিনের নাস্তা, ইফতার বা স্বাস্থ্যকর স্ন্যাকস হিসেবে এটি একটি উৎকৃষ্ট পছন্দ।",
@@ -651,7 +576,7 @@ window.ORGANIC_PRODUCTS = [
       "assets/images/4-2.webp"
     ],
     "thumbnail": "assets/images/4-2.webp",
-    "rating": 0.0,
+    "rating": 0,
     "review_count": 12,
     "in_stock": true,
     "short_description": "প্রিমিয়াম খুরমা খেজুর প্রাকৃতিক মিষ্টতা, নরম টেক্সচার ও সুস্বাদু স্বাদের জন্য জনপ্রিয়। প্রতিদিনের নাস্তা, ইফতার কিংবা স্বাস্থ্যকর স্ন্যাকস হিসেবে এটি একটি উৎকৃষ্ট পছন্দ।",
@@ -675,7 +600,7 @@ window.ORGANIC_PRODUCTS = [
       "assets/images/2-Picsart-BackgroundChanger-1.jpg"
     ],
     "thumbnail": "assets/images/2-Picsart-BackgroundChanger-1.jpg",
-    "rating": 0.0,
+    "rating": 0,
     "review_count": 12,
     "in_stock": true,
     "short_description": "কারকুমা অর্গানিক বিশুদ্ধ মধু প্রাকৃতিক স্বাদ ও গুণে সমৃদ্ধ একটি প্রিমিয়াম মানের মধু। প্রতিদিনের খাদ্যতালিকায় স্বাস্থ্যকর সংযোজন হিসেবে চা, দুধ, টোস্ট, লেবুর পানি ও বিভিন্ন খাবারের সঙ্গে উপভোগ করা যায়।",
@@ -699,7 +624,7 @@ window.ORGANIC_PRODUCTS = [
       "assets/images/1-2.webp"
     ],
     "thumbnail": "assets/images/1-2.webp",
-    "rating": 0.0,
+    "rating": 0,
     "review_count": 12,
     "in_stock": true,
     "short_description": "ডাবর বিশুদ্ধ প্রাকৃতিক মধু প্রতিদিনের পুষ্টি ও সুস্থতার জন্য একটি নির্ভরযোগ্য পছন্দ। চা, দুধ, পানীয় বা বিভিন্ন খাবারের সঙ্গে সহজেই উপভোগ করা যায়।",
@@ -707,7 +632,7 @@ window.ORGANIC_PRODUCTS = [
   },
   {
     "id": 2001,
-    "name": "DeshiRoots খাঁটি কালোজিরার তেল (২৫০ মিলি)",
+    "name": "DeshiRoots খাঁটি কালোজিরার তেল",
     "slug": "deshiroots-kalonji-black-seed-oil-250ml",
     "price": 590,
     "regular_price": 680,
@@ -723,7 +648,7 @@ window.ORGANIC_PRODUCTS = [
       "assets/images/dr-kalonji-oil.jpg"
     ],
     "thumbnail": "assets/images/dr-kalonji-oil.jpg",
-    "rating": 5.0,
+    "rating": 5,
     "review_count": 34,
     "in_stock": true,
     "short_description": "বাছাইকৃত কালোজিরা বীজ থেকে কোল্ড-প্রেসড পদ্ধতিতে উৎপাদিত ১০০% খাঁটি কালোজিরার তেল। রোগ প্রতিরোধ ক্ষমতা ও দৈনন্দিন সুস্থতার বিশ্বস্ত সঙ্গী।",
@@ -731,7 +656,7 @@ window.ORGANIC_PRODUCTS = [
   },
   {
     "id": 2002,
-    "name": "সুন্দরবনের খলিশা ফুলের প্রাকৃতিক মধু (৫০০ গ্রাম)",
+    "name": "খলিশা ফুলের প্রাকৃতিক মধু",
     "slug": "sundarbans-khalisha-flower-honey-500g",
     "price": 680,
     "regular_price": 780,
@@ -747,7 +672,7 @@ window.ORGANIC_PRODUCTS = [
       "assets/images/dr-khalisha-honey.jpg"
     ],
     "thumbnail": "assets/images/dr-khalisha-honey.jpg",
-    "rating": 5.0,
+    "rating": 5,
     "review_count": 48,
     "in_stock": true,
     "short_description": "সুন্দরবনের গভীর জঙ্গল থেকে মৌয়ালদের মাধ্যমে সংগৃহীত খলিশা ফুলের খাঁটি, পাতলা ফেনাযুক্ত ও মনোমুগ্ধকর ঘ্রাণসমৃদ্ধ প্রাকৃতিক মধু।",
@@ -755,7 +680,7 @@ window.ORGANIC_PRODUCTS = [
   },
   {
     "id": 2003,
-    "name": "সরিষা ফুলের খাঁটি প্রাকৃতিক মধু (৫০০ গ্রাম)",
+    "name": "সরিষা ফুলের খাঁটি প্রাকৃতিক মধু",
     "slug": "mustard-flower-raw-honey-500g",
     "price": 450,
     "regular_price": 520,
@@ -779,7 +704,7 @@ window.ORGANIC_PRODUCTS = [
   },
   {
     "id": 2004,
-    "name": "লিচু ফুলের প্রাকৃতিক মধু (৫০০ গ্রাম)",
+    "name": "লিচু ফুলের প্রাকৃতিক মধু",
     "slug": "litchi-blossom-orchard-honey-500g",
     "price": 540,
     "regular_price": 600,
@@ -795,7 +720,7 @@ window.ORGANIC_PRODUCTS = [
       "assets/images/dr-litchi-honey.jpg"
     ],
     "thumbnail": "assets/images/dr-litchi-honey.jpg",
-    "rating": 5.0,
+    "rating": 5,
     "review_count": 22,
     "in_stock": true,
     "short_description": "দিনাজপুর ও রাজশাহীর লিচু বাগান থেকে সংগৃহীত হালকা মিষ্টি সুবাসযুক্ত বিশুদ্ধ লিচু ফুলের মধু।",
@@ -803,7 +728,7 @@ window.ORGANIC_PRODUCTS = [
   },
   {
     "id": 2005,
-    "name": "কালোজিরা ফুলের খাঁটি মধু (৪০০ গ্রাম)",
+    "name": "কালোজিরা ফুলের খাঁটি মধু",
     "slug": "black-seed-blossom-honey-400g",
     "price": 750,
     "regular_price": 850,
@@ -819,7 +744,7 @@ window.ORGANIC_PRODUCTS = [
       "assets/images/dr-blackseed-honey.jpg"
     ],
     "thumbnail": "assets/images/dr-blackseed-honey.jpg",
-    "rating": 5.0,
+    "rating": 5,
     "review_count": 41,
     "in_stock": true,
     "short_description": "কালোজিরা ফুলের নেক্টার থেকে তৈরি গাঢ় অ্যাম্বার রঙের ঔষধি গুণসম্পন্ন খাঁটি মধু। সর্দি-কাশি ও শরীরের শক্তি বৃদ্ধিতে সহায়ক।",
@@ -827,7 +752,7 @@ window.ORGANIC_PRODUCTS = [
   },
   {
     "id": 2006,
-    "name": "মদিনার প্রিমিয়াম আজওয়া খেজুর (৫০০ গ্রাম)",
+    "name": "প্রিমিয়াম আজওয়া খেজুর",
     "slug": "madinah-ajwa-dates-500g",
     "price": 920,
     "regular_price": 1050,
@@ -843,7 +768,7 @@ window.ORGANIC_PRODUCTS = [
       "assets/images/dr-ajwa-dates.jpg"
     ],
     "thumbnail": "assets/images/dr-ajwa-dates.jpg",
-    "rating": 5.0,
+    "rating": 5,
     "review_count": 56,
     "in_stock": true,
     "short_description": "সৌদি আরবের মদিনা মুনাওয়ারার আসল আজওয়া খেজুর। নরম, পরিমিত মিষ্টি এবং উচ্চ পুষ্টিগুণে ভরপুর।",
@@ -851,7 +776,7 @@ window.ORGANIC_PRODUCTS = [
   },
   {
     "id": 2007,
-    "name": "মরিয়ম প্রিমিয়াম খেজুর (৫০০ গ্রাম)",
+    "name": "মরিয়ম প্রিমিয়াম খেজুর",
     "slug": "mariyam-premium-dates-500g",
     "price": 620,
     "regular_price": 700,
@@ -875,7 +800,7 @@ window.ORGANIC_PRODUCTS = [
   },
   {
     "id": 2008,
-    "name": "মাবরুম ভিআইপি খেজুর (৫০০ গ্রাম)",
+    "name": "মাবরুম ভিআইপি খেজুর",
     "slug": "mabroom-vip-dates-500g",
     "price": 840,
     "regular_price": 950,
@@ -891,7 +816,7 @@ window.ORGANIC_PRODUCTS = [
       "assets/images/dr-mabroom-dates.jpg"
     ],
     "thumbnail": "assets/images/dr-mabroom-dates.jpg",
-    "rating": 5.0,
+    "rating": 5,
     "review_count": 19,
     "in_stock": true,
     "short_description": "সৌদি আরবের লালচে-বাদামি বর্ণের লম্বাটে ও কম মিষ্টির ভিআইপি মাবরুম খেজুর।",
@@ -899,7 +824,7 @@ window.ORGANIC_PRODUCTS = [
   },
   {
     "id": 2009,
-    "name": "সুক্কারি নরম মুফাত্তাল খেজুর (৫০০ গ্রাম)",
+    "name": "সুক্কারি নরম মুফাত্তাল খেজুর",
     "slug": "sukkari-soft-dates-500g",
     "price": 560,
     "regular_price": 640,
@@ -923,7 +848,7 @@ window.ORGANIC_PRODUCTS = [
   },
   {
     "id": 2010,
-    "name": "প্রিমিয়াম রোস্টেড পেস্তা বাদাম (২৫০ গ্রাম)",
+    "name": "প্রিমিয়াম রোস্টেড পেস্তা বাদাম",
     "slug": "roasted-pistachios-250g",
     "price": 690,
     "regular_price": 780,
@@ -939,7 +864,7 @@ window.ORGANIC_PRODUCTS = [
       "assets/images/dr-pistachio.jpg"
     ],
     "thumbnail": "assets/images/dr-pistachio.jpg",
-    "rating": 5.0,
+    "rating": 5,
     "review_count": 37,
     "in_stock": true,
     "short_description": "হালকা রোস্টেড ও প্রাকৃতিকভাবে খোসা ফাটা সবুজ শাঁসযুক্ত বড় দানার প্রিমিয়াম পেস্তা বাদাম।",
@@ -947,7 +872,7 @@ window.ORGANIC_PRODUCTS = [
   },
   {
     "id": 2011,
-    "name": "কাশ্মীরি খাঁটি আখরোট - ওয়ালনাট (২৫০ গ্রাম)",
+    "name": "খাঁটি আখরোট - ওয়ালনাট",
     "slug": "kashmiri-walnuts-akhrot-250g",
     "price": 520,
     "regular_price": 590,
@@ -971,7 +896,7 @@ window.ORGANIC_PRODUCTS = [
   },
   {
     "id": 2012,
-    "name": "কাঠবাদাম, কাজু ও মিক্সড সুপার নাটস (৩০০ গ্রাম)",
+    "name": "কাঠবাদাম, কাজু ও মিক্সড সুপার নাটস",
     "slug": "mixed-super-nuts-300g",
     "price": 640,
     "regular_price": 720,
@@ -987,7 +912,7 @@ window.ORGANIC_PRODUCTS = [
       "assets/images/dr-mixed-nuts.jpg"
     ],
     "thumbnail": "assets/images/dr-mixed-nuts.jpg",
-    "rating": 5.0,
+    "rating": 5,
     "review_count": 43,
     "in_stock": true,
     "short_description": "কাজু, কাঠবাদাম, আখরোট ও পেকান বাদামের সুষম কম্বিনেশন। জিম, অফিস বা প্রতিদিনের শক্তির সেরা উৎস।",
@@ -995,7 +920,7 @@ window.ORGANIC_PRODUCTS = [
   },
   {
     "id": 2013,
-    "name": "খাঁটি অশ্বগন্ধা মূল গুঁড়া (২০০ গ্রাম)",
+    "name": "খাঁটি অশ্বগন্ধা মূল গুঁড়া",
     "slug": "pure-ashwagandha-root-powder-200g",
     "price": 390,
     "regular_price": 450,
@@ -1011,7 +936,7 @@ window.ORGANIC_PRODUCTS = [
       "assets/images/dr-ashwagandha.jpg"
     ],
     "thumbnail": "assets/images/dr-ashwagandha.jpg",
-    "rating": 5.0,
+    "rating": 5,
     "review_count": 28,
     "in_stock": true,
     "short_description": "মানসিক চাপ কমাতে, ভালো ঘুম ও শারীরিক শক্তি বাড়াতে ১০০% বিশুদ্ধ অশ্বগন্ধা শিকড়ের চূর্ণ।",
@@ -1019,7 +944,7 @@ window.ORGANIC_PRODUCTS = [
   },
   {
     "id": 2014,
-    "name": "ত্রিফলা ভেষজ চূর্ণ - আমলকি হরিতকি বহেড়া (২০০ গ্রাম)",
+    "name": "ত্রিফলা ভেষজ চূর্ণ - আমলকি হরিতকি বহেড়া",
     "slug": "organic-triphala-churna-200g",
     "price": 260,
     "regular_price": 300,
@@ -1042,32 +967,8 @@ window.ORGANIC_PRODUCTS = [
     "description": "প্রাকৃতিক ডিটক্স ও কোষ্ঠকাঠিন্য দূর করতে প্রাচীনকাল থেকে ব্যবহৃত খাঁটি ত্রিফলা পাউডার।\nবৈশিষ্ট্য:\n\n• বাছাইকৃত তাজা ফল থেকে তৈরি মিহি চূর্ণ\n• শতভাগ প্রাকৃতিক ও কেমিক্যালমুক্ত"
   },
   {
-    "id": 2015,
-    "name": "তুলসী ও গ্রিন টি ভেষজ ব্লেন্ড (১৫০ গ্রাম)",
-    "slug": "tulsi-green-tea-herbal-blend-150g",
-    "price": 340,
-    "regular_price": 400,
-    "on_sale": true,
-    "discount_percent": 15,
-    "categories": [
-      "ভেষজ"
-    ],
-    "category_slugs": [
-      "herbs"
-    ],
-    "images": [
-      "assets/images/dr-tulsi-tea.jpg"
-    ],
-    "thumbnail": "assets/images/dr-tulsi-tea.jpg",
-    "rating": 5.0,
-    "review_count": 26,
-    "in_stock": true,
-    "short_description": "সতেজ তুলসী পাতা ও বাছাই করা গ্রিন টির প্রশান্তিদায়ক হারবাল ব্লেন্ড। সর্দি-কাশি ও স্ট্রেস কমাতে সহায়ক।",
-    "description": "DeshiRoots তুলসী গ্রিন টি প্রতিটি কাপে দেবে প্রাকৃতিক সতেজতা ও অ্যান্টিঅক্সিডেন্ট সুরক্ষা।\nবৈশিষ্ট্য:\n\n• খাঁটি তুলসী পাতা ও কচি চা পাতার সমন্বয়\n• চিনি ও কৃত্রিম ফ্লেভারমুক্ত"
-  },
-  {
     "id": 2016,
-    "name": "দেশি হলুদ গুঁড়া - বগুড়ার খাঁটি হলুদ (২৫০ গ্রাম)",
+    "name": "দেশি খাঁটি হলুদ গুঁড়া",
     "slug": "deshi-pure-turmeric-powder-250g",
     "price": 165,
     "regular_price": 195,
@@ -1083,7 +984,7 @@ window.ORGANIC_PRODUCTS = [
       "assets/images/dr-turmeric.jpg"
     ],
     "thumbnail": "assets/images/dr-turmeric.jpg",
-    "rating": 5.0,
+    "rating": 5,
     "review_count": 44,
     "in_stock": true,
     "short_description": "বগুড়ার বাছাইকৃত দেশি আস্ত হলুদ ধুয়ে রোদে শুকিয়ে ভাঙানো উজ্জ্বল রঙ ও খাঁটি ঘ্রাণের হলুদ গুঁড়া।",
@@ -1091,7 +992,7 @@ window.ORGANIC_PRODUCTS = [
   },
   {
     "id": 2017,
-    "name": "রংপুরের খাঁটি শুকনো মরিচ গুঁড়া (২৫০ গ্রাম)",
+    "name": "খাঁটি শুকনো মরিচ গুঁড়া",
     "slug": "rangpur-pure-red-chili-powder-250g",
     "price": 195,
     "regular_price": 230,
@@ -1115,7 +1016,7 @@ window.ORGANIC_PRODUCTS = [
   },
   {
     "id": 2018,
-    "name": "শাহী গরম মসলা প্রিমিয়াম ব্লেন্ড (১০০ গ্রাম)",
+    "name": "শাহী গরম মসলা প্রিমিয়াম ব্লেন্ড",
     "slug": "shahi-garam-masala-blend-100g",
     "price": 220,
     "regular_price": 260,
@@ -1131,7 +1032,7 @@ window.ORGANIC_PRODUCTS = [
       "assets/images/dr-garam-masala.jpg"
     ],
     "thumbnail": "assets/images/dr-garam-masala.jpg",
-    "rating": 5.0,
+    "rating": 5,
     "review_count": 31,
     "in_stock": true,
     "short_description": "এলাচ, দারুচিনি, লবঙ্গ, জায়ফল ও জয়ত্রীসহ ১২ রকমের মসলার ঘরোয়া রোস্টেড শাহী গরম মসলা।",
@@ -1139,7 +1040,7 @@ window.ORGANIC_PRODUCTS = [
   },
   {
     "id": 2019,
-    "name": "আস্ত এলাচ, দারুচিনি ও লবঙ্গ প্যাক (১৫০ গ্রাম)",
+    "name": "আস্ত এলাচ, দারুচিনি ও লবঙ্গ প্যাক",
     "slug": "whole-spices-cardamom-cinnamon-cloves-150g",
     "price": 420,
     "regular_price": 480,
@@ -1163,7 +1064,7 @@ window.ORGANIC_PRODUCTS = [
   },
   {
     "id": 2020,
-    "name": "খাঁটি জিরা ও ধনিয়া গুঁড়া কম্বো (৩০০ গ্রাম)",
+    "name": "খাঁটি জিরা ও ধনিয়া গুঁড়া কম্বো",
     "slug": "pure-cumin-coriander-powder-300g",
     "price": 270,
     "regular_price": 320,
@@ -1187,7 +1088,7 @@ window.ORGANIC_PRODUCTS = [
   },
   {
     "id": 2021,
-    "name": "অর্গানিক মরিঙ্গা / সজনে পাতার গুঁড়া (২০০ গ্রাম)",
+    "name": "অর্গানিক মরিঙ্গা / সজনে পাতার গুঁড়া",
     "slug": "organic-moringa-leaf-powder-200g",
     "price": 380,
     "regular_price": 450,
@@ -1203,7 +1104,7 @@ window.ORGANIC_PRODUCTS = [
       "assets/images/dr-moringa.jpg"
     ],
     "thumbnail": "assets/images/dr-moringa.jpg",
-    "rating": 5.0,
+    "rating": 5,
     "review_count": 49,
     "in_stock": true,
     "short_description": "ছায়ায় শুকানো তাজা সজনে পাতার ১০০% প্রাকৃতিক সুপারফুড পাউডার। প্রোটিন, আয়রন ও ক্যালসিয়ামের খনি।",
@@ -1211,7 +1112,7 @@ window.ORGANIC_PRODUCTS = [
   },
   {
     "id": 2022,
-    "name": "খাঁটি কালোজিরা বীজ - ব্ল্যাক সিড (২৫০ গ্রাম)",
+    "name": "খাঁটি কালোজিরা বীজ - ব্ল্যাক সিড",
     "slug": "pure-black-seed-kalojira-250g",
     "price": 190,
     "regular_price": 220,
@@ -1227,7 +1128,7 @@ window.ORGANIC_PRODUCTS = [
       "assets/images/dr-blackseed.jpg"
     ],
     "thumbnail": "assets/images/dr-blackseed.jpg",
-    "rating": 5.0,
+    "rating": 5,
     "review_count": 36,
     "in_stock": true,
     "short_description": "পাথর ও ধুলামুক্ত বাছাইকৃত দেশি কালোজিরা। ভর্তা, রান্না বা মধুর সাথে প্রতিদিন সেবনের জন্য উপযোগী।",
@@ -1235,7 +1136,7 @@ window.ORGANIC_PRODUCTS = [
   },
   {
     "id": 2023,
-    "name": "তোকমা ও ইসবগুলের ভুষি হেলথ কম্বো (৩০০ গ্রাম)",
+    "name": "তোকমা ও ইসবগুলের ভুষি হেলথ কম্বো",
     "slug": "tokma-isabgol-psyllium-combo-300g",
     "price": 350,
     "regular_price": 400,
@@ -1259,7 +1160,7 @@ window.ORGANIC_PRODUCTS = [
   },
   {
     "id": 2024,
-    "name": "চিয়া, ফ্ল্যাক্স ও পাম্পকিন সুপারসিড মিক্স (২৫০ গ্রাম)",
+    "name": "চিয়া, ফ্ল্যাক্স ও পাম্পকিন সুপারসিড মিক্স",
     "slug": "chia-flax-pumpkin-superseed-mix-250g",
     "price": 460,
     "regular_price": 530,
@@ -1275,7 +1176,7 @@ window.ORGANIC_PRODUCTS = [
       "assets/images/dr-superseed-mix.jpg"
     ],
     "thumbnail": "assets/images/dr-superseed-mix.jpg",
-    "rating": 5.0,
+    "rating": 5,
     "review_count": 41,
     "in_stock": true,
     "short_description": "চিয়া সিড, তিসি, কুমড়ার বীজ ও সূর্যমুখীর বীজের প্রোটিনসমৃদ্ধ সুষম সুপারসিড মিক্স।",
@@ -1283,7 +1184,7 @@ window.ORGANIC_PRODUCTS = [
   },
   {
     "id": 2025,
-    "name": "প্রাকৃতিক লাল চিনি / আখের গুড় পাউডার (৫০০ গ্রাম)",
+    "name": "প্রাকৃতিক লাল চিনি / আখের গুড় পাউডার",
     "slug": "natural-cane-jaggery-powder-500g",
     "price": 240,
     "regular_price": 280,
