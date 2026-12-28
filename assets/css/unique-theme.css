@@ -523,10 +523,17 @@ button, input, select, textarea {
   border-color: rgba(27, 59, 43, 0.16);
 }
 
-.header-signup-action:hover {
-  background: var(--brand-forest);
-  color: #fff;
-  border-color: var(--brand-forest);
+.header-signup-action.active,
+.header-signup-action.active:hover {
+  background: #195138;
+  color: #ffffff;
+  border-color: #195138;
+}
+
+.header-signup-action:not(.active):hover {
+  background: #6FB253;
+  color: #ffffff;
+  border-color: #6FB253;
 }
 
 .header-pill-btn {
@@ -2158,8 +2165,8 @@ button, input, select, textarea {
 }
 
 .btn-buy-now {
-  background: var(--accent-honey);
-  color: var(--brand-forest);
+  background: #E37E3C;
+  color: #FFFFFF;
   border: none;
   padding: 9px 10px;
   border-radius: var(--radius-sm);
@@ -2171,10 +2178,10 @@ button, input, select, textarea {
 }
 
 .btn-buy-now:hover {
-  background: #E37E3C;
+  background: #195138;
   color: #FFFFFF;
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(227, 126, 60, 0.35);
+  box-shadow: 0 6px 16px rgba(25, 81, 56, 0.30);
 }
 
 /* --- Editorial Promo Split Banner --- */
@@ -3870,8 +3877,8 @@ button, input, select, textarea {
 }
 
 .sculpt-order-btn {
-  background: var(--accent-honey);
-  color: var(--brand-forest);
+  background: #E37E3C;
+  color: #FFFFFF;
   border: none;
   border-radius: 999px;
   padding: 6px 12px;
@@ -3884,7 +3891,7 @@ button, input, select, textarea {
 }
 
 .sculpt-order-btn:hover {
-  background: #E37E3C;
+  background: #195138;
   color: #FFFFFF;
 }
 
