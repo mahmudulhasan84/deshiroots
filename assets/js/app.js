@@ -1772,8 +1772,16 @@
   ];
   let sculptAdTimer = null;
 
-  function renderSculptSlotWrapper(slot, idx, clipId, innerHtml, extraClass = '', clickAttr = '') {
-    const leftPct = (slot.x / 1000 * 100).toFixed(3);
+  function mirrorPathX(d, w) {
+    return d.replace(/([ML])\s*([-+]?\d*\.?\d+)\s+([-+]?\d*\.?\d+)/g, (_, cmd, x, y) => {
+      return `${cmd} ${(w - parseFloat(x)).toFixed(2)} ${y}`;
+    });
+  }
+
+  function renderSculptSlotWrapper(slot, idx, clipId, innerHtml, extraClass = '', clickAttr = '', isMirrored = false) {
+    const rawX = isMirrored ? Math.max(0, 1000 - slot.x - slot.w) : slot.x;
+    const pathD = isMirrored ? mirrorPathX(slot.d, slot.w) : slot.d;
+    const leftPct = (rawX / 1000 * 100).toFixed(3);
     const topPct = (slot.y / 772 * 100).toFixed(3);
     const widthPct = (slot.w / 1000 * 100).toFixed(3);
     const heightPct = (slot.h / 772 * 100).toFixed(3);
@@ -1784,13 +1792,13 @@
         <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
           <defs>
             <clipPath id="${clipId}" clipPathUnits="objectBoundingBox">
-              <path d="${slot.d}" transform="scale(${(1 / slot.w).toFixed(6)}, ${(1 / slot.h).toFixed(6)})"/>
+              <path d="${pathD}" transform="scale(${(1 / slot.w).toFixed(6)}, ${(1 / slot.h).toFixed(6)})"/>
             </clipPath>
           </defs>
         </svg>
         ${innerHtml}
         <svg class="sculpt-border-svg" viewBox="0 0 ${slot.w} ${slot.h}" preserveAspectRatio="none" aria-hidden="true">
-          <path d="${slot.d}" fill="none" stroke="rgba(212, 175, 90, 0.85)" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
+          <path d="${pathD}" fill="none" stroke="rgba(212, 175, 90, 0.85)" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
         </svg>
       </article>
     `;
@@ -1800,6 +1808,8 @@
     if (!items || !items.length) return '';
     let html = '';
     for (let i = 0; i < items.length; i += 6) {
+      const chunkIdx = Math.floor(i / 6);
+      const isMirrored = chunkIdx % 2 === 1;
       const chunk = items.slice(i, i + 6);
       const cardsHtml = [];
 
@@ -1829,10 +1839,10 @@
             </div>
           </div>
         `;
-        cardsHtml.push(renderSculptSlotWrapper(slot, idx, clipId, inner, 'js-sculpt-link', `data-id="${safeId}"`));
+        cardsHtml.push(renderSculptSlotWrapper(slot, idx, clipId, inner, 'js-sculpt-link', `data-id="${safeId}"`, isMirrored));
       });
 
-      // Slot 3: Fast 1-second Advertising Banner Carousel
+      // Slot 3: Fast 1-second Advertising Banner Carousel (Right in block 1, Left in block 2)
       {
         const idx = 3;
         const slot = SCULPT_SLOTS[idx];
@@ -1843,7 +1853,7 @@
         const inner = `
           <div class="sculpt-ad-carousel" data-ad-carousel>${slides}</div>
         `;
-        cardsHtml.push(renderSculptSlotWrapper(slot, idx, clipId, inner, 'sculpt-ad-card'));
+        cardsHtml.push(renderSculptSlotWrapper(slot, idx, clipId, inner, 'sculpt-ad-card', '', isMirrored));
       }
 
       const wideSlides = SCULPT_WIDE_BANNERS.map((b, bIdx) =>
@@ -1851,7 +1861,7 @@
       ).join('');
 
       html += `
-        <div class="sculpt-bento-block">${cardsHtml.join('')}</div>
+        <div class="sculpt-bento-block${isMirrored ? ' mirrored' : ''}">${cardsHtml.join('')}</div>
         <div class="sculpt-full-wide-banner">
           <div class="sculpt-wide-carousel" data-wide-carousel>${wideSlides}</div>
         </div>

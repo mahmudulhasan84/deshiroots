@@ -3809,6 +3809,10 @@ button, input, select, textarea {
   padding: 9px 18px 12px 12px;
 }
 
+.sculpt-bento-block.mirrored .sculpt-card[data-slot="0"] .sculpt-card-white-body {
+  padding: 9px 12px 12px 26px;
+}
+
 .sculpt-card[data-slot="1"] .sculpt-card-white-body {
   padding: 6px 14px 64px;
 }
